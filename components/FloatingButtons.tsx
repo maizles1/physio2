@@ -38,7 +38,7 @@ export default function FloatingButtons() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleWhatsAppClick}
-        className={`floating-cta fixed bottom-6 right-6 z-[10000] bg-[#25D366] hover:bg-[#20BA5A] text-white p-4 sm:p-5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center group${visibility}`}
+        className={`floating-cta fixed bottom-6 right-6 z-[10000] bg-[#25D366] hover:bg-[#20BA5A] text-[#14161F] p-4 sm:p-5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center group${visibility}`}
         aria-hidden={hidden || undefined}
         tabIndex={hidden ? -1 : undefined}
         aria-label="שלח הודעת WhatsApp"
@@ -53,7 +53,7 @@ export default function FloatingButtons() {
       <a
         href={`tel:${phoneTel}`}
         onClick={() => gtag.clickToCall(phoneNumber)}
-        className={`floating-cta fixed bottom-6 left-6 z-[10000] bg-[#2080C0] hover:bg-[#004080] text-white p-4 sm:p-5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center group${visibility}`}
+        className={`floating-cta fixed bottom-6 left-6 z-[10000] bg-[#1a6ea5] hover:bg-[#004080] text-white p-4 sm:p-5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center group${visibility}`}
         aria-hidden={hidden || undefined}
         tabIndex={hidden ? -1 : undefined}
         aria-label={`התקשר אלינו: ${phoneNumber}`}

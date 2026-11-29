@@ -176,7 +176,7 @@ export default function CookieConsent() {
             </span>{" "}
             <Link
               href="/privacy"
-              className="text-[#2080C0] hover:underline font-medium"
+              className="text-[#1a6ea5] hover:underline font-medium"
             >
               מדיניות פרטיות
             </Link>

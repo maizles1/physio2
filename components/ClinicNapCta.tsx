@@ -42,14 +42,14 @@ export default function ClinicNapCta({
             </p>
             <p>
               <span className="font-semibold">טלפון: </span>
-              <a href={`tel:${phoneTel}`} className="text-[#2080C0] hover:underline" dir="ltr">
+              <a href={`tel:${phoneTel}`} onClick={() => gtag.clickToCall(phoneNumber)} className="text-[#1a6ea5] hover:underline" dir="ltr">
                 {phoneNumber}
               </a>
             </p>
             {email ? (
               <p>
                 <span className="font-semibold">אימייל: </span>
-                <a href={`mailto:${email}`} className="text-[#2080C0] hover:underline">
+                <a href={`mailto:${email}`} className="text-[#1a6ea5] hover:underline">
                   {email}
                 </a>
               </p>
@@ -75,14 +75,14 @@ export default function ClinicNapCta({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => gtag.event('whatsapp_click', 'engagement', 'service_landing')}
-              className="inline-flex items-center justify-center gap-2 text-white font-bold py-3 px-6 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] shadow-lg hover:shadow-xl text-center"
+              className="inline-flex items-center justify-center gap-2 text-[#14161F] font-bold py-3 px-6 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] shadow-lg hover:shadow-xl text-center"
               aria-label="שלחו הודעת WhatsApp לקביעת תור"
             >
               WhatsApp
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 text-[#2080C0] border-2 border-[#2080C0] font-bold py-3 px-6 rounded-lg hover:bg-[#2080C0] hover:text-white text-center"
+              className="inline-flex items-center justify-center gap-2 text-[#1a6ea5] border-2 border-[#2080C0] font-bold py-3 px-6 rounded-lg hover:bg-[#1a6ea5] hover:text-white text-center"
             >
               לעמוד יצירת קשר
             </Link>

@@ -129,7 +129,8 @@ export default function ContactPage() {
                     href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white font-medium py-2.5 px-4 rounded-lg transition-colors"
+                    onClick={() => gtag.event('whatsapp_click', 'engagement', 'contact_page_card')}
+                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-[#14161F] font-medium py-2.5 px-4 rounded-lg transition-colors"
                     aria-label="שלח הודעת WhatsApp"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -175,7 +176,7 @@ export default function ContactPage() {
                           // ignore
                         }
                       }}
-                      className="inline-flex items-center gap-2 bg-[#2080C0] hover:bg-[#004080] text-white font-medium py-2.5 px-4 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#1a6ea5] hover:bg-[#004080] text-white font-medium py-2.5 px-4 rounded-lg transition-colors"
                       aria-label={`שלח אימייל ל-${seoConfig.contact.email}`}
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -227,7 +228,7 @@ export default function ContactPage() {
                   href={`https://waze.com/ul?q=${mapsDestination}&navigate=yes`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-[#33CCFF] hover:bg-[#2BB5E6] text-white font-medium py-3 px-4 sm:px-6 rounded-lg transition-colors shadow-md hover:shadow-lg text-sm sm:text-base min-h-[48px]"
+                  className="flex items-center justify-center gap-2 bg-[#33CCFF] hover:bg-[#2BB5E6] text-[#14161F] font-medium py-3 px-4 sm:px-6 rounded-lg transition-colors shadow-md hover:shadow-lg text-sm sm:text-base min-h-[48px]"
                   aria-label="פתח ניווט ב-Waze"
                 >
                   <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

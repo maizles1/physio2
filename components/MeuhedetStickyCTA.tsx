@@ -60,7 +60,7 @@ export default function MeuhedetStickyCTA({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => gtag.event('whatsapp_click', 'engagement', `${page}_sticky`, undefined, { page, section: 'sticky' })}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white"
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-[#14161F]"
         >
           WhatsApp
         </a>

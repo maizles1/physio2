@@ -28,9 +28,9 @@ export default function LeaveReviewButton({
   const baseClasses = 'inline-flex items-center gap-2 font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2'
   
   const variantClasses = {
-    primary: 'bg-[#2080C0] hover:bg-[#004080] text-white px-6 py-3 focus:ring-blue-500',
+    primary: 'bg-[#1a6ea5] hover:bg-[#004080] text-white px-6 py-3 focus:ring-blue-500',
     secondary: 'bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 focus:ring-gray-500',
-    outline: 'border-2 border-[#2080C0] hover:bg-[#2080C0] text-[#2080C0] hover:text-white px-6 py-3 focus:ring-blue-500',
+    outline: 'border-2 border-[#2080C0] hover:bg-[#1a6ea5] text-[#1a6ea5] hover:text-white px-6 py-3 focus:ring-blue-500',
   }
 
   return (

@@ -184,10 +184,9 @@ const structuredData = {
   paymentAccepted: ['ביטוח משלים כללית', 'קופת חולים מאוחדת', 'משרד הביטחון', 'ביטוחים פרטיים'],
   currenciesAccepted: 'ILS',
   hasMap: 'https://maps.app.goo.gl/Yoq3HMBmmg8bpMbL7',
-  // NOTE: aggregateRating intentionally lives only on pages that actually
-  // render reviews (the testimonials page). Google requires the rating to
-  // reference review content visible on the same page, so a site-wide rating
-  // in the shared layout (shown even on /terms, /privacy) is non-compliant.
+  // NOTE: no aggregateRating anywhere on the site. Google treats ratings a
+  // business publishes about itself on its own site as self-serving and does
+  // not show stars for them, so the markup is left out.
   sameAs: clinicEntity.sameAs,
 }
 

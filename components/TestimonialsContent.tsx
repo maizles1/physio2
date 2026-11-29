@@ -68,13 +68,6 @@ export default function TestimonialsContent() {
     '@id': 'https://physio-plus.co.il/#medicalbusiness',
     name: 'פיזיותרפיה.פלוס',
     url: 'https://physio-plus.co.il',
-    aggregateRating: allReviews.length > 0 ? {
-      '@type': 'AggregateRating',
-      ratingValue: reviewsData.averageRating || 5,
-      reviewCount: allReviews.length,
-      bestRating: 5,
-      worstRating: 1,
-    } : undefined,
     review: allReviews.map((review) => ({
       '@type': 'Review',
       author: {
@@ -123,34 +116,12 @@ export default function TestimonialsContent() {
     },
   }))
 
-  // AggregateRating schema
-  const aggregateRatingSchema = allReviews.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    ratingValue: reviewsData.averageRating || 5,
-    reviewCount: allReviews.length,
-    bestRating: 5,
-    worstRating: 1,
-    itemReviewed: {
-      '@type': 'MedicalBusiness',
-      '@id': 'https://physio-plus.co.il/#medicalbusiness',
-      name: 'פיזיותרפיה.פלוס',
-      url: 'https://physio-plus.co.il',
-    },
-  } : null
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {aggregateRatingSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
-        />
-      )}
       {individualReviewSchemas.map((schema, index) => (
         <script
           key={`review-${index}`}

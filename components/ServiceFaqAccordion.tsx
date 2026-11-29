@@ -30,7 +30,7 @@ export default function ServiceFaqAccordion({ faqs }: ServiceFaqAccordionProps) 
               {faq.question}
             </span>
             <svg
-              className={`w-6 h-6 text-[#2080C0] flex-shrink-0 mr-4 transition-transform duration-300 ${
+              className={`w-6 h-6 text-[#1a6ea5] flex-shrink-0 mr-4 transition-transform duration-300 ${
                 openIndex === index ? 'rotate-180' : ''
               }`}
               fill="none"

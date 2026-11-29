@@ -166,7 +166,7 @@ export default function LeadForm({
               // ignore
             }
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 font-semibold text-white shadow hover:bg-[#1ebe57] transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 font-semibold text-[#14161F] shadow hover:bg-[#1ebe57] transition-colors"
         >
           כתבו לנו בוואטסאפ
         </a>
@@ -225,7 +225,7 @@ export default function LeadForm({
         </div>
         <div className="sm:col-span-2">
           <label htmlFor={areaId} className="mb-1.5 block text-sm font-semibold text-gray-800">
-            מה כואב? <span className="lf-optional text-gray-400 font-normal">(לא חובה)</span>
+            מה כואב? <span className="lf-optional text-gray-500 font-normal">(לא חובה)</span>
           </label>
           <select
             id={areaId}

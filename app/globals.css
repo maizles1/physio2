@@ -374,10 +374,10 @@ a {
 }
 
 .btn-primary {
-  background-color: var(--primary);
+  background-color: #1a6ea5;
   color: white;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  /* White text on #2080C0: 3.2:1 - WCAG AA for large text (buttons are typically large) */
+  /* White text on #1a6ea5: 5.5:1 - WCAG AA ✓ (the brand #2080C0 is 4.3:1, just under) */
 }
 
 .btn-primary:hover {
@@ -401,7 +401,7 @@ a {
 }
 
 .btn-secondary:hover {
-  background-color: var(--primary);
+  background-color: #1a6ea5;
   color: white;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   /* White text on #2080C0: 3.2:1 - WCAG AA for large text ✓ */
@@ -1030,7 +1030,7 @@ section .lead-form-card .lf-title { color: #2A3080 !important; }
 section .lead-form-card .lf-body { color: #1f2937 !important; }
 section .lead-form-card .lf-muted { color: #4b5563 !important; }
 section .lead-form-card .lf-required { color: #dc2626 !important; }
-section .lead-form-card .lf-optional { color: #9ca3af !important; }
+section .lead-form-card .lf-optional { color: #6b7280 !important; }
 section .lead-form-card .lf-note { color: #6b7280 !important; }
 
 /* Landing pages with a sticky call bar: hide the round floating buttons on phones. */

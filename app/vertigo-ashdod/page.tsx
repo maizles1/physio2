@@ -205,7 +205,7 @@ function ContactButtons({ section, light = false }: { section: string; light?: b
         section={section}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1ebe57] transition-colors"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-[#14161F] shadow-md hover:bg-[#1ebe57] transition-colors"
       >
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
         כתבו ב-WhatsApp
@@ -377,7 +377,7 @@ export default function VertigoPage() {
                   ]}
                 />
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 text-sm font-bold text-white mb-4 shadow-md">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 text-sm font-bold text-[#14161F] mb-4 shadow-md">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
@@ -496,7 +496,7 @@ export default function VertigoPage() {
               <InnerEarIllustration />
               <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 pr-0! mb-0! text-sm text-gray-700">
                 <li className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#2080C0]" aria-hidden="true" />
+                  <span className="h-3 w-3 rounded-full bg-[#1a6ea5]" aria-hidden="true" />
                   גבישים במקומם
                 </li>
                 <li className="flex items-center gap-2">
@@ -709,9 +709,9 @@ export default function VertigoPage() {
         <section className="py-14 sm:py-16">
           <div className="container mx-auto px-4">
             <figure className="relative max-w-4xl mx-auto overflow-hidden rounded-3xl bg-[#F2F8FD] p-7 sm:p-10">
-              <Quote className="absolute left-5 top-5 h-16 w-16 sm:h-24 sm:w-24" style={{ color: '#2080C0', opacity: 0.12 }} aria-hidden="true" />
+              <Quote className="absolute left-5 top-5 h-16 w-16 sm:h-24 sm:w-24" style={{ color: '#1a6ea5', opacity: 0.12 }} aria-hidden="true" />
               <div className="relative">
-                <div className="flex items-center gap-3 mb-4" aria-label="דירוג 5 מתוך 5">
+                <div className="flex items-center gap-3 mb-4" role="img" aria-label="דירוג 5 מתוך 5">
                   <Stars />
                   <span className="text-sm text-gray-600">ביקורת בגוגל, אחרי התקף ורטיגו</span>
                 </div>
@@ -777,7 +777,7 @@ export default function VertigoPage() {
                 <details key={faq.q} className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                   <summary className="flex cursor-pointer items-center justify-between gap-3 list-none">
                     <h3 className="text-base sm:text-lg font-bold text-[#2A3080] leading-snug">{faq.q}</h3>
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#2080C0] transition-transform group-open:rotate-45">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#1a6ea5] transition-transform group-open:rotate-45">
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </summary>

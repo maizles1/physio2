@@ -256,7 +256,7 @@ export default function ServicesPage() {
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-gray-700 leading-relaxed">
               מבוטחי <strong>מאוחדת</strong> עם פציעת ספורט?{' '}
-              <Link href="/meuhedet" className="text-[#2080C0] font-semibold hover:underline">
+              <Link href="/meuhedet" className="text-[#1a6ea5] font-semibold hover:underline">
                 לדף פיזיותרפיה לפציעות ספורט במסגרת מאוחדת
               </Link>
             </p>
@@ -272,7 +272,7 @@ export default function ServicesPage() {
             </h2>
             <p className="text-lg text-gray-700">
               דפי שירות ייעודיים לחיפושים מקומיים, בנוסף לפירוט כאן בעמוד. פציעות ספורט במאוחדת נשארות בדף{' '}
-              <Link href="/meuhedet" className="text-[#2080C0] font-semibold hover:underline">
+              <Link href="/meuhedet" className="text-[#1a6ea5] font-semibold hover:underline">
                 /meuhedet
               </Link>
               .
@@ -297,11 +297,11 @@ export default function ServicesPage() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#2080C0] transition-colors">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#1a6ea5] transition-colors">
                       {card.title}
                     </h3>
                     <p className="text-gray-700 leading-relaxed mb-4">{card.description}</p>
-                    <span className="text-[#2080C0] font-semibold">{card.cta} ←</span>
+                    <span className="text-[#1a6ea5] font-semibold">{card.cta} ←</span>
                   </div>
                 </Link>
               </article>
@@ -323,7 +323,7 @@ export default function ServicesPage() {
                   <li key={item.id}>
                     <Link
                       href={item.href}
-                      className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#2080C0] font-medium hover:border-[#2080C0]"
+                      className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#1a6ea5] font-medium hover:border-[#2080C0]"
                     >
                       {item.title}
                     </Link>
@@ -332,7 +332,7 @@ export default function ServicesPage() {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#2080C0] font-medium hover:border-[#2080C0]"
+                  className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#1a6ea5] font-medium hover:border-[#2080C0]"
                 >
                   יצירת קשר
                 </Link>
@@ -376,7 +376,7 @@ export default function ServicesPage() {
                   <ul className="space-y-2 mb-6">
                     {service.audience.map((item) => (
                       <li key={item} className="flex items-start gap-3">
-                        <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         <span className="text-lg text-gray-700">{item}</span>
@@ -400,7 +400,7 @@ export default function ServicesPage() {
                     </Link>
                     <Link
                       href={service.blogHref}
-                      className="inline-block text-[#2080C0] border-2 border-[#2080C0] font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-[#2080C0] hover:text-white text-center"
+                      className="inline-block text-[#1a6ea5] border-2 border-[#2080C0] font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-[#1a6ea5] hover:text-white text-center"
                     >
                       {service.blogLabel}
                     </Link>
