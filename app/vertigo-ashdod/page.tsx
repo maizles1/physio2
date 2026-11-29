@@ -2,14 +2,12 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  ArrowUpFromLine, BedDouble, Eye, Footprints, House, CalendarCheck, Car, CircleCheck, Clock, Glasses, MapPin, MessageCircle, Phone,
-  PhoneCall, Plus, Quote, RotateCcw, ShieldCheck, Star, Stethoscope, Sunrise, Timer, TriangleAlert, Waves,
+  ArrowUpFromLine, BedDouble, Eye, Footprints, House, CircleCheck, Glasses, MessageCircle,
+  PhoneCall, RotateCcw, ShieldCheck, Stethoscope, Sunrise, Timer, TriangleAlert, Waves,
 } from 'lucide-react'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import MeuhedetReviewsStrip from '@/components/MeuhedetReviewsStrip'
 import MeuhedetStickyCTA from '@/components/MeuhedetStickyCTA'
-import MeuhedetContactLink from '@/components/MeuhedetContactLink'
-import LeadForm from '@/components/LeadForm'
+import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
+import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
 import { manualReviews } from '@/config/manual-reviews.config'
 import { videosConfig } from '@/config/videos.config'
 import {
@@ -21,7 +19,7 @@ import {
   clinicEntity,
   clinicGeo,
 } from '@/config/geo.config'
-import { seoConfig, getContactPhoneTel } from '@/config/seo.config'
+import { seoConfig } from '@/config/seo.config'
 
 const PAGE = 'vertigo'
 const PAGE_URL = 'https://physio-plus.co.il/vertigo-ashdod'
@@ -68,9 +66,6 @@ export const metadata: Metadata = {
   other: { 'geo.region': 'IL', 'geo.placename': 'אשדוד' },
 }
 
-const phoneNumber = seoConfig.contact.phone
-const phoneTel = getContactPhoneTel()
-const whatsappHref = `https://wa.me/972508838982?text=${encodeURIComponent(WHATSAPP_TEXT)}`
 
 const symptoms = [
   'החדר מסתובב כשאתם מסתובבים מצד לצד במיטה',
@@ -153,66 +148,6 @@ const faqs = [
 
 const symptomIcons = [BedDouble, Sunrise, ArrowUpFromLine, Timer, Waves]
 const stepIcons = [PhoneCall, Glasses, RotateCcw, ShieldCheck]
-
-const NAVY = '#2A3080'
-const LINK = '#1a6ea5'
-
-const STAR_PATH =
-  'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z'
-
-function Stars({ className = 'w-5 h-5' }: { className?: string }) {
-  return (
-    <span className="inline-flex gap-0.5" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} className={className} viewBox="0 0 20 20" fill="#FBBF24">
-          <path d={STAR_PATH} />
-        </svg>
-      ))}
-    </span>
-  )
-}
-
-/** Small label above a section heading. */
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#2080C0]/10 px-3.5 py-1 text-sm font-bold" style={{ color: LINK }}>
-      {children}
-    </div>
-  )
-}
-
-function ContactButtons({ section, light = false }: { section: string; light?: boolean }) {
-  return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <MeuhedetContactLink
-        page={PAGE}
-        type="phone"
-        href={`tel:${phoneTel}`}
-        section={section}
-        className={
-          light
-            ? 'inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-base font-bold text-[#2A3080] shadow-lg hover:bg-gray-100 transition-colors'
-            : 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#2A3080] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1f2566] transition-colors'
-        }
-      >
-        <Phone className="h-5 w-5" aria-hidden="true" />
-        התקשרו: {phoneNumber}
-      </MeuhedetContactLink>
-      <MeuhedetContactLink
-        page={PAGE}
-        type="whatsapp"
-        href={whatsappHref}
-        section={section}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-[#14161F] shadow-md hover:bg-[#1ebe57] transition-colors"
-      >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        כתבו ב-WhatsApp
-      </MeuhedetContactLink>
-    </div>
-  )
-}
 
 /** Schematic inner ear: three balance canals, with crystals that drifted into one of them. */
 function InnerEarIllustration() {
@@ -322,15 +257,6 @@ export default function VertigoPage() {
     url: 'https://physio-plus.co.il/about',
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'דף בית', item: 'https://physio-plus.co.il' },
-      { '@type': 'ListItem', position: 2, name: 'טיפול בורטיגו וסחרחורות', item: PAGE_URL },
-    ],
-  }
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -342,105 +268,87 @@ export default function VertigoPage() {
   }
 
   const highlights = [
-    { Icon: CalendarCheck, title: 'אותו יום או למחרת', text: 'תור בזמן התקף ורטיגו' },
-    { Icon: Stethoscope, title: 'אבחון וטיפול יחד', text: 'באותו מפגש, בלי לחכות' },
-    { Icon: RotateCcw, title: '1 עד 3 מפגשים', text: 'מספיקים לרוב ב-BPPV' },
-    { Icon: Star, title: '5.0 בגוגל', text: 'דירוג המטופלים בקליניקה' },
+    'תור לאותו יום או למחרת בהתקף',
+    'אבחון וטיפול באותו מפגש',
+    '1 עד 3 מפגשים מספיקים לרוב ב-BPPV',
+    `${'5.0'} בגוגל`,
   ]
+  const paper = SURFACES.paper
+  const ink = SURFACES.ink
+  const h2 = (color: string) => ({ color, fontSize: 'clamp(2.4rem, 8vw, 4rem)', lineHeight: 0.92, fontWeight: 700, letterSpacing: 0 })
 
   return (
-    <div className="bg-white">
-      {[medicalBusinessSchema, webPageSchema, personSchema, breadcrumbSchema, faqSchema].map((schema, i) => (
+    <div>
+      {[medicalBusinessSchema, webPageSchema, personSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
       {/* Hero */}
-      <section
-        className="relative text-white overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #1b2063 0%, #2A3080 45%, #2080C0 100%)' }}
-      >
+      <section className="relative overflow-hidden" style={{ background: INK }}>
         {/* Soft rings behind the content, echoing the spinning feeling */}
-        <svg className="pointer-events-none absolute -left-40 -top-40 h-[640px] w-[640px] opacity-[0.09]" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <svg className="pointer-events-none absolute -left-40 -top-40 h-[640px] w-[640px] opacity-[0.07]" viewBox="0 0 640 640" fill="none" aria-hidden="true">
           {[300, 240, 180, 120, 60].map((r) => (
             <circle key={r} cx="320" cy="320" r={r} stroke="#ffffff" strokeWidth="2" />
           ))}
         </svg>
-
-        <div className="container mx-auto px-4 relative z-10 pt-6 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-12 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="hidden lg:block">
-                <Breadcrumbs
-                  items={[
-                    { label: 'דף בית', href: '/' },
-                    { label: 'טיפול בורטיגו וסחרחורות', href: '/vertigo-ashdod' },
-                  ]}
-                />
-              </div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 text-sm font-bold text-[#14161F] mb-4 shadow-md">
+        <div className="container mx-auto px-5 relative pt-5 pb-12 sm:pt-10 lg:py-16">
+          <BoldBreadcrumbs
+            items={[
+              { label: 'דף בית', href: '/' },
+              { label: 'טיפול בורטיגו וסחרחורות', href: '/vertigo-ashdod' },
+            ]}
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14 items-center">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-2 px-3 py-1.5 text-sm font-extrabold" style={{ background: '#25D366', color: INK }}>
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: INK }} />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: INK }} />
                 </span>
                 בהתקף ורטיגו: תור לאותו יום או למחרת
               </div>
-              <h1 className="text-[2rem] sm:text-4xl lg:text-5xl font-bold mb-4 text-white leading-tight">
-                <span className="block">החדר מסתובב?</span>{' '}
+              <h1 className={`${display.className} m-0!`} style={{ color: PAPER, fontSize: 'clamp(3.2rem, 11vw, 6.5rem)', lineHeight: 0.9, fontWeight: 700, letterSpacing: 0 }}>
+                <span className="block" style={{ color: YELLOW }}>
+                  החדר מסתובב?
+                </span>{' '}
                 <span className="block">טיפול בורטיגו וסחרחורות באשדוד</span>
               </h1>
-              <p className="text-lg sm:text-xl text-white/95 leading-relaxed mb-6 max-w-xl">
-                פעמים רבות מדובר בבעיה מכנית באוזן הפנימית, שאפשר לאבחן בבדיקה פשוטה ולטפל בה בקליניקה, בלי
-                תרופות.
+              <p className="m-0! mt-5! max-w-xl" style={{ color: ink.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+                פעמים רבות מדובר בבעיה מכנית באוזן הפנימית, שאפשר לאבחן בבדיקה פשוטה ולטפל בה בקליניקה, בלי תרופות.
               </p>
-              <ContactButtons section="hero" light />
-              <p className="mt-4 text-sm text-white/85">
-                עונה לכם אנדריי מייזלס, פיזיותרפיסט (M.Sc). לא צריך הפניה.
-              </p>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <div className="relative">
-                <div className="relative aspect-[16/10] lg:aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
-                  <Image
-                    src="/images/services/vestibular/service-image.png"
-                    alt="אישה עם התקף ורטיגו, תחושה שהחדר מסתובב סביבה"
-                    fill
-                    priority
-                    className="object-cover object-[80%_center]"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1b2063]/60 via-transparent to-transparent" aria-hidden="true" />
-                </div>
-                {/* Rating card on the image corner */}
-                <div className="absolute -bottom-4 right-4 sm:right-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-xl">
-                  <div className="text-2xl font-extrabold leading-none" style={{ color: NAVY }}>5.0</div>
-                  <div>
-                    <Stars className="w-4 h-4" />
-                    <div className="text-xs font-medium" style={{ color: '#4b5563' }}>ביקורות מטופלים בגוגל</div>
-                  </div>
-                </div>
+              <div className="mt-3 text-[0.95rem] font-bold" style={{ color: PAPER }}>
+                עונה לכם <span style={{ color: YELLOW }}>אנדריי מייזלס (M.Sc)</span>, פיזיותרפיסט. לא צריך הפניה.
               </div>
+              <div className="mt-6">
+                <BoldCtaRow surface="ink" page={PAGE} section="hero" whatsappText={WHATSAPP_TEXT} />
+              </div>
+            </div>
+            <div className="relative mx-auto w-[92%] max-w-lg lg:w-full pt-4 pb-6">
+              <div className="absolute inset-x-0 top-4 bottom-6 translate-x-4 translate-y-4" style={{ background: YELLOW }} aria-hidden="true" />
+              <div className="relative aspect-[16/11] overflow-hidden ring-[6px] ring-white shadow-2xl">
+                <Image
+                  src="/images/services/vestibular/service-image.png"
+                  alt="אישה עם התקף ורטיגו, תחושה שהחדר מסתובב סביבה"
+                  fill
+                  priority
+                  className="object-cover object-[80%_center]"
+                  sizes="(max-width: 1024px) 92vw, 45vw"
+                />
+              </div>
+              <div className="absolute top-1 right-8 h-7 w-24 rotate-[8deg] opacity-85" style={{ background: YELLOW }} aria-hidden="true" />
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Highlights bar, overlapping the hero */}
-      <section className="relative z-10 -mt-12 sm:-mt-14">
-        <div className="container mx-auto px-4">
-          <ul className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-0! pr-0! mb-0! overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-gray-100">
-            {highlights.map(({ Icon, title, text }, i) => (
-              <li
-                key={title}
-                className={`mb-0! flex flex-col items-center gap-1.5 px-3 py-5 text-center sm:flex-row sm:items-center sm:gap-3 sm:px-5 sm:text-right border-gray-100 ${i % 2 === 0 ? 'border-l' : ''} ${i < 2 ? 'border-b lg:border-b-0' : ''} ${i < 3 ? 'lg:border-l' : 'lg:border-l-0'}`}
-              >
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10">
-                  <Icon className="h-5 w-5" style={{ color: LINK }} aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-base font-bold leading-snug" style={{ color: NAVY }}>{title}</span>
-                  <span className="block text-xs sm:text-sm text-gray-600 leading-snug">{text}</span>
-                </span>
+        <div style={{ background: YELLOW }}>
+          <ul className="container mx-auto px-5 py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 list-none m-0!">
+            {highlights.map((item, i) => (
+              <li key={item} className={`${display.className} m-0! flex items-center gap-6 text-[1.5rem] leading-none`} style={{ color: INK }}>
+                {i > 0 && (
+                  <span aria-hidden="true" style={{ color: '#1E78B8' }}>
+                    ✦
+                  </span>
+                )}
+                {item}
               </li>
             ))}
           </ul>
@@ -448,119 +356,105 @@ export default function VertigoPage() {
       </section>
 
       {/* Symptoms */}
-      <section className="py-14 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-8">
-              <Eyebrow>בדיקה עצמית קצרה</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
-                זה נשמע מוכר?
-              </h2>
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 pr-0! mb-0!">
-              {symptoms.map((s, i) => {
-                const Icon = symptomIcons[i]
-                return (
-                  <li
-                    key={s}
-                    className="mb-0! flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm lg:flex-col lg:items-start lg:gap-3 lg:p-6"
-                  >
-                    <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2A3080] to-[#2080C0] shadow-md">
-                      <Icon className="h-6 w-6 text-white" aria-hidden="true" />
-                    </span>
-                    <span className="text-gray-800 leading-relaxed">{s}</span>
-                  </li>
-                )
-              })}
-              <li className="mb-0! flex flex-col justify-center rounded-2xl bg-[#EAF4FC] p-5 lg:p-6">
-                <span className="block text-lg font-bold mb-1" style={{ color: NAVY }}>
-                  סימנתם שניים או שלושה?
+      <BoldSection surface="paper">
+        <BoldHeading surface="paper" index="01" label="בדיקה עצמית קצרה" title="זה נשמע מוכר?" />
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0! p-0!">
+          {symptoms.map((s, i) => {
+            const Icon = symptomIcons[i]
+            return (
+              <li key={s} className="m-0! flex items-center gap-4 border-2 bg-white p-4" style={{ borderColor: INK, boxShadow: `4px 4px 0 ${INK}` }}>
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center" style={{ background: YELLOW }}>
+                  <Icon className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
                 </span>
-                <span className="block text-gray-800 leading-relaxed">
-                  יש סיכוי טוב שזה BPPV. זה מפחיד, אבל זה לא מסוכן, ובדרך כלל אפשר לטפל בזה מהר.
+                <span className="leading-relaxed" style={{ color: INK }}>
+                  {s}
                 </span>
               </li>
-            </ul>
-            <div className="mt-8 flex justify-center">
-              <ContactButtons section="symptoms" />
-            </div>
-          </div>
+            )
+          })}
+          <li className="m-0! flex flex-col justify-center p-5" style={{ background: INK }}>
+            <span className={`${display.className} block text-[2rem] leading-none mb-2`} style={{ color: YELLOW }}>
+              סימנתם שניים או שלושה?
+            </span>
+            <span className="block leading-relaxed" style={{ color: PAPER }}>
+              יש סיכוי טוב שזה BPPV. זה מפחיד, אבל זה לא מסוכן, ובדרך כלל אפשר לטפל בזה מהר.
+            </span>
+          </li>
+        </ul>
+        <div className="mt-8">
+          <BoldCtaRow surface="paper" page={PAGE} section="symptoms" whatsappText={WHATSAPP_TEXT} />
         </div>
-      </section>
+      </BoldSection>
 
       {/* What happens in the ear: short cited answer (also for AI/search summaries) + illustration */}
-      <section className="py-14 sm:py-16 bg-[#F2F8FD]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="max-w-sm mx-auto w-full lg:max-w-none">
-              <InnerEarIllustration />
-              <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 pr-0! mb-0! text-sm text-gray-700">
-                <li className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#1a6ea5]" aria-hidden="true" />
-                  גבישים במקומם
+      <BoldSection surface="yellow">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="max-w-sm mx-auto w-full lg:max-w-none">
+            <InnerEarIllustration />
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 list-none m-0! p-0! text-sm font-bold" style={{ color: INK }}>
+              <li className="m-0! flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full bg-[#2080C0]" aria-hidden="true" />
+                גבישים במקומם
+              </li>
+              <li className="m-0! flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full bg-[#F59E0B] ring-2 ring-[#14161F]" aria-hidden="true" />
+                גבישים שנדדו לתעלה
+              </li>
+            </ul>
+          </div>
+          <div>
+            <BoldHeading surface="yellow" index="02" label="בקצרה" title="למה החדר מסתובב" />
+            <p className="m-0!" style={{ color: INK, fontSize: '1.08rem', lineHeight: 1.8 }}>
+              הסיבה השכיחה לסחרחורת סיבובית שמקורה באוזן הפנימית היא BPPV: גבישי סידן זעירים שיצאו ממקומם ונכנסו לאחת מתעלות
+              שיווי המשקל (
+              <a href="https://doi.org/10.1136/jnnp.2006.100420" target="_blank" rel="noopener noreferrer" className="underline font-bold" style={{ color: INK }}>
+                von Brevern et al., 2007
+              </a>
+              ). מאבחנים אותה בבדיקת תנוחה שנקראת Dix-Hallpike, ומטפלים בתמרון שמחזיר את הגבישים למקומם, כמו תמרון אפלי (
+              <a href="https://doi.org/10.1177/0194599816689667" target="_blank" rel="noopener noreferrer" className="underline font-bold" style={{ color: INK }}>
+                Bhattacharyya et al., 2017
+              </a>
+              ;{' '}
+              <a href="https://doi.org/10.1002/14651858.CD003162.pub3" target="_blank" rel="noopener noreferrer" className="underline font-bold" style={{ color: INK }}>
+                Hilton &amp; Pinder, 2014
+              </a>
+              ). בפיזיותרפיה.פלוס באשדוד האבחון והטיפול נעשים באותו מפגש.
+            </p>
+            <ul className="mt-5 space-y-2.5 list-none m-0! p-0!">
+              {[
+                'כל תזוזה של הראש מזיזה את הגבישים, והמוח מקבל אות שגוי של סיבוב.',
+                'לכן ההתקף קצר, ומופיע דווקא כשמשנים תנוחה.',
+                'התמרון מוביל את הגבישים בחזרה למקומם, בלי תרופות ובלי מכשירים.',
+              ].map((t) => (
+                <li key={t} className="m-0! flex items-start gap-3" style={{ color: INK }}>
+                  <CircleCheck className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: INK }} aria-hidden="true" />
+                  {t}
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-                  גבישים שנדדו לתעלה
-                </li>
-              </ul>
-            </div>
-            <div>
-              <Eyebrow>בקצרה</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: NAVY }}>
-                למה החדר מסתובב
-              </h2>
-              <p className="text-gray-800 leading-relaxed text-[1.05rem]">
-                הסיבה השכיחה לסחרחורת סיבובית שמקורה באוזן הפנימית היא BPPV: גבישי סידן זעירים שיצאו ממקומם
-                ונכנסו לאחת מתעלות שיווי המשקל (
-                <a href="https://doi.org/10.1136/jnnp.2006.100420" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: LINK }}>
-                  von Brevern et al., 2007
-                </a>
-                ). מאבחנים אותה בבדיקת תנוחה שנקראת Dix-Hallpike, ומטפלים בתמרון שמחזיר את הגבישים למקומם, כמו
-                תמרון אפלי (
-                <a href="https://doi.org/10.1177/0194599816689667" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: LINK }}>
-                  Bhattacharyya et al., 2017
-                </a>
-                ;{' '}
-                <a href="https://doi.org/10.1002/14651858.CD003162.pub3" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: LINK }}>
-                  Hilton &amp; Pinder, 2014
-                </a>
-                ). בפיזיותרפיה.פלוס באשדוד האבחון והטיפול נעשים באותו מפגש.
-              </p>
-              <ul className="mt-5 space-y-2.5 pr-0! text-gray-800">
-                {[
-                  'כל תזוזה של הראש מזיזה את הגבישים, והמוח מקבל אות שגוי של סיבוב.',
-                  'לכן ההתקף קצר, ומופיע דווקא כשמשנים תנוחה.',
-                  'התמרון מוביל את הגבישים בחזרה למקומם, בלי תרופות ובלי מכשירים.',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <CircleCheck className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </div>
-      </section>
+      </BoldSection>
 
       {/* Red flags */}
-      <section className="py-10 sm:py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto rounded-2xl border border-red-200 bg-red-50 p-5 sm:p-7">
+      <section className="py-10 sm:py-12" style={{ background: PAPER }}>
+        <div className="container mx-auto px-5">
+          <div className="border-4 bg-white p-5 sm:p-7" style={{ borderColor: '#B91C1C', boxShadow: `6px 6px 0 #B91C1C` }}>
             <div className="flex items-start gap-4">
-              <span className="hidden sm:flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
-                <TriangleAlert className="h-6 w-6 text-red-700" aria-hidden="true" />
+              <span className="hidden sm:flex h-12 w-12 flex-shrink-0 items-center justify-center" style={{ background: '#B91C1C' }}>
+                <TriangleAlert className="h-6 w-6 text-white" aria-hidden="true" />
               </span>
               <div className="flex-1">
-                <h2 className="text-xl sm:text-2xl font-bold mb-2 text-red-800">מתי לא לחכות לתור ולפנות למיון</h2>
-                <p className="text-gray-800 mb-4 leading-relaxed">
+                <h2 className={`${display.className} m-0! mb-2!`} style={{ color: '#B91C1C', fontSize: 'clamp(2rem, 6vw, 2.8rem)', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>
+                  מתי לא לחכות לתור ולפנות למיון
+                </h2>
+                <p className="m-0! mb-4!" style={{ color: INK, lineHeight: 1.7 }}>
                   אם יחד עם הסחרחורת מופיע אחד מהסימנים האלה, פנו מיד לחדר מיון או חייגו 101:
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1! pr-0! mb-0! text-gray-800">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 list-none m-0! p-0!">
                   {redFlags.map((f) => (
-                    <li key={f} className="mb-0! flex items-start gap-2">
-                      <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-red-600" aria-hidden="true" />
+                    <li key={f} className="m-0! flex items-start gap-2 font-medium" style={{ color: INK }}>
+                      <span className="mt-2.5 h-2 w-2 flex-shrink-0" style={{ background: '#B91C1C' }} aria-hidden="true" />
                       {f}
                     </li>
                   ))}
@@ -572,238 +466,201 @@ export default function VertigoPage() {
       </section>
 
       {/* How it works */}
-      <section className="py-14 sm:py-16 text-white" style={{ background: 'linear-gradient(160deg, #1b2063 0%, #2A3080 100%)' }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white">מה קורה בטיפול</h2>
-            <p className="text-lg text-white/90">מהטלפון הראשון ועד שהסחרחורת מאחוריכם.</p>
-          </div>
-          <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-5 max-w-6xl mx-auto pr-0! mb-0!">
-            {steps.map((step, i) => {
-              const Icon = stepIcons[i]
-              return (
-                <li key={step.n} className="mb-0! relative flex gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 lg:flex-col lg:gap-3 lg:p-6">
-                  <div className="flex flex-shrink-0 flex-col items-center gap-2 lg:flex-row lg:justify-between lg:w-full">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md">
-                      <Icon className="h-6 w-6" style={{ color: NAVY }} aria-hidden="true" />
-                    </span>
-                    <span className="text-3xl font-extrabold leading-none text-white/30" aria-hidden="true">
-                      0{step.n}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1.5 text-white">{step.title}</h3>
-                    <p className="text-white/90 text-[0.95rem] leading-relaxed">{step.description}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-          <p className="max-w-3xl mx-auto mt-8 text-center text-white/90 leading-relaxed">
-            לא כל סחרחורת היא BPPV. אם הבדיקה מראה שהמקור אחר, אסביר מה מצאתי ואפנה אתכם לרופא המתאים.
-          </p>
-        </div>
-      </section>
+      <BoldSection surface="ink">
+        <BoldHeading surface="ink" index="03" label="מהטלפון הראשון ועד שהסחרחורת מאחוריכם" title="מה קורה בטיפול" />
+        <ol className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-5 list-none m-0! p-0!">
+          {steps.map((step, i) => {
+            const Icon = stepIcons[i]
+            return (
+              <li key={step.n} className="m-0! relative border-t-4 pt-4" style={{ borderColor: YELLOW }}>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="flex h-12 w-12 items-center justify-center" style={{ background: YELLOW }}>
+                    <Icon className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
+                  </span>
+                  <span className={`${display.className} text-[3rem] leading-none`} style={{ color: YELLOW }} aria-hidden="true">
+                    0{step.n}
+                  </span>
+                </div>
+                <h3 className="m-0! mb-1.5!" style={{ color: PAPER, fontSize: '1.2rem', fontWeight: 800, letterSpacing: 0 }}>
+                  {step.title}
+                </h3>
+                <p className="m-0!" style={{ color: ink.sub, fontSize: '0.98rem', lineHeight: 1.7 }}>
+                  {step.description}
+                </p>
+              </li>
+            )
+          })}
+        </ol>
+        <p className="m-0! mt-8! max-w-3xl" style={{ color: ink.sub, lineHeight: 1.7 }}>
+          לא כל סחרחורת היא BPPV. אם הבדיקה מראה שהמקור אחר, אסביר מה מצאתי ואפנה אתכם לרופא המתאים.
+        </p>
+      </BoldSection>
 
       {/* Balance rehab for dizziness that is not a short BPPV attack */}
-      <section className="py-14 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div>
-              <Eyebrow>שיקום וסטיבולרי</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: NAVY }}>
-                ואם הסחרחורת לא עוברת, או שנשאר חוסר יציבות?
-              </h2>
-              <p className="text-gray-800 leading-relaxed mb-4">
-                לא כל סחרחורת נגמרת בתמרון אחד. אחרי דלקת בעצב שיווי המשקל, אחרי התקפים חוזרים או אחרי
-                תקופה ארוכה של הימנעות מתנועה, נשארים לפעמים חוסר יציבות בהליכה, טשטוש כשמזיזים את הראש
-                וחשש ליפול.
-              </p>
-              <p className="text-gray-800 leading-relaxed">
-                במצבים האלה הטיפול הוא שיקום וסטיבולרי: תרגול הדרגתי שמלמד את מערכת שיווי המשקל לעבוד שוב
-                כמו שצריך. זה לוקח יותר זמן מטיפול ב-BPPV, ורוב העבודה נעשית בתרגול קצר וקבוע בבית.
-              </p>
+      <BoldSection surface="paper">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className={`${display.className} text-2xl leading-none`} style={{ color: paper.accent }}>
+                04
+              </div>
+              <div className="h-[2px] w-8" style={{ background: INK }} />
+              <div className="text-sm font-bold" style={{ color: INK }}>
+                שיקום וסטיבולרי
+              </div>
             </div>
-            <ul className="flex flex-col gap-3 pr-0! mb-0!">
-              {[
-                { Icon: Eye, title: 'ייצוב מבט', text: 'תרגילים שמחזירים ראייה חדה ויציבה כשהראש בתנועה.' },
-                { Icon: Footprints, title: 'שיווי משקל והליכה', text: 'עמידה והליכה בתנאים שהולכים ונעשים מאתגרים, בקצב שלכם.' },
-                { Icon: House, title: 'תוכנית לבית', text: 'כמה דקות ביום, עם הסבר ברור מה עושים ולמה, ועדכון בכל מפגש.' },
-              ].map(({ Icon, title, text }) => (
-                <li key={title} className="mb-0! flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
-                  <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2A3080] to-[#2080C0] shadow-md">
-                    <Icon className="h-6 w-6 text-white" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-lg font-bold" style={{ color: NAVY }}>{title}</span>
-                    <span className="block text-gray-700 leading-relaxed">{text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <h2 className={`${display.className} m-0! mb-4!`} style={h2(INK)}>
+              ואם הסחרחורת לא עוברת, או שנשאר חוסר יציבות?
+            </h2>
+            <p className="m-0! mb-4!" style={{ color: paper.sub, fontSize: '1.05rem', lineHeight: 1.8 }}>
+              לא כל סחרחורת נגמרת בתמרון אחד. אחרי דלקת בעצב שיווי המשקל, אחרי התקפים חוזרים או אחרי תקופה ארוכה של הימנעות
+              מתנועה, נשארים לפעמים חוסר יציבות בהליכה, טשטוש כשמזיזים את הראש וחשש ליפול.
+            </p>
+            <p className="m-0!" style={{ color: paper.sub, fontSize: '1.05rem', lineHeight: 1.8 }}>
+              במצבים האלה הטיפול הוא שיקום וסטיבולרי: תרגול הדרגתי שמלמד את מערכת שיווי המשקל לעבוד שוב כמו שצריך. זה לוקח
+              יותר זמן מטיפול ב-BPPV, ורוב העבודה נעשית בתרגול קצר וקבוע בבית.
+            </p>
           </div>
+          <ul className="flex flex-col gap-4 list-none m-0! p-0!">
+            {[
+              { Icon: Eye, title: 'ייצוב מבט', text: 'תרגילים שמחזירים ראייה חדה ויציבה כשהראש בתנועה.' },
+              { Icon: Footprints, title: 'שיווי משקל והליכה', text: 'עמידה והליכה בתנאים שהולכים ונעשים מאתגרים, בקצב שלכם.' },
+              { Icon: House, title: 'תוכנית לבית', text: 'כמה דקות ביום, עם הסבר ברור מה עושים ולמה, ועדכון בכל מפגש.' },
+            ].map(({ Icon, title, text }) => (
+              <li key={title} className="m-0! flex items-center gap-4 border-2 bg-white p-4 sm:p-5" style={{ borderColor: INK, boxShadow: `4px 4px 0 ${INK}` }}>
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center" style={{ background: YELLOW }}>
+                  <Icon className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-lg font-extrabold" style={{ color: INK }}>
+                    {title}
+                  </span>
+                  <span className="block leading-relaxed" style={{ color: paper.sub }}>
+                    {text}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </BoldSection>
 
       {/* Who treats */}
-      <section className="py-14 sm:py-16 bg-[#F2F8FD]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 md:gap-12 items-center">
-            <div className="relative mx-auto w-full max-w-xs md:max-w-none">
-              <div className="absolute -bottom-3 -left-3 h-full w-full rounded-3xl bg-[#2080C0]/15" aria-hidden="true" />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lg">
-                <Image
-                  src="/images/andrey-meizels.JPG"
-                  alt="אנדריי מייזלס, פיזיותרפיסט המטפל בורטיגו וסחרחורות באשדוד"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 768px) 320px, 400px"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-            <div>
-              <Eyebrow>מי מטפל בכם</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: NAVY }}>
-                אנדריי מייזלס
-              </h2>
-              <p className="font-semibold mb-4" style={{ color: LINK }}>
-                פיזיותרפיסט (M.Sc) · הכשרה ייעודית בשיקום וסטיבולרי
-              </p>
-              <p className="text-gray-800 leading-relaxed mb-5">
-                אני פיזיותרפיסט בעל תואר שני מאוניברסיטת אריאל. במטופלי ורטיגו וסחרחורת בקליניקה אני מטפל
-                בעצמי, מהבדיקה הראשונה ועד המעקב.
-              </p>
-              <ul className="space-y-3 pr-0! text-gray-800">
-                {[
-                  { Icon: Glasses, t: 'אבחון עם משקפי פרנזל, שמאפשרים לראות את ריצוד העיניים בבירור' },
-                  { Icon: Stethoscope, t: 'אבחון וטיפול באותו מפגש' },
-                  { Icon: MessageCircle, t: 'הסבר ברור על מה שנמצא ומה עושים הלאה' },
-                ].map(({ Icon, t }) => (
-                  <li key={t} className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10">
-                      <Icon className="h-5 w-5" style={{ color: LINK }} aria-hidden="true" />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                <Link href="/about" className="underline" style={{ color: LINK }}>עוד עליי</Link>
-                {video && (
-                  <a href={video.youtubeUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: LINK }}>
-                    סרטון קצר: איך נראה טיפול בסחרחורת
-                  </a>
-                )}
-                <Link href="/blog/vertigo-bppv-complete-guide" className="underline" style={{ color: LINK }}>
-                  המדריך המלא על ורטיגו ו-BPPV
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Patient review */}
-      {review && (
-        <section className="py-14 sm:py-16">
-          <div className="container mx-auto px-4">
-            <figure className="relative max-w-4xl mx-auto overflow-hidden rounded-3xl bg-[#F2F8FD] p-7 sm:p-10">
-              <Quote className="absolute left-5 top-5 h-16 w-16 sm:h-24 sm:w-24" style={{ color: '#1a6ea5', opacity: 0.12 }} aria-hidden="true" />
-              <div className="relative">
-                <div className="flex items-center gap-3 mb-4" role="img" aria-label="דירוג 5 מתוך 5">
-                  <Stars />
-                  <span className="text-sm text-gray-600">ביקורת בגוגל, אחרי התקף ורטיגו</span>
-                </div>
-                <blockquote className="text-lg sm:text-xl text-gray-900 leading-relaxed">&ldquo;{review.text}&rdquo;</blockquote>
-                <figcaption className="mt-4 font-bold" style={{ color: NAVY }}>{review.authorName}</figcaption>
-              </div>
-            </figure>
-          </div>
-        </section>
-      )}
-
-      {/* Contact + lead form */}
-      <section id="contact-cta" className="py-14 sm:py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            <div>
-              <Eyebrow>קביעת תור</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 leading-tight" style={{ color: NAVY }}>
-                לא צריך לחכות שזה יעבור לבד
-              </h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-                התקשרו או כתבו, ספרו מה אתם מרגישים, ונקבע תור. בהתקף ורטיגו אני משתדל לקבל אתכם באותו יום או
-                למחרת.
-              </p>
-              <ContactButtons section="contact-cta" />
-              <ul className="mt-7 space-y-3 pr-0! text-gray-800">
-                <li className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  ראשון–חמישי 08:00–20:00 · שישי 08:00–14:00
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  יקינטון 3, מרכז כלניות, אשדוד
-                </li>
-                <li className="flex items-start gap-3">
-                  <Car className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  בזמן התקף עדיף שמישהו יסיע אתכם
-                </li>
-              </ul>
-            </div>
-            <div id="lead-form" className="scroll-mt-24">
-              <LeadForm
-                source="vertigo"
-                defaultArea="סחרחורות / ורטיגו"
-                subtitle="קשה לדבר עכשיו? השאירו שם וטלפון ואחזור אליכם לקבוע תור."
+      <BoldSection surface="ink">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 md:gap-14 items-center">
+          <div className="relative mx-auto w-full max-w-xs md:max-w-none pt-4 pb-6">
+            <div className="absolute inset-x-0 top-4 bottom-6 translate-x-4 translate-y-4" style={{ background: YELLOW }} aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden ring-[6px] ring-white">
+              <Image
+                src="/images/andrey-meizels.JPG"
+                alt="אנדריי מייזלס, פיזיותרפיסט המטפל בורטיגו וסחרחורות באשדוד"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 320px, 400px"
+                loading="lazy"
               />
             </div>
           </div>
+          <div>
+            <BoldHeading surface="ink" index="05" label="מי מטפל בכם" title="אנדריי מייזלס" />
+            <p className="m-0! mb-4! font-bold" style={{ color: YELLOW }}>
+              פיזיותרפיסט (M.Sc) · הכשרה ייעודית בשיקום וסטיבולרי
+            </p>
+            <p className="m-0! mb-5!" style={{ color: ink.sub, fontSize: '1.05rem', lineHeight: 1.8 }}>
+              אני פיזיותרפיסט בעל תואר שני מאוניברסיטת אריאל. במטופלי ורטיגו וסחרחורת בקליניקה אני מטפל בעצמי, מהבדיקה הראשונה
+              ועד המעקב.
+            </p>
+            <ul className="space-y-3 list-none m-0! p-0!">
+              {[
+                { Icon: Glasses, t: 'אבחון עם משקפי פרנזל, שמאפשרים לראות את ריצוד העיניים בבירור' },
+                { Icon: Stethoscope, t: 'אבחון וטיפול באותו מפגש' },
+                { Icon: MessageCircle, t: 'הסבר ברור על מה שנמצא ומה עושים הלאה' },
+              ].map(({ Icon, t }) => (
+                <li key={t} className="m-0! flex items-center gap-3" style={{ color: PAPER }}>
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center" style={{ background: YELLOW }}>
+                    <Icon className="h-5 w-5" style={{ color: INK }} aria-hidden="true" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+              <Link href="/about" className="underline underline-offset-4" style={{ color: YELLOW }}>
+                עוד עליי
+              </Link>
+              {video && (
+                <a href={video.youtubeUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: YELLOW }}>
+                  סרטון קצר: איך נראה טיפול בסחרחורת
+                </a>
+              )}
+              <Link href="/blog/vertigo-bppv-complete-guide" className="underline underline-offset-4" style={{ color: YELLOW }}>
+                המדריך המלא על ורטיגו ו-BPPV
+              </Link>
+            </div>
+          </div>
         </div>
-      </section>
+      </BoldSection>
 
-      <MeuhedetReviewsStrip />
+      {/* Patient review */}
+      {review && (
+        <BoldSection surface="paper">
+          <figure className="m-0! relative max-w-4xl p-7 sm:p-10 pt-10" style={{ background: '#ffffff', border: `2px solid ${INK}`, boxShadow: `8px 8px 0 ${YELLOW}` }}>
+            <div className={`${display.className} absolute -top-8 right-6 text-[6rem] leading-none`} style={{ color: YELLOW }} aria-hidden="true">
+              ״
+            </div>
+            <div className="flex items-center gap-3 mb-4" role="img" aria-label="דירוג 5 מתוך 5">
+              <span className="tracking-[0.15em]" style={{ color: '#B47B00' }} aria-hidden="true">
+                ★★★★★
+              </span>
+              <span className="text-sm" style={{ color: '#4b5060' }}>
+                ביקורת בגוגל, אחרי התקף ורטיגו
+              </span>
+            </div>
+            <blockquote className="m-0! text-lg sm:text-xl leading-relaxed" style={{ color: INK }}>
+              {review.text}
+            </blockquote>
+            <figcaption className="mt-4 border-t-2 pt-3 font-extrabold" style={{ borderColor: INK, color: INK }}>
+              {review.authorName}
+            </figcaption>
+          </figure>
+        </BoldSection>
+      )}
+
+      <BoldContact
+        source="vertigo"
+        page={PAGE}
+        defaultArea="סחרחורות / ורטיגו"
+        whatsappText={WHATSAPP_TEXT}
+        index="06"
+        formSubtitle="קשה לדבר עכשיו? השאירו שם וטלפון ואחזור אליכם לקבוע תור."
+        title={
+          <>
+            לא צריך לחכות <br />
+            שזה יעבור לבד.
+          </>
+        }
+      />
+
+      <BoldReviews index="07" count={3} />
 
       {/* FAQ */}
-      <section className="py-14 sm:py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 text-center" style={{ color: NAVY }}>
-              שאלות ששואלים אותי על ורטיגו
-            </h2>
-            <div className="space-y-3">
-              {faqs.map((faq) => (
-                <details key={faq.q} className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer items-center justify-between gap-3 list-none">
-                    <h3 className="text-base sm:text-lg font-bold text-[#2A3080] leading-snug">{faq.q}</h3>
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#1a6ea5] transition-transform group-open:rotate-45">
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-gray-700 leading-relaxed">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+      <BoldSection surface="paper">
+        <div className="max-w-3xl">
+          <BoldHeading surface="paper" index="08" label="שאלות נפוצות" title="שאלות ששואלים אותי על ורטיגו" />
+          <BoldFaqList surface="paper" faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
         </div>
-      </section>
+      </BoldSection>
 
       {/* Bottom CTA */}
-      <section
-        className="text-white py-14"
-        style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}
-      >
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">יש לכם סחרחורת עכשיו?</h2>
-            <p className="text-base sm:text-lg text-white/95 mb-7">
-              שיחה של שתי דקות מספיקה כדי להבין אם כדאי להגיע, ומתי.
-            </p>
-            <div className="flex justify-center">
-              <ContactButtons section="bottom-cta" light />
-            </div>
-          </div>
+      <section className="py-14" style={{ background: YELLOW }}>
+        <div className="container mx-auto px-5 text-center">
+          <h2 className={`${display.className} m-0! mb-3!`} style={h2(INK)}>
+            יש לכם סחרחורת עכשיו?
+          </h2>
+          <p className="m-0! mb-7!" style={{ color: INK, fontSize: '1.1rem' }}>
+            שיחה של שתי דקות מספיקה כדי להבין אם כדאי להגיע, ומתי. בזמן התקף עדיף שמישהו יסיע אתכם.
+          </p>
+          <BoldCtaRow surface="yellow" page={PAGE} section="bottom-cta" whatsappText={WHATSAPP_TEXT} center />
         </div>
       </section>
 

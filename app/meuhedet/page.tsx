@@ -2,16 +2,15 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Activity, Bone, CalendarCheck, ChevronLeft, CircleCheck, Clock, Dumbbell, FileCheck, Footprints, GraduationCap,
-  Hand, HeartPulse, LifeBuoy, MapPin, Medal, MessageCircle, Phone, Plus, ScanSearch, ShieldCheck, Star,
-  Stethoscope, TrendingUp, Zap,
+  Activity, Bone, CalendarCheck, CircleCheck, Dumbbell, FileCheck, Footprints, GraduationCap,
+  Hand, HeartPulse, LifeBuoy, Medal, ScanSearch, ShieldCheck,
+  Stethoscope, TrendingUp, Zap, ArrowLeft,
 } from 'lucide-react'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import MeuhedetReviewsStrip from '@/components/MeuhedetReviewsStrip'
 import MeuhedetStickyCTA from '@/components/MeuhedetStickyCTA'
 import MeuhedetContactLink from '@/components/MeuhedetContactLink'
-import LeadForm from '@/components/LeadForm'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
+import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
+import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
 import { getUniversitySchema, getClinicPostalAddress, getOpeningHoursSpecification, getAshdodAreaServed, clinicSchemaIds, clinicEntity, clinicGeo } from '@/config/geo.config'
 import { seoConfig, getContactPhoneTel } from '@/config/seo.config'
 
@@ -62,12 +61,8 @@ export const metadata: Metadata = {
   },
 }
 
-const phoneNumber = seoConfig.contact.phone
 const phoneTel = getContactPhoneTel()
-const whatsappNumber = '972508838982'
-const whatsappMessageMeuhedet = encodeURIComponent(
-  'שלום, פניתי דרך הדף של מאוחדת באתר ואשמח לתיאום טיפול לפציעת ספורט'
-)
+const WHATSAPP_TEXT = 'שלום, פניתי דרך הדף של מאוחדת באתר ואשמח לתיאום טיפול לפציעת ספורט'
 
 const PAGE = 'meuhedet'
 
@@ -181,59 +176,6 @@ const faqs = [
 const injuryIcons = [Activity, Bone, Dumbbell, Footprints, Zap, HeartPulse]
 const stepIcons = [Stethoscope, FileCheck, CalendarCheck, LifeBuoy]
 
-const NAVY = '#2A3080'
-const LINK = '#1a6ea5'
-
-/** Small label above a section heading. */
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#2080C0]/10 px-3.5 py-1 text-sm font-bold" style={{ color: LINK }}>
-      {children}
-    </div>
-  )
-}
-
-function ContactButtons({
-  section,
-  light = false,
-  phoneLabel = `התקשרו: ${phoneNumber}`,
-}: {
-  section: string
-  light?: boolean
-  phoneLabel?: string
-}) {
-  return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <MeuhedetContactLink
-        page={PAGE}
-        type="phone"
-        href={`tel:${phoneTel}`}
-        section={section}
-        className={
-          light
-            ? 'inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-base font-bold text-[#2A3080] shadow-lg hover:bg-gray-100 transition-colors'
-            : 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#2A3080] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1f2566] transition-colors'
-        }
-      >
-        <Phone className="h-5 w-5" aria-hidden="true" />
-        {phoneLabel}
-      </MeuhedetContactLink>
-      <MeuhedetContactLink
-        page={PAGE}
-        type="whatsapp"
-        href={`https://wa.me/${whatsappNumber}?text=${whatsappMessageMeuhedet}`}
-        section={section}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-[#14161F] shadow-md hover:bg-[#1ebe57] transition-colors"
-      >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        שיחה בוואטסאפ
-      </MeuhedetContactLink>
-    </div>
-  )
-}
-
 export default function MeuhedetPage() {
   const medicalBusinessSchema = {
     '@context': 'https://schema.org',
@@ -280,25 +222,6 @@ export default function MeuhedetPage() {
     url: 'https://physio-plus.co.il/about',
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'דף בית',
-        item: 'https://physio-plus.co.il',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'מאוחדת – פציעות ספורט',
-        item: 'https://physio-plus.co.il/meuhedet',
-      },
-    ],
-  }
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -312,12 +235,7 @@ export default function MeuhedetPage() {
     })),
   }
 
-  const highlights = [
-    { Icon: ShieldCheck, title: 'ספק מוכר', text: 'של מאוחדת' },
-    { Icon: Dumbbell, title: 'פציעות ספורט', text: 'שיקום וחזרה לפעילות' },
-    { Icon: Medal, title: 'נבחרת ישראל לשעבר', text: 'פיזיותרפיסט (M.Sc)' },
-    { Icon: Star, title: '5.0 בגוגל', text: 'דירוג המטופלים בקליניקה' },
-  ]
+  const highlights = ['ספק מוכר של מאוחדת', 'פציעות ספורט וחזרה לפעילות', 'נבחרת ישראל לשעבר · M.Sc', '5.0 בגוגל']
 
   const firstVisit = [
     { Icon: ScanSearch, text: 'אבחון תנועה וכוח – זיהוי מגבלות וחולשות' },
@@ -333,103 +251,99 @@ export default function MeuhedetPage() {
     'בגדי ספורט נוחים ונעליים סגורות',
   ]
 
+  const paper = SURFACES.paper
+  const ink = SURFACES.ink
+  const h2 = (color: string) => ({ color, fontSize: 'clamp(2.2rem, 7vw, 3.4rem)', lineHeight: 0.95, fontWeight: 700, letterSpacing: 0 })
+
   return (
-    <div className="bg-white">
-      {[medicalBusinessSchema, personSchema, breadcrumbSchema, faqSchema].map((schema, i) => (
+    <div>
+      {[medicalBusinessSchema, personSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
       {/* Hero */}
-      <section
-        className="relative text-white overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #1b2063 0%, #2A3080 45%, #2080C0 100%)' }}
-      >
-        <svg className="pointer-events-none absolute -left-40 -top-40 h-[640px] w-[640px] opacity-[0.09]" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+      <section className="relative overflow-hidden" style={{ background: INK }}>
+        <svg className="pointer-events-none absolute -left-40 -top-40 h-[640px] w-[640px] opacity-[0.07]" viewBox="0 0 640 640" fill="none" aria-hidden="true">
           {[300, 240, 180, 120, 60].map((r) => (
             <circle key={r} cx="320" cy="320" r={r} stroke="#ffffff" strokeWidth="2" />
           ))}
         </svg>
-
-        <div className="container mx-auto px-4 relative z-10 pt-6 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-12 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="hidden lg:block">
-                <Breadcrumbs
-                  items={[
-                    { label: 'דף בית', href: '/' },
-                    { label: 'מאוחדת – פציעות ספורט', href: '/meuhedet' },
-                  ]}
-                />
-              </div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold text-white mb-4 ring-1 ring-white/25">
+        <div className="container mx-auto px-5 relative pt-5 pb-12 sm:pt-10 lg:py-16">
+          <BoldBreadcrumbs
+            items={[
+              { label: 'דף בית', href: '/' },
+              { label: 'מאוחדת – פציעות ספורט', href: '/meuhedet' },
+            ]}
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14 items-center">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-2 px-3 py-1.5 text-sm font-extrabold" style={{ background: YELLOW, color: INK }}>
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 ספק מוכר של מאוחדת
               </div>
-              <h1 className="text-[2rem] sm:text-4xl lg:text-5xl font-bold mb-4 text-white leading-tight">
-                פיזיותרפיה לפציעות ספורט במסגרת מאוחדת באשדוד
+              <h1 className={`${display.className} m-0!`} style={{ color: PAPER, fontSize: 'clamp(3rem, 10vw, 6rem)', lineHeight: 0.9, fontWeight: 700, letterSpacing: 0 }}>
+                <span className="block">פיזיותרפיה לפציעות ספורט</span>{' '}
+                <span className="block" style={{ color: YELLOW }}>
+                  במסגרת מאוחדת באשדוד
+                </span>
               </h1>
-              <p className="text-lg sm:text-xl text-white/95 leading-relaxed mb-6 max-w-xl">
-                אם אתם חברי <strong>מאוחדת</strong> ויש לכם פציעת ספורט – אתם בידיים טובות. הקליניקה
-                היא ספק מוכר של מאוחדת ומציעה טיפול אישי, מקצועי וזמין באשדוד, על ידי פיזיותרפיסט
-                בעל תואר שני שהיה פיזיותרפיסט נבחרת ישראל.
+              <p className="m-0! mt-5! max-w-xl" style={{ color: ink.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+                אם אתם חברי <strong style={{ color: PAPER }}>מאוחדת</strong> ויש לכם פציעת ספורט – אתם בידיים טובות. הקליניקה היא ספק מוכר
+                של מאוחדת ומציעה טיפול אישי, מקצועי וזמין באשדוד, על ידי פיזיותרפיסט בעל תואר שני שהיה פיזיותרפיסט נבחרת ישראל.
               </p>
-              <ContactButtons section="hero" light phoneLabel="התקשרו לקביעת תור" />
-              <p className="mt-4 text-sm text-white/85">
+              <div className="mt-6">
+                <BoldCtaRow surface="ink" page={PAGE} section="hero" whatsappText={WHATSAPP_TEXT} />
+              </div>
+              <div className="mt-4 text-sm font-bold" style={{ color: PAPER }}>
                 נשמח לעזור גם בתהליך מול מאוחדת · שיחת ייעוץ ראשונית ללא התחייבות
-              </p>
+              </div>
             </div>
-
-            <div className="order-1 lg:order-2">
-              <div className="relative">
-                <div className="relative aspect-[16/11] lg:aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
-                  <Image
-                    src="/images/andrey-meizels.JPG"
-                    alt="אנדריי מייזלס – פיזיותרפיסט, ספק מאוחדת לפציעות ספורט באשדוד"
-                    fill
-                    priority
-                    className="object-cover object-[center_20%]"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1b2063]/50 via-transparent to-transparent" aria-hidden="true" />
-                </div>
-                {/* Meuhedet badge on the image corner */}
-                <div className="absolute -bottom-5 right-4 sm:right-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-xl">
-                  <Image
-                    src="/images/insurance/Meuhedet-Logo.png"
-                    alt="לוגו מאוחדת – ספק רשמי"
-                    width={320}
-                    height={102}
-                    sizes="110px"
-                    className="object-contain"
-                    style={{ height: 34, width: 'auto', maxWidth: 110 }}
-                  />
-                  <div>
-                    <div className="text-sm font-bold leading-tight" style={{ color: NAVY }}>ספק מוכר</div>
-                    <div className="text-xs font-medium" style={{ color: '#4b5563' }}>של מאוחדת</div>
+            <div className="relative mx-auto w-[92%] max-w-lg lg:w-full pt-4 pb-8">
+              <div className="absolute inset-x-0 top-4 bottom-8 translate-x-4 translate-y-4" style={{ background: YELLOW }} aria-hidden="true" />
+              <div className="relative aspect-[16/11] lg:aspect-[4/3] overflow-hidden ring-[6px] ring-white shadow-2xl">
+                <Image
+                  src="/images/andrey-meizels.JPG"
+                  alt="אנדריי מייזלס – פיזיותרפיסט, ספק מאוחדת לפציעות ספורט באשדוד"
+                  fill
+                  priority
+                  className="object-cover object-[center_20%]"
+                  sizes="(max-width: 1024px) 92vw, 45vw"
+                />
+              </div>
+              <div className="absolute top-1 right-8 h-7 w-24 rotate-[8deg] opacity-85" style={{ background: YELLOW }} aria-hidden="true" />
+              {/* Meuhedet badge on the photo corner */}
+              <div className="absolute bottom-0 right-4 flex items-center gap-3 border-2 bg-white px-4 py-2.5" style={{ borderColor: INK, boxShadow: `4px 4px 0 ${INK}` }}>
+                <Image
+                  src="/images/insurance/Meuhedet-Logo.png"
+                  alt="לוגו מאוחדת – ספק רשמי"
+                  width={320}
+                  height={102}
+                  sizes="110px"
+                  className="object-contain"
+                  style={{ height: 34, width: 'auto', maxWidth: 110 }}
+                />
+                <div>
+                  <div className="text-sm font-extrabold leading-tight" style={{ color: INK }}>
+                    ספק מוכר
+                  </div>
+                  <div className="text-xs font-medium" style={{ color: '#4b5060' }}>
+                    של מאוחדת
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Highlights bar, overlapping the hero */}
-      <section className="relative z-10 -mt-12 sm:-mt-14">
-        <div className="container mx-auto px-4">
-          <ul className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-0! pr-0! mb-0! overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-gray-100">
-            {highlights.map(({ Icon, title, text }, i) => (
-              <li
-                key={title}
-                className={`mb-0! flex flex-col items-center gap-1.5 px-3 py-5 text-center sm:flex-row sm:items-center sm:gap-3 sm:px-5 sm:text-right border-gray-100 ${i % 2 === 0 ? 'border-l' : ''} ${i < 2 ? 'border-b lg:border-b-0' : ''} ${i < 3 ? 'lg:border-l' : 'lg:border-l-0'}`}
-              >
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10">
-                  <Icon className="h-5 w-5" style={{ color: LINK }} aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-base font-bold leading-snug" style={{ color: NAVY }}>{title}</span>
-                  <span className="block text-xs sm:text-sm text-gray-600 leading-snug">{text}</span>
-                </span>
+        <div style={{ background: YELLOW }}>
+          <ul className="container mx-auto px-5 py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 list-none m-0!">
+            {highlights.map((item, i) => (
+              <li key={item} className={`${display.className} m-0! flex items-center gap-6 text-[1.5rem] leading-none`} style={{ color: INK }}>
+                {i > 0 && (
+                  <span aria-hidden="true" style={{ color: '#1E78B8' }}>
+                    ✦
+                  </span>
+                )}
+                {item}
               </li>
             ))}
           </ul>
@@ -437,352 +351,251 @@ export default function MeuhedetPage() {
       </section>
 
       {/* How it works */}
-      <section className="py-14 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-9">
-            <Eyebrow>ארבעה צעדים</Eyebrow>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3" style={{ color: NAVY }}>
-              איך זה עובד?
-            </h2>
-            <p className="text-lg text-gray-700">
-              ארבעה צעדים פשוטים מהפנייה ועד תחילת הטיפול במסגרת מאוחדת.
-            </p>
-          </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 max-w-6xl mx-auto pr-0! mb-0!">
-            {steps.map((step, i) => {
-              const Icon = stepIcons[i]
-              return (
-                <li key={step.n} className="mb-0! flex gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:flex-col lg:gap-3 lg:p-6">
-                  <div className="flex flex-shrink-0 flex-col items-center gap-2 lg:flex-row lg:justify-between lg:w-full">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2A3080] to-[#2080C0] shadow-md">
-                      <Icon className="h-6 w-6 text-white" aria-hidden="true" />
-                    </span>
-                    <span className="text-3xl font-extrabold leading-none" style={{ color: '#1a6ea5' }} aria-hidden="true">
-                      0{step.n}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1.5" style={{ color: NAVY }}>{step.title}</h3>
-                    <p className="text-gray-700 text-[0.95rem] leading-relaxed">{step.description}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-          <div className="mt-8 flex justify-center">
-            <ContactButtons section="steps" />
-          </div>
+      <BoldSection surface="paper">
+        <BoldHeading surface="paper" index="01" label="ארבעה צעדים" title="איך זה עובד?" />
+        <p className="m-0! mb-8! max-w-2xl" style={{ color: paper.sub, fontSize: '1.08rem', lineHeight: 1.7 }}>
+          ארבעה צעדים פשוטים מהפנייה ועד תחילת הטיפול במסגרת מאוחדת.
+        </p>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 list-none m-0! p-0!">
+          {steps.map((step, i) => {
+            const Icon = stepIcons[i]
+            return (
+              <li key={step.n} className="m-0! border-2 bg-white p-5" style={{ borderColor: INK, boxShadow: `4px 4px 0 ${INK}` }}>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="flex h-12 w-12 items-center justify-center" style={{ background: YELLOW }}>
+                    <Icon className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
+                  </span>
+                  <span className={`${display.className} text-[3rem] leading-none`} style={{ color: paper.accent }} aria-hidden="true">
+                    0{step.n}
+                  </span>
+                </div>
+                <h3 className="m-0! mb-1.5!" style={{ color: INK, fontSize: '1.15rem', fontWeight: 800, letterSpacing: 0 }}>
+                  {step.title}
+                </h3>
+                <p className="m-0!" style={{ color: paper.sub, fontSize: '0.95rem', lineHeight: 1.7 }}>
+                  {step.description}
+                </p>
+              </li>
+            )
+          })}
+        </ol>
+        <div className="mt-8">
+          <BoldCtaRow surface="paper" page={PAGE} section="steps" whatsappText={WHATSAPP_TEXT} />
         </div>
-      </section>
+      </BoldSection>
 
       {/* Who treats */}
-      <section className="py-14 sm:py-16 bg-[#F2F8FD]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 md:gap-12 items-center">
-              <div className="relative mx-auto w-full max-w-xs md:max-w-none">
-                <div className="absolute -bottom-3 -left-3 h-full w-full rounded-3xl bg-[#2080C0]/15" aria-hidden="true" />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lg">
-                  <Image
-                    src={clinicPhotos[0].src}
-                    alt={clinicPhotos[0].alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 320px, 400px"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div>
-                <Eyebrow>{therapistNames()}</Eyebrow>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: NAVY }}>
-                  מי מטפל בכם?
-                </h2>
-                <p className="font-semibold mb-4" style={{ color: LINK }}>
-                  מרכז כלניות, אשדוד · ספק מאוחדת רשמי
-                </p>
-                <h3 className="text-xl font-bold mb-1" style={{ color: NAVY }}>
-                  אנדריי מייזלס
-                </h3>
-                <p className="text-sm font-medium mb-3" style={{ color: LINK }}>
-                  פיזיותרפיסט (M.Sc) · פיזיותרפיה.פלוס – אנדריי מייזלס
-                </p>
-                <p className="text-gray-800 leading-relaxed mb-5">
-                  פיזיותרפיסט לשעבר של נבחרת ישראל בג&apos;ודו, מתמחה בשיקום פציעות ספורט
-                  וחזרה לפעילות. מטפל בחברי מאוחדת במסגרת הקופה.
-                </p>
-                <ul className="space-y-3 pr-0! text-gray-800">
-                  {[
-                    { Icon: GraduationCap, t: 'תואר שני בפיזיותרפיה, אוניברסיטת אריאל' },
-                    { Icon: Medal, t: 'ניסיון רב בעבודה עם ספורטאי עילית ושיקום חזרה לפעילות' },
-                    { Icon: ShieldCheck, t: 'ספק רשמי: פיזיותרפיה.פלוס – אנדריי מייזלס' },
-                  ].map(({ Icon, t }) => (
-                    <li key={t} className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
-                        <Icon className="h-5 w-5" style={{ color: LINK }} aria-hidden="true" />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/about" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold underline" style={{ color: LINK }}>
-                  עוד עליי
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
+      <BoldSection surface="ink">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 md:gap-14 items-center">
+          <div className="relative mx-auto w-full max-w-xs md:max-w-none pt-4 pb-6">
+            <div className="absolute inset-x-0 top-4 bottom-6 translate-x-4 translate-y-4" style={{ background: YELLOW }} aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden ring-[6px] ring-white">
+              <Image src={clinicPhotos[0].src} alt={clinicPhotos[0].alt} fill className="object-cover" sizes="(max-width: 768px) 320px, 400px" loading="lazy" />
             </div>
-
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-              <TeamPhysioCard />
-              <div className="grid grid-cols-2 gap-4! min-h-[180px]">
-                {clinicPhotos.slice(1).map((photo) => (
-                  <div key={photo.src} className="relative overflow-hidden rounded-2xl shadow-md min-h-[180px]">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="mt-6 text-center text-sm text-gray-600">
-              מהעבודה עם נבחרת ישראל בג&apos;ודו, אותו סטנדרט בקליניקה באשדוד
+          </div>
+          <div>
+            <BoldHeading surface="ink" index="02" label={therapistNames()} title="מי מטפל בכם?" />
+            <p className="m-0! mb-4! font-bold" style={{ color: YELLOW }}>
+              מרכז כלניות, אשדוד · ספק מאוחדת רשמי
             </p>
+            <h3 className={`${display.className} m-0! mb-1!`} style={{ color: PAPER, fontSize: '2.2rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>
+              אנדריי מייזלס
+            </h3>
+            <p className="m-0! mb-3! text-sm font-bold" style={{ color: YELLOW }}>
+              פיזיותרפיסט (M.Sc) · פיזיותרפיה.פלוס – אנדריי מייזלס
+            </p>
+            <p className="m-0! mb-5!" style={{ color: ink.sub, fontSize: '1.05rem', lineHeight: 1.8 }}>
+              פיזיותרפיסט לשעבר של נבחרת ישראל בג׳ודו, מתמחה בשיקום פציעות ספורט וחזרה לפעילות. מטפל בחברי מאוחדת במסגרת הקופה.
+            </p>
+            <ul className="space-y-3 list-none m-0! p-0!">
+              {[
+                { Icon: GraduationCap, t: 'תואר שני בפיזיותרפיה, אוניברסיטת אריאל' },
+                { Icon: Medal, t: 'ניסיון רב בעבודה עם ספורטאי עילית ושיקום חזרה לפעילות' },
+                { Icon: ShieldCheck, t: 'ספק רשמי: פיזיותרפיה.פלוס – אנדריי מייזלס' },
+              ].map(({ Icon, t }) => (
+                <li key={t} className="m-0! flex items-center gap-3" style={{ color: PAPER }}>
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center" style={{ background: YELLOW }}>
+                    <Icon className="h-5 w-5" style={{ color: INK }} aria-hidden="true" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <Link href="/about" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4" style={{ color: YELLOW }}>
+              עוד עליי
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-      </section>
 
-      <MeuhedetReviewsStrip />
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <TeamPhysioCard />
+          <div className="grid grid-cols-2 gap-5 min-h-[180px]">
+            {clinicPhotos.slice(1).map((photo, i) => (
+              <div key={photo.src} className={`relative overflow-hidden ring-[5px] ring-white min-h-[180px] ${i === 0 ? 'rotate-[2deg]' : 'rotate-[-2deg]'}`}>
+                <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="m-0! mt-6! text-center text-sm font-bold" style={{ color: YELLOW }}>
+          מהעבודה עם נבחרת ישראל בג׳ודו, אותו סטנדרט בקליניקה באשדוד
+        </p>
+      </BoldSection>
+
+      <BoldReviews index="03" count={3} />
 
       {/* First visit + what to bring */}
-      <section className="py-14 sm:py-16 text-white" style={{ background: 'linear-gradient(160deg, #1b2063 0%, #2A3080 100%)' }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-white leading-tight">
-                פיזיותרפיה לפציעות ספורט באשדוד – מה מצפה לכם בביקור הראשון?
-              </h2>
-              <p className="text-white/90 leading-relaxed mb-6">
-                בפגישה הראשונה נערוך הערכה מקיפה של הפציעה: שיחה על אופן הפציעה, בדיקה תנועתית ותכנון
-                תוכנית טיפול אישית. המטרה – להבין את מקור הכאב, לשפר תפקוד ולהחזיר אתכם בהדרגה לפעילות
-                הספורטיבית. חברי מאוחדת מגיעים עם הפניה ותעודת חבר, ונעזור גם בהסבר על ההשתתפות העצמית
-                במעמד קביעת התור.
-              </p>
-              <ul className="flex flex-col gap-3 pr-0! mb-0!">
-                {firstVisit.map(({ Icon, text }) => (
-                  <li key={text} className="mb-0! flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-md">
-                      <Icon className="h-5 w-5" style={{ color: NAVY }} aria-hidden="true" />
-                    </span>
-                    <span className="text-white leading-relaxed">{text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-3xl bg-white/10 p-6 sm:p-8 ring-1 ring-white/15">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-white">מה להביא לתור הראשון במסגרת מאוחדת?</h2>
-              <p className="text-white/90 leading-relaxed mb-5">
-                כדי שהטיפול יתחיל בצורה חלקה, מומלץ להגיע מוכנים עם המסמכים הבאים:
-              </p>
-              <ul className="flex flex-col gap-3 pr-0! mb-0!">
-                {whatToBring.map((item) => (
-                  <li key={item} className="mb-0! flex items-start gap-3 text-white leading-relaxed">
-                    <CircleCheck className="h-5 w-5 flex-shrink-0 mt-1 text-[#7DD3FC]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <BoldSection surface="yellow">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div>
+            <BoldHeading surface="yellow" index="04" label="הביקור הראשון" title="מה מצפה לכם בביקור הראשון?" />
+            <p className="m-0! mb-6!" style={{ color: INK, fontSize: '1.05rem', lineHeight: 1.8 }}>
+              בפגישה הראשונה נערוך הערכה מקיפה של הפציעה: שיחה על אופן הפציעה, בדיקה תנועתית ותכנון תוכנית טיפול אישית. המטרה –
+              להבין את מקור הכאב, לשפר תפקוד ולהחזיר אתכם בהדרגה לפעילות הספורטיבית. חברי מאוחדת מגיעים עם הפניה ותעודת חבר, ונעזור גם
+              בהסבר על ההשתתפות העצמית במעמד קביעת התור.
+            </p>
+            <ul className="flex flex-col gap-3 list-none m-0! p-0!">
+              {firstVisit.map(({ Icon, text }) => (
+                <li key={text} className="m-0! flex items-center gap-4 border-2 bg-white p-4" style={{ borderColor: INK, boxShadow: `4px 4px 0 ${INK}` }}>
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center" style={{ background: INK }}>
+                    <Icon className="h-5 w-5" style={{ color: YELLOW }} aria-hidden="true" />
+                  </span>
+                  <span className="leading-relaxed" style={{ color: INK }}>
+                    {text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="p-6 sm:p-8" style={{ background: INK, boxShadow: `8px 8px 0 #1E78B8` }}>
+            <h2 className={`${display.className} m-0! mb-3!`} style={h2(PAPER)}>
+              מה להביא לתור הראשון במסגרת מאוחדת?
+            </h2>
+            <p className="m-0! mb-5!" style={{ color: ink.sub, lineHeight: 1.7 }}>
+              כדי שהטיפול יתחיל בצורה חלקה, מומלץ להגיע מוכנים עם המסמכים הבאים:
+            </p>
+            <ul className="flex flex-col gap-3 list-none m-0! p-0!">
+              {whatToBring.map((item) => (
+                <li key={item} className="m-0! flex items-start gap-3 leading-relaxed" style={{ color: PAPER }}>
+                  <CircleCheck className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: YELLOW }} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </section>
+      </BoldSection>
 
       {/* What we treat */}
-      <section className="py-14 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-9">
-            <Eyebrow>תחומי טיפול</Eyebrow>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3" style={{ color: NAVY }}>
-              באילו פציעות ספורט אנחנו מטפלים?
-            </h2>
-            <p className="text-lg text-gray-700">
-              חברי מאוחדת מקבלים אצלנו טיפול מותאם אישית למגוון רחב של פציעות ספורט – מפציעות חריפות
-              ועד שיקום מלא לאחר ניתוח.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 max-w-6xl mx-auto">
-            {injuries.map((injury, i) => {
-              const Icon = injuryIcons[i]
-              return (
-                <article
-                  key={injury.title}
-                  className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow lg:flex-col lg:gap-3 lg:p-6"
-                >
-                  <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2A3080] to-[#2080C0] shadow-md">
-                    <Icon className="h-6 w-6 text-white" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1.5" style={{ color: NAVY }}>
-                      <Link href={injury.href} className="hover:text-[#1a6ea5] transition-colors">
-                        {injury.title}
-                      </Link>
-                    </h3>
-                    <p className="text-gray-700 text-sm leading-relaxed mb-2">{injury.description}</p>
-                    <Link
-                      href={injury.href}
-                      className="text-sm font-semibold hover:underline inline-flex items-center gap-1"
-                      style={{ color: LINK }}
-                    >
-                      לפרטים נוספים
-                      <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
+      <BoldSection surface="paper">
+        <BoldHeading surface="paper" index="05" label="תחומי טיפול" title="באילו פציעות ספורט אנחנו מטפלים?" />
+        <p className="m-0! mb-8! max-w-2xl" style={{ color: paper.sub, fontSize: '1.08rem', lineHeight: 1.7 }}>
+          חברי מאוחדת מקבלים אצלנו טיפול מותאם אישית למגוון רחב של פציעות ספורט – מפציעות חריפות ועד שיקום מלא לאחר ניתוח.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {injuries.map((injury, i) => {
+            const Icon = injuryIcons[i]
+            return (
+              <article key={injury.title} className="flex flex-col border-2 bg-white p-5" style={{ borderColor: INK, boxShadow: `5px 5px 0 ${INK}` }}>
+                <span className="mb-3 flex h-12 w-12 items-center justify-center" style={{ background: YELLOW }}>
+                  <Icon className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
+                </span>
+                <h3 className="m-0! mb-1.5!" style={{ color: INK, fontSize: '1.15rem', fontWeight: 800, letterSpacing: 0 }}>
+                  <Link href={injury.href} className="hover:underline underline-offset-4">
+                    {injury.title}
+                  </Link>
+                </h3>
+                <p className="m-0! mb-3! flex-1" style={{ color: paper.sub, fontSize: '0.95rem', lineHeight: 1.7 }}>
+                  {injury.description}
+                </p>
+                <Link href={injury.href} className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4" style={{ color: '#1a6ea5' }}>
+                  לפרטים נוספים
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            )
+          })}
         </div>
-      </section>
+      </BoldSection>
 
       {/* Why us */}
-      <section className="py-14 sm:py-16 bg-[#F2F8FD]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center leading-tight" style={{ color: NAVY }}>
-              למה לבחור בפיזיותרפיה.פלוס לטיפול דרך מאוחדת?
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {[
-                'ספק מאוחדת רשמי – פיזיותרפיה.פלוס – אנדריי מייזלס',
-                'פיזיותרפיסט (M.Sc) עם ניסיון בשיקום ספורטאי עילית',
-                'פיזיותרפיסט לשעבר של נבחרת ישראל בג\'ודו',
-                'קליניקה מקצועית במרכז כלניות, אשדוד',
-                'ליווי בתהליך מול מאוחדת – מההפניה ועד תחילת הטיפול',
-                'תוכנית טיפול ושיקום מותאמת אישית',
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm">
-                  <CircleCheck className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: LINK }} aria-hidden="true" />
-                  <span className="text-gray-800 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <BoldSection surface="ink">
+        <BoldHeading surface="ink" index="06" label="למה אנחנו" title="למה לבחור בפיזיותרפיה.פלוס לטיפול דרך מאוחדת?" />
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 list-none m-0! p-0!">
+          {[
+            'ספק מאוחדת רשמי – פיזיותרפיה.פלוס – אנדריי מייזלס',
+            'פיזיותרפיסט (M.Sc) עם ניסיון בשיקום ספורטאי עילית',
+            'פיזיותרפיסט לשעבר של נבחרת ישראל בג׳ודו',
+            'קליניקה מקצועית במרכז כלניות, אשדוד',
+            'ליווי בתהליך מול מאוחדת – מההפניה ועד תחילת הטיפול',
+            'תוכנית טיפול ושיקום מותאמת אישית',
+          ].map((item) => (
+            <li key={item} className="m-0! flex items-start gap-3 border-t pt-4" style={{ borderColor: ink.rule, color: PAPER }}>
+              <CircleCheck className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: YELLOW }} aria-hidden="true" />
+              <span className="leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </BoldSection>
 
-      {/* Contact + lead form */}
-      <section id="contact-cta" className="py-14 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            <div>
-              <Eyebrow>קביעת תור</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 leading-tight" style={{ color: NAVY }}>
-                התקשרו אלינו לתיאום טיפול
-              </h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-                הדרך המהירה ביותר להתחיל – שיחת טלפון קצרה או הודעה בוואטסאפ.
-                נשמח לענות על כל שאלה ולהסביר את התהליך מול מאוחדת.
-              </p>
-              <ContactButtons section="contact-cta" />
-              <ul className="mt-7 space-y-3 pr-0! text-gray-800">
-                <li className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  שעות פעילות: א׳–ה׳ בשעות 08:00–20:00
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  יקינטון 3, מרכז כלניות, אשדוד
-                </li>
-                <li className="flex items-start gap-3">
-                  <MessageCircle className="h-5 w-5 flex-shrink-0 mt-1" style={{ color: LINK }} aria-hidden="true" />
-                  שיחת ייעוץ ראשונית ללא התחייבות
-                </li>
-              </ul>
-            </div>
-            <div id="lead-form" className="scroll-mt-24">
-              <LeadForm
-                source="meuhedet"
-                defaultArea="פציעת ספורט"
-                subtitle="השאירו שם וטלפון ונחזור אליכם לתיאום טיפול במסגרת מאוחדת."
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <BoldContact
+        source="meuhedet"
+        page={PAGE}
+        defaultArea="פציעת ספורט"
+        whatsappText={WHATSAPP_TEXT}
+        index="07"
+        formSubtitle="השאירו שם וטלפון ונחזור אליכם לתיאום טיפול במסגרת מאוחדת."
+        title={
+          <>
+            התקשרו אלינו <br />
+            לתיאום טיפול.
+          </>
+        }
+      />
 
       {/* FAQ */}
-      <section className="py-14 sm:py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3" style={{ color: NAVY }}>
-                שאלות נפוצות – פיזיותרפיה במאוחדת
-              </h2>
-              <p className="text-lg text-gray-700">
-                כל מה שחשוב לדעת על פיזיותרפיה לפציעות ספורט במסגרת קופת חולים מאוחדת.
-              </p>
-            </div>
-            <div className="space-y-3">
-              {faqs.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm open:shadow-md transition-shadow"
-                >
-                  <summary className="flex cursor-pointer items-center justify-between gap-3 list-none">
-                    <h3 className="text-base sm:text-lg font-bold text-[#2A3080] leading-snug">
-                      {faq.q}
-                    </h3>
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#1a6ea5] transition-transform group-open:rotate-45">
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-gray-700 leading-relaxed">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-            <p className="mt-8 text-center text-sm text-gray-600">
-              לא מצאתם תשובה? <Link href="/faq" className="text-[#1a6ea5] font-semibold hover:underline">שאלות נפוצות כלליות</Link>{' '}
-              או{' '}
-              <MeuhedetContactLink
-                page={PAGE}
-                type="phone"
-                href={`tel:${phoneTel}`}
-                section="faq"
-                className="text-[#1a6ea5] font-semibold hover:underline"
-              >
-                התקשרו אלינו ישירות
-              </MeuhedetContactLink>
-              .
-            </p>
-          </div>
+      <BoldSection surface="paper">
+        <div className="max-w-3xl">
+          <BoldHeading surface="paper" index="08" label="שאלות נפוצות" title="שאלות נפוצות – פיזיותרפיה במאוחדת" />
+          <p className="m-0! mb-6!" style={{ color: paper.sub, fontSize: '1.05rem', lineHeight: 1.7 }}>
+            כל מה שחשוב לדעת על פיזיותרפיה לפציעות ספורט במסגרת קופת חולים מאוחדת.
+          </p>
+          <BoldFaqList surface="paper" faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+          <p className="m-0! mt-8!" style={{ color: paper.sub, fontSize: '0.95rem' }}>
+            לא מצאתם תשובה?{' '}
+            <Link href="/faq" className="font-bold underline underline-offset-4" style={{ color: '#1a6ea5' }}>
+              שאלות נפוצות כלליות
+            </Link>{' '}
+            או{' '}
+            <MeuhedetContactLink
+              page={PAGE}
+              type="phone"
+              href={`tel:${phoneTel}`}
+              section="faq"
+              className="text-[#1a6ea5] font-bold underline underline-offset-4"
+            >
+              התקשרו אלינו ישירות
+            </MeuhedetContactLink>
+            .
+          </p>
         </div>
-      </section>
+      </BoldSection>
 
       {/* Bottom CTA band */}
-      <section
-        className="text-white py-14"
-        style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}
-      >
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
-              מוכנים להתחיל את השיקום?
-            </h2>
-            <p className="text-base sm:text-lg text-white/95 mb-7">
-              חברי מאוחדת – חזרו לפעילות מהר ובבטחה. צוות הקליניקה כאן בשבילכם.
-            </p>
-            <div className="flex justify-center">
-              <ContactButtons section="bottom-cta" light phoneLabel={phoneNumber} />
-            </div>
-          </div>
+      <section className="py-14" style={{ background: YELLOW }}>
+        <div className="container mx-auto px-5 text-center">
+          <h2 className={`${display.className} m-0! mb-3!`} style={h2(INK)}>
+            מוכנים להתחיל את השיקום?
+          </h2>
+          <p className="m-0! mb-7!" style={{ color: INK, fontSize: '1.1rem' }}>
+            חברי מאוחדת – חזרו לפעילות מהר ובבטחה. צוות הקליניקה כאן בשבילכם.
+          </p>
+          <BoldCtaRow surface="yellow" page={PAGE} section="bottom-cta" whatsappText={WHATSAPP_TEXT} center />
         </div>
       </section>
 
-      <MeuhedetStickyCTA />
+      <MeuhedetStickyCTA page={PAGE} whatsappText={WHATSAPP_TEXT} />
     </div>
   )
 }
