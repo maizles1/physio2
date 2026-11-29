@@ -1,5 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import LegalHero from '@/components/LegalHero'
+import MeuhedetContactLink from '@/components/MeuhedetContactLink'
+import { display } from '@/components/home/boldTheme'
 
 export const metadata: Metadata = {
   title: 'מדיניות פרטיות',
@@ -11,30 +14,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative text-white overflow-hidden py-12 sm:py-16" style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}>
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div 
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">מדיניות פרטיות</h1>
-          <p className="text-lg sm:text-xl text-white">מחויבותנו להגנה על הפרטיות שלכם</p>
-        </div>
-      </section>
+    <div style={{ background: '#F3EEE5' }}>
+      <LegalHero title="מדיניות פרטיות" subtitle="מחויבותנו להגנה על הפרטיות שלכם" href="/privacy" />
 
       {/* Content */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
-            <div className="bg-blue-50 border-r-4 p-6 mb-8" style={{ borderColor: '#2A3080' }}>
-              <p className="text-lg font-semibold mb-2" style={{ color: '#2A3080' }}>
+            <div className="border-2 bg-[#FFD23F] p-6 shadow-[5px_5px_0_#14161F] mb-8" style={{ borderColor: '#14161F' }}>
+              <p className="text-lg font-semibold mb-2" style={{ color: '#14161F' }}>
                 עדכון אחרון: {new Date().toLocaleDateString('he-IL')}
               </p>
               <p className="text-gray-700">
@@ -42,16 +30,16 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>1. בעל האתר</h2>
-            <div className="bg-gray-50 rounded-lg p-6 mb-6">
+            <h2 className={`${display.className} mb-4!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>1. בעל האתר</h2>
+            <div className="bg-white border-2 border-[#14161F] p-6 mb-6">
               <p className="text-gray-700 mb-2"><strong>שם העסק:</strong> פיזיותרפיה.פלוס</p>
               <p className="text-gray-700 mb-2"><strong>בעל העסק:</strong> אנדריי מייזלס</p>
               <p className="text-gray-700 mb-2"><strong>כתובת:</strong> יקינטון 3, מרכז כלניות, אשדוד</p>
-              <p className="text-gray-700 mb-2"><strong>טלפון:</strong> <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a></p>
+              <p className="text-gray-700 mb-2"><strong>טלפון:</strong> <MeuhedetContactLink page="privacy" type="phone" href="tel:+972-50-883-8982" section="legal" className="text-[#1a6ea5] hover:underline">050-883-8982</MeuhedetContactLink></p>
               <p className="text-gray-700"><strong>יצירת קשר:</strong> <Link href="/contact" className="text-[#1a6ea5] hover:underline">דרך טופס יצירת קשר</Link></p>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>2. סוגי המידע שאנו אוספים</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>2. סוגי המידע שאנו אוספים</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אנו אוספים מידע אישי שאתם מספקים לנו מרצונכם, כולל:
             </p>
@@ -62,7 +50,7 @@ export default function PrivacyPage() {
               <li>פרטים שאתם בוחרים למסור בעת יצירת קשר (טלפון או WhatsApp)</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>3. מטרות איסוף המידע</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>3. מטרות איסוף המידע</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אנו משתמשים במידע האישי שלכם למטרות הבאות:
             </p>
@@ -74,7 +62,7 @@ export default function PrivacyPage() {
               <li>עמידה בחובות משפטיות וחוקיות</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>4. אופן השימוש במידע</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>4. אופן השימוש במידע</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               המידע האישי שלכם משמש אותנו אך ורק למטרות שפורטו לעיל. אנו לא מוכרים, משכירים או מעבירים את המידע שלכם לצדדים שלישיים למטרות שיווקיות.
             </p>
@@ -82,7 +70,7 @@ export default function PrivacyPage() {
               אנו עשויים לשתף את המידע שלכם עם ספקי שירותים המסייעים לנו להפעיל את האתר (כמו שירותי אירוח), אך רק במידה הנדרשת ולפי הסכמים המגנים על הפרטיות שלכם.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>5. שמירה והגנה על המידע</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>5. שמירה והגנה על המידע</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אנו נוקטים אמצעי אבטחה מתאימים להגנה על המידע האישי שלכם מפני גישה לא מורשית, שימוש, שינוי או חשיפה. בין היתר:
             </p>
@@ -93,7 +81,7 @@ export default function PrivacyPage() {
               <li>גיבויים סדירים של המידע</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>6. זכויותיכם</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>6. זכויותיכם</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               לפי חוק הגנת הפרטיות, התשמ&quot;א-1981, יש לכם זכויות הבאות:
             </p>
@@ -104,10 +92,10 @@ export default function PrivacyPage() {
               <li><strong>זכות התנגדות:</strong> אתם רשאים להתנגד לעיבוד המידע שלכם למטרות מסוימות</li>
             </ul>
             <p className="text-gray-700 leading-relaxed mb-6">
-              כדי לממש את זכויותיכם, אנא צרו איתנו קשר דרך <Link href="/contact" className="text-[#1a6ea5] hover:underline">טופס יצירת קשר</Link> או בטלפון: <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a>.
+              כדי לממש את זכויותיכם, אנא צרו איתנו קשר דרך <Link href="/contact" className="text-[#1a6ea5] hover:underline">טופס יצירת קשר</Link> או בטלפון: <MeuhedetContactLink page="privacy" type="phone" href="tel:+972-50-883-8982" section="legal" className="text-[#1a6ea5] hover:underline">050-883-8982</MeuhedetContactLink>.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>7. עוגיות (Cookies) וכלי ניתוח</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>7. עוגיות (Cookies) וכלי ניתוח</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               האתר שלנו עשוי להשתמש בעוגיות (Cookies) ובכלי ניתוח כמו Google Analytics כדי לשפר את חוויית המשתמש ולנתח את השימוש באתר. המידע שנאסף הוא אנונימי ולא מזהה אתכם אישית.
             </p>
@@ -115,7 +103,7 @@ export default function PrivacyPage() {
               אתם יכולים להגדיר את הדפדפן שלכם לדחות עוגיות, אך זה עלול להשפיע על תפקוד חלק מהפונקציות באתר.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>8. שיתוף עם צדדים שלישיים</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>8. שיתוף עם צדדים שלישיים</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אנו לא מוכרים, משכירים או מעבירים את המידע האישי שלכם לצדדים שלישיים למטרות שיווקיות. אנו עשויים לשתף מידע עם:
             </p>
@@ -124,27 +112,27 @@ export default function PrivacyPage() {
               <li>רשויות משפטיות - אם נדרש לפי חוק או צו בית משפט</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>9. שמירת מידע</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>9. שמירת מידע</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
               אנו שומרים את המידע האישי שלכם כל עוד הוא נדרש למטרות שפורטו במדיניות זו, או כנדרש לפי חוק. לאחר מכן, המידע יימחק או יועבר לאנונימיות.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>10. עדכון המדיניות</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>10. עדכון המדיניות</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
               אנו רשאים לעדכן את מדיניות הפרטיות מעת לעת. כל עדכון יפורסם בדף זה עם תאריך העדכון. מומלץ לבדוק את המדיניות מעת לעת כדי להישאר מעודכנים.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>11. יצירת קשר</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>11. יצירת קשר</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אם יש לכם שאלות, בקשות או הערות בנוגע למדיניות הפרטיות שלנו, אנא צרו איתנו קשר:
             </p>
-            <div className="bg-gray-50 rounded-lg p-6 mb-6">
+            <div className="bg-white border-2 border-[#14161F] p-6 mb-6">
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-center gap-3">
                   <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
-                  טלפון: <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a>
+                  טלפון: <MeuhedetContactLink page="privacy" type="phone" href="tel:+972-50-883-8982" section="legal" className="text-[#1a6ea5] hover:underline">050-883-8982</MeuhedetContactLink>
                 </li>
                 <li className="flex items-center gap-3">
                   <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -162,12 +150,12 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>12. הסכמה</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>12. הסכמה</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
               בשימוש באתר זה ובמסירת מידע אישי, אתם מסכימים למדיניות הפרטיות שלנו. אם אינכם מסכימים למדיניות זו, אנא אל תשתמשו באתר ואל תמסרו מידע אישי.
             </p>
 
-            <div className="bg-blue-50 border-r-4 p-6 mt-8" style={{ borderColor: '#2A3080' }}>
+            <div className="border-2 bg-[#FFD23F] p-6 shadow-[5px_5px_0_#14161F] mt-8" style={{ borderColor: '#14161F' }}>
               <p className="text-gray-700">
                 <strong>הערה:</strong> מדיניות זו תואמת את חוק הגנת הפרטיות, התשמ&quot;א-1981, ותיקון 13 לחוק (שנכנס לתוקף באוגוסט 2025).
               </p>

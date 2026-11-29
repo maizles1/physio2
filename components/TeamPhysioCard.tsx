@@ -1,15 +1,19 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { TEAM_PHYSIO, isTeamPhysioConfigured, isPlaceholderValue } from '@/config/team.config'
+import { display, INK, PAPER, BLUE } from '@/components/home/boldTheme'
 
 /** Card for the team physiotherapist, used in "who treats you" sections. Hidden if not configured. */
 export default function TeamPhysioCard() {
   if (!isTeamPhysioConfigured()) return null
 
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div
+      className="flex items-start gap-4 border-2 p-5 sm:p-6 shadow-[6px_6px_0_#FFD23F]"
+      style={{ background: PAPER, borderColor: INK }}
+    >
       {TEAM_PHYSIO.imageSrc && (
-        <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-[#2080C0]/20">
+        <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden border-2" style={{ borderColor: INK }}>
           <Image
             src={TEAM_PHYSIO.imageSrc}
             alt={`${TEAM_PHYSIO.name}, פיזיותרפיסטית מוסמכת`}
@@ -21,20 +25,24 @@ export default function TeamPhysioCard() {
         </div>
       )}
       <div>
-        <h3 className="text-xl font-bold mb-1" style={{ color: '#2A3080' }}>
+        <h3
+          className={`${display.className} m-0! mb-1!`}
+          style={{ color: INK, fontSize: '2rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}
+        >
           {TEAM_PHYSIO.name}
         </h3>
-        <p className="text-sm font-medium mb-3" style={{ color: '#1a6ea5' }}>
+        <p className="m-0! mb-3!" style={{ color: '#1a6ea5', fontSize: '0.875rem', fontWeight: 700 }}>
           פיזיותרפיסטית מוסמכת (B.P.T)
           {!isPlaceholderValue(TEAM_PHYSIO.university) && ` · ${TEAM_PHYSIO.university}`}
         </p>
-        <p className="text-gray-700 text-sm leading-relaxed mb-4">
+        <p className="m-0! mb-4!" style={{ color: '#3b3f4c', fontSize: '0.9rem', lineHeight: 1.7 }}>
           פיזיותרפיסטית בצוות הקליני של הקליניקה, מתמחה ב{TEAM_PHYSIO.specialties.join(', ')}, תחת
           המתודולוגיה הקלינית של אנדריי מייזלס.
         </p>
         <Link
           href="/about#team"
-          className="inline-flex items-center gap-1 text-sm text-[#1a6ea5] font-semibold hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-bold underline decoration-2 underline-offset-4 hover:opacity-80"
+          style={{ color: INK, textDecorationColor: BLUE }}
         >
           עוד על הצוות
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

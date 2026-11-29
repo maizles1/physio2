@@ -1,5 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import LegalHero from '@/components/LegalHero'
+import MeuhedetContactLink from '@/components/MeuhedetContactLink'
+import { display } from '@/components/home/boldTheme'
 
 export const metadata: Metadata = {
   title: 'הצהרת נגישות',
@@ -11,30 +14,15 @@ export const metadata: Metadata = {
 
 export default function AccessibilityPage() {
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative text-white overflow-hidden py-12 sm:py-16" style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}>
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div 
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">הצהרת נגישות</h1>
-          <p className="text-lg sm:text-xl text-white">מחויבותנו לנגישות השירותים והאתר</p>
-        </div>
-      </section>
+    <div style={{ background: '#F3EEE5' }}>
+      <LegalHero title="הצהרת נגישות" subtitle="מחויבותנו לנגישות השירותים והאתר" href="/accessibility" />
 
       {/* Content */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
-            <div className="bg-blue-50 border-r-4 p-6 mb-8" style={{ borderColor: '#2A3080' }}>
-              <p className="text-lg font-semibold mb-2" style={{ color: '#2A3080' }}>
+            <div className="border-2 bg-[#FFD23F] p-6 shadow-[5px_5px_0_#14161F] mb-8" style={{ borderColor: '#14161F' }}>
+              <p className="text-lg font-semibold mb-2" style={{ color: '#14161F' }}>
                 עדכון אחרון: {new Date().toLocaleDateString('he-IL')}
               </p>
               <p className="text-gray-700">
@@ -42,14 +30,14 @@ export default function AccessibilityPage() {
               </p>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>נגישות האתר</h2>
+            <h2 className={`${display.className} mb-4!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>נגישות האתר</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אתר פיזיותרפיה.פלוס מופעל לפי תקן WCAG 2.1 ברמה AA. אנו עושים מאמצים מתמידים 
               להבטיח שכל דפי האתר והתוכן נגישים ונוחים לשימוש עבור כל המשתמשים, כולל אנשים 
               עם מוגבלויות.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>מה עשינו כדי לשפר את הנגישות?</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>מה עשינו כדי לשפר את הנגישות?</h2>
             <ul className="list-disc list-inside space-y-2 text-gray-700 mb-6">
               <li>תמיכה מלאה בכיוון RTL (עברית)</li>
               <li>ניגודיות צבעים מתאימה לקריאה</li>
@@ -60,23 +48,23 @@ export default function AccessibilityPage() {
               <li>תמיכה בקוראי מסך</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>נגישות הקליניקה</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>נגישות הקליניקה</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               הקליניקה שלנו ממוקמת במרכז כלניות, אשדוד, ואנו שואפים להבטיח נגישות פיזית 
               לכל המטופלים. הקליניקה נגישה לכיסאות גלגלים וכוללת שירותים נגישים.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>דיווח על בעיית נגישות</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>דיווח על בעיית נגישות</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אם נתקלתם בבעיית נגישות באתר או בקליניקה, נשמח לשמוע מכם. אנא צרו איתנו קשר:
             </p>
-            <div className="bg-gray-50 rounded-lg p-6 mb-6">
+            <div className="bg-white border-2 border-[#14161F] p-6 mb-6">
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-center gap-3">
                   <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
-                  טלפון: <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a>
+                  טלפון: <MeuhedetContactLink page="accessibility" type="phone" href="tel:+972-50-883-8982" section="legal" className="text-[#1a6ea5] hover:underline">050-883-8982</MeuhedetContactLink>
                 </li>
                 <li className="flex items-center gap-3">
                   <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,11 +82,11 @@ export default function AccessibilityPage() {
               </ul>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>פנייה לממונה על הנגישות</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>פנייה לממונה על הנגישות</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אם לא טיפלנו בבקשתכם בצורה מספקת, תוכלו לפנות לממונה על הנגישות במשרד הכלכלה והתעשייה:
             </p>
-            <div className="bg-gray-50 rounded-lg p-6">
+            <div className="bg-white border-2 border-[#14161F] p-6">
               <p className="text-gray-700 mb-2">
                 <strong>משרד הכלכלה והתעשייה - הממונה על נגישות</strong>
               </p>
@@ -107,7 +95,7 @@ export default function AccessibilityPage() {
               <p className="text-gray-700">דוא&quot;ל: <a href="mailto:negishut@economy.gov.il" className="text-[#1a6ea5] hover:underline">negishut@economy.gov.il</a></p>
             </div>
 
-            <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>הבטחת איכות</h2>
+            <h2 className={`${display.className} mb-4! mt-10!`} style={{ color: '#14161F', fontSize: '2.4rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>הבטחת איכות</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               אנו ממשיכים לשפר את הנגישות של האתר והשירותים שלנו. האתר נבדק באופן קבוע 
               לבעיות נגישות, ואנו פועלים לתיקון כל בעיה שזוהתה.

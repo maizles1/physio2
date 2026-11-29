@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
+import { display, INK, PAPER, YELLOW, BoldCtaRow } from '@/components/home/boldTheme'
 
 export const metadata: Metadata = {
   title: 'דף לא נמצא - 404',
@@ -13,61 +15,62 @@ export const metadata: Metadata = {
   },
 }
 
+const LINKS = [
+  { href: '/services', label: 'שירותים' },
+  { href: '/about', label: 'אודות' },
+  { href: '/blog', label: 'בלוג' },
+  { href: '/contact', label: 'קבע טיפול עכשיו' },
+]
+
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white flex items-center justify-center px-4">
-      <div className="max-w-2xl w-full text-center">
-        <div className="mb-8">
-          <h1 className="text-9xl font-bold text-primary-gradient bg-clip-text text-transparent mb-4">
-            404
-          </h1>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            הדף לא נמצא
-          </h2>
-          <p className="text-lg text-gray-600 mb-8">
-            נראה שהדף שביקשת לא קיים או הועבר למיקום אחר.
-          </p>
+    <section className="relative overflow-hidden py-20 sm:py-28 min-h-[70vh] flex items-center" style={{ background: INK }}>
+      <div className="container mx-auto px-5 relative max-w-3xl">
+        <div
+          className={`${display.className} leading-none select-none`}
+          style={{ color: YELLOW, fontSize: 'clamp(7rem, 30vw, 14rem)' }}
+          aria-hidden="true"
+        >
+          404
         </div>
+        <h1
+          className={`${display.className} m-0! mb-4!`}
+          style={{ color: PAPER, fontSize: 'clamp(3rem, 10vw, 5.5rem)', lineHeight: 0.9, fontWeight: 700, letterSpacing: 0 }}
+        >
+          הדף לא נמצא
+        </h1>
+        <p className="m-0! mb-8!" style={{ color: 'rgba(243,238,229,0.78)', fontSize: '1.125rem', lineHeight: 1.7 }}>
+          נראה שהדף שביקשת לא קיים או הועבר למיקום אחר.
+        </p>
 
-        <div className="space-y-4">
-          <Link
-            href="/"
-            className="inline-block btn btn-primary btn-large"
-          >
-            חזור לדף הבית
-          </Link>
-          
-          <div className="pt-8">
-            <p className="text-gray-600 mb-4">או נסה אחד מהקישורים הבאים:</p>
-            <div className="flex flex-wrap justify-center gap-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-3 rounded-md px-6 py-3.5 text-lg font-extrabold shadow-[5px_5px_0_#F3EEE5] hover:translate-x-[-3px] hover:translate-y-[3px] transition-all"
+          style={{ background: YELLOW, color: INK }}
+        >
+          חזור לדף הבית
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </Link>
+
+        <p className="m-0! mt-10! mb-4!" style={{ color: PAPER, fontSize: '1rem', fontWeight: 700 }}>
+          או נסה אחד מהקישורים הבאים:
+        </p>
+        <ul className="flex flex-wrap gap-3 list-none m-0! p-0! mb-10">
+          {LINKS.map((l) => (
+            <li key={l.href} className="m-0!">
               <Link
-                href="/services"
-                className="text-primary hover:underline"
+                href={l.href}
+                className="inline-block border-2 px-4 py-2 font-bold hover:bg-[#F3EEE5] hover:text-[#14161F] transition-colors"
+                style={{ borderColor: PAPER, color: PAPER }}
               >
-                שירותים
+                {l.label}
               </Link>
-              <Link
-                href="/about"
-                className="text-primary hover:underline"
-              >
-                אודות
-              </Link>
-              <Link
-                href="/blog"
-                className="text-primary hover:underline"
-              >
-                בלוג
-              </Link>
-              <Link
-                href="/contact"
-                className="text-primary hover:underline"
-              >
-                קבע טיפול עכשיו
-              </Link>
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+
+        <BoldCtaRow page="404" section="not_found" />
       </div>
-    </div>
+    </section>
   )
 }
