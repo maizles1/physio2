@@ -47,8 +47,8 @@ export default function PrivacyPage() {
               <p className="text-gray-700 mb-2"><strong>שם העסק:</strong> פיזיותרפיה.פלוס</p>
               <p className="text-gray-700 mb-2"><strong>בעל העסק:</strong> אנדריי מייזלס</p>
               <p className="text-gray-700 mb-2"><strong>כתובת:</strong> יקינטון 3, מרכז כלניות, אשדוד</p>
-              <p className="text-gray-700 mb-2"><strong>טלפון:</strong> <a href="tel:+972-50-883-8982" className="text-[#2080C0] hover:underline">050-883-8982</a></p>
-              <p className="text-gray-700"><strong>יצירת קשר:</strong> <Link href="/contact" className="text-[#2080C0] hover:underline">דרך טופס יצירת קשר</Link></p>
+              <p className="text-gray-700 mb-2"><strong>טלפון:</strong> <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a></p>
+              <p className="text-gray-700"><strong>יצירת קשר:</strong> <Link href="/contact" className="text-[#1a6ea5] hover:underline">דרך טופס יצירת קשר</Link></p>
             </div>
 
             <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>2. סוגי המידע שאנו אוספים</h2>
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
               <li><strong>זכות התנגדות:</strong> אתם רשאים להתנגד לעיבוד המידע שלכם למטרות מסוימות</li>
             </ul>
             <p className="text-gray-700 leading-relaxed mb-6">
-              כדי לממש את זכויותיכם, אנא צרו איתנו קשר דרך <Link href="/contact" className="text-[#2080C0] hover:underline">טופס יצירת קשר</Link> או בטלפון: <a href="tel:+972-50-883-8982" className="text-[#2080C0] hover:underline">050-883-8982</a>.
+              כדי לממש את זכויותיכם, אנא צרו איתנו קשר דרך <Link href="/contact" className="text-[#1a6ea5] hover:underline">טופס יצירת קשר</Link> או בטלפון: <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a>.
             </p>
 
             <h2 className="text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>7. עוגיות (Cookies) וכלי ניתוח</h2>
@@ -141,19 +141,19 @@ export default function PrivacyPage() {
             <div className="bg-gray-50 rounded-lg p-6 mb-6">
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-center gap-3">
-                  <svg className="w-5 h-5" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
-                  טלפון: <a href="tel:+972-50-883-8982" className="text-[#2080C0] hover:underline">050-883-8982</a>
+                  טלפון: <a href="tel:+972-50-883-8982" className="text-[#1a6ea5] hover:underline">050-883-8982</a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <svg className="w-5 h-5" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  יצירת קשר: <Link href="/contact" className="text-[#2080C0] hover:underline">דרך טופס יצירת קשר</Link>
+                  יצירת קשר: <Link href="/contact" className="text-[#1a6ea5] hover:underline">דרך טופס יצירת קשר</Link>
                 </li>
                 <li className="flex items-center gap-3">
-                  <svg className="w-5 h-5" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>

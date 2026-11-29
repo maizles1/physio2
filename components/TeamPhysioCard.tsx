@@ -24,7 +24,7 @@ export default function TeamPhysioCard() {
         <h3 className="text-xl font-bold mb-1" style={{ color: '#2A3080' }}>
           {TEAM_PHYSIO.name}
         </h3>
-        <p className="text-sm font-medium mb-3" style={{ color: '#2080C0' }}>
+        <p className="text-sm font-medium mb-3" style={{ color: '#1a6ea5' }}>
           פיזיותרפיסטית מוסמכת (B.P.T)
           {!isPlaceholderValue(TEAM_PHYSIO.university) && ` · ${TEAM_PHYSIO.university}`}
         </p>
@@ -34,7 +34,7 @@ export default function TeamPhysioCard() {
         </p>
         <Link
           href="/about#team"
-          className="inline-flex items-center gap-1 text-sm text-[#2080C0] font-semibold hover:underline"
+          className="inline-flex items-center gap-1 text-sm text-[#1a6ea5] font-semibold hover:underline"
         >
           עוד על הצוות
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

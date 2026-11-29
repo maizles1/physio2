@@ -62,7 +62,7 @@ export default function ReviewPage() {
               href={reviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-[#2080C0] hover:bg-[#004080] text-white font-bold text-lg py-4 px-8 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center gap-3 bg-[#1a6ea5] hover:bg-[#004080] text-white font-bold text-lg py-4 px-8 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
             >
               <svg 
                 className="w-6 h-6" 

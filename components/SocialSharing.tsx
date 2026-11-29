@@ -76,7 +76,7 @@ export default function SocialSharing({
     <div className={`flex ${variant === 'horizontal' ? 'flex-row gap-2' : 'flex-col gap-2'} ${className}`}>
       <button
         onClick={() => handleShare('facebook')}
-        className={`${buttonClass} bg-[#1877F2] text-white hover:bg-[#166FE5]`}
+        className={`${buttonClass} bg-[#166FE5] text-white hover:bg-[#1458C4]`}
         aria-label="שתף בפייסבוק"
       >
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,7 +87,7 @@ export default function SocialSharing({
 
       <button
         onClick={() => handleShare('whatsapp')}
-        className={`${buttonClass} bg-[#25D366] text-white hover:bg-[#20BA5A]`}
+        className={`${buttonClass} bg-[#25D366] text-[#14161F] hover:bg-[#20BA5A]`}
         aria-label="שתף ב-WhatsApp"
       >
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -98,7 +98,7 @@ export default function SocialSharing({
 
       <button
         onClick={() => handleShare('twitter')}
-        className={`${buttonClass} bg-[#1DA1F2] text-white hover:bg-[#1A91DA]`}
+        className={`${buttonClass} bg-[#1DA1F2] text-[#14161F] hover:bg-[#1A91DA]`}
         aria-label="שתף בטוויטר"
       >
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

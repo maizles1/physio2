@@ -148,7 +148,7 @@ export default function AdminLeadsClient() {
                     <div className="flex gap-2 shrink-0">
                       <a
                         href={`tel:${lead.phone}`}
-                        className="rounded-lg bg-[#2080C0] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1a6ea5]"
+                        className="rounded-lg bg-[#1a6ea5] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1a6ea5]"
                       >
                         התקשר
                       </a>
@@ -156,7 +156,7 @@ export default function AdminLeadsClient() {
                         href={`https://wa.me/${toWhatsApp(lead.phone)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg bg-[#25D366] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1ebe57]"
+                        className="rounded-lg bg-[#25D366] px-3 py-2 text-sm font-semibold text-[#14161F] hover:bg-[#1ebe57]"
                       >
                         WhatsApp
                       </a>

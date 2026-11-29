@@ -28,7 +28,7 @@ export default function ServiceInlineCta({ slug, whatsappMessage }: ServiceInlin
         <a
           href={`tel:${getContactPhoneTel()}`}
           onClick={() => track('click_to_call', seoConfig.contact.phone)}
-          className="inline-flex items-center justify-center rounded-xl bg-[#2080C0] px-4 py-3 font-bold text-white hover:bg-[#1a6ea5] transition-colors"
+          className="inline-flex items-center justify-center rounded-xl bg-[#1a6ea5] px-4 py-3 font-bold text-white hover:bg-[#2A3080] transition-colors"
         >
           התקשרו
         </a>
@@ -37,7 +37,7 @@ export default function ServiceInlineCta({ slug, whatsappMessage }: ServiceInlin
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp_click', `service_inline_${slug}`)}
-          className="inline-flex items-center justify-center rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white hover:bg-[#1ebe57] transition-colors"
+          className="inline-flex items-center justify-center rounded-xl bg-[#25D366] px-4 py-3 font-bold text-[#14161F] hover:bg-[#1ebe57] transition-colors"
         >
           WhatsApp
         </a>

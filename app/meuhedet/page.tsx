@@ -12,7 +12,6 @@ import MeuhedetStickyCTA from '@/components/MeuhedetStickyCTA'
 import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import LeadForm from '@/components/LeadForm'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
-import { manualReviews } from '@/config/manual-reviews.config'
 import { getUniversitySchema, getClinicPostalAddress, getOpeningHoursSpecification, getAshdodAreaServed, clinicSchemaIds, clinicEntity, clinicGeo } from '@/config/geo.config'
 import { seoConfig, getContactPhoneTel } from '@/config/seo.config'
 
@@ -226,7 +225,7 @@ function ContactButtons({
         section={section}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1ebe57] transition-colors"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-base font-bold text-[#14161F] shadow-md hover:bg-[#1ebe57] transition-colors"
       >
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
         שיחה בוואטסאפ
@@ -255,12 +254,6 @@ export default function MeuhedetPage() {
     },
     openingHoursSpecification: getOpeningHoursSpecification(),
     areaServed: getAshdodAreaServed(),
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      reviewCount: String(manualReviews.length),
-      bestRating: '5',
-    },
     medicalSpecialty: ['Physiotherapy', 'SportsMedicine', 'PhysicalTherapy'],
     availableService: injuries.map((i) => ({
       '@type': 'MedicalProcedure',
@@ -464,7 +457,7 @@ export default function MeuhedetPage() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2A3080] to-[#2080C0] shadow-md">
                       <Icon className="h-6 w-6 text-white" aria-hidden="true" />
                     </span>
-                    <span className="text-3xl font-extrabold leading-none" style={{ color: '#2080C0', opacity: 0.25 }} aria-hidden="true">
+                    <span className="text-3xl font-extrabold leading-none" style={{ color: '#1a6ea5' }} aria-hidden="true">
                       0{step.n}
                     </span>
                   </div>
@@ -634,7 +627,7 @@ export default function MeuhedetPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold mb-1.5" style={{ color: NAVY }}>
-                      <Link href={injury.href} className="hover:text-[#2080C0] transition-colors">
+                      <Link href={injury.href} className="hover:text-[#1a6ea5] transition-colors">
                         {injury.title}
                       </Link>
                     </h3>
@@ -743,7 +736,7 @@ export default function MeuhedetPage() {
                     <h3 className="text-base sm:text-lg font-bold text-[#2A3080] leading-snug">
                       {faq.q}
                     </h3>
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#2080C0] transition-transform group-open:rotate-45">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#2080C0]/10 text-[#1a6ea5] transition-transform group-open:rotate-45">
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </summary>
@@ -752,11 +745,17 @@ export default function MeuhedetPage() {
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-gray-600">
-              לא מצאתם תשובה? <Link href="/faq" className="text-[#2080C0] font-semibold hover:underline">שאלות נפוצות כלליות</Link>{' '}
+              לא מצאתם תשובה? <Link href="/faq" className="text-[#1a6ea5] font-semibold hover:underline">שאלות נפוצות כלליות</Link>{' '}
               או{' '}
-              <a href={`tel:${phoneTel}`} className="text-[#2080C0] font-semibold hover:underline">
+              <MeuhedetContactLink
+                page={PAGE}
+                type="phone"
+                href={`tel:${phoneTel}`}
+                section="faq"
+                className="text-[#1a6ea5] font-semibold hover:underline"
+              >
                 התקשרו אלינו ישירות
-              </a>
+              </MeuhedetContactLink>
               .
             </p>
           </div>

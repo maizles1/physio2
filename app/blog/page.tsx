@@ -91,7 +91,7 @@ export default function BlogPage() {
                 )}
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="px-3 py-1 text-sm font-medium rounded-full" style={{ background: '#E3F2FD', color: '#2080C0' }}>
+                    <span className="px-3 py-1 text-sm font-medium rounded-full" style={{ background: '#E3F2FD', color: '#1a6ea5' }}>
                       {post.category}
                     </span>
                     <span className="text-sm text-gray-500">{post.date}</span>
@@ -110,7 +110,7 @@ export default function BlogPage() {
                   <Link
                     href={`/blog/${post.slug}`}
                     className="inline-flex items-center gap-2 font-medium transition-colors"
-                    style={{ color: '#2080C0' }}
+                    style={{ color: '#1a6ea5' }}
                   >
                     קרא עוד
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

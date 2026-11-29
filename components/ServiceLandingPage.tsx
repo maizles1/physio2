@@ -170,12 +170,12 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline"
-                    style={{ color: '#2080C0' }}
+                    style={{ color: '#1a6ea5' }}
                   >
                     {page.evidence.sourceLabel}
                   </a>
                   {`). עוד במאמר `}
-                  <Link href={page.evidence.articleHref} className="underline" style={{ color: '#2080C0' }}>
+                  <Link href={page.evidence.articleHref} className="underline" style={{ color: '#1a6ea5' }}>
                     {page.evidence.articleLabel}
                   </Link>{'.'}
                 </p>
@@ -183,7 +183,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
 
               {review ? (
                 <figure className="my-6 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
-                  <div className="flex items-center gap-2 mb-2" aria-label={`דירוג ${review.rating} מתוך 5`}>
+                  <div className="flex items-center gap-2 mb-2" role="img" aria-label={`דירוג ${review.rating} מתוך 5`}>
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <svg key={i} className="w-4 h-4" viewBox="0 0 20 20" fill="#FBBF24" aria-hidden="true">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -207,7 +207,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
               <ul className="space-y-2 mb-8">
                 {page.includes.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     <span className="text-lg text-gray-700">{item}</span>
@@ -221,7 +221,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
               <ul className="space-y-2 mb-8">
                 {page.suitableFor.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     <span className="text-lg text-gray-700">{item}</span>
@@ -273,19 +273,19 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
               </h2>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/services" className="text-[#2080C0] font-medium hover:underline">
+                  <Link href="/services" className="text-[#1a6ea5] font-medium hover:underline">
                     כל שירותי הפיזיותרפיה
                   </Link>
                 </li>
                 {page.relatedServices.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-[#2080C0] font-medium hover:underline">
+                    <Link href={link.href} className="text-[#1a6ea5] font-medium hover:underline">
                       {link.title}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/contact" className="text-[#2080C0] font-medium hover:underline">
+                  <Link href="/contact" className="text-[#1a6ea5] font-medium hover:underline">
                     יצירת קשר וקביעת תור
                   </Link>
                 </li>
@@ -299,7 +299,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
                 <ul className="space-y-2">
                   {page.relatedReads.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="text-[#2080C0] font-medium hover:underline">
+                      <Link href={link.href} className="text-[#1a6ea5] font-medium hover:underline">
                         {link.title}
                       </Link>
                     </li>

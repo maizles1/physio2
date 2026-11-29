@@ -25,7 +25,7 @@ export default function ArticleAuthor() {
           <p className="text-lg font-bold" style={{ color: '#2A3080' }}>
             {authorEntity.name}
           </p>
-          <p className="mb-2 text-sm font-medium" style={{ color: '#2080C0' }}>
+          <p className="mb-2 text-sm font-medium" style={{ color: '#1a6ea5' }}>
             {authorEntity.jobTitle} · {clinicEntity.clinician.credentials} · {clinicEntity.clinician.university.nameHe}
           </p>
           <p className="mb-3 text-sm leading-relaxed text-gray-700">
@@ -34,7 +34,7 @@ export default function ArticleAuthor() {
           <Link
             href="/about"
             className="text-sm font-medium hover:underline"
-            style={{ color: '#2080C0' }}
+            style={{ color: '#1a6ea5' }}
           >
             קראו עוד על המטפל ←
           </Link>

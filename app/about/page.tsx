@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import ImageCarousel from '@/components/ImageCarousel'
 import { getMastersCredentialSchema, getUniversitySchema, getClinicEntityRef } from '@/config/geo.config'
 import {
@@ -330,7 +331,7 @@ export default function AboutPage() {
               <div>
                 <dt className="text-sm font-semibold text-gray-500">טלפון</dt>
                 <dd className="text-lg font-bold text-gray-900">
-                  <a href="tel:+972-50-883-8982" className="hover:underline" style={{ color: '#2080C0' }}>050-883-8982</a>
+                  <MeuhedetContactLink page="about" type="phone" href="tel:+972-50-883-8982" section="clinic_details" className="hover:underline text-[#1a6ea5]">050-883-8982</MeuhedetContactLink>
                 </dd>
               </div>
               <div>
@@ -421,7 +422,7 @@ export default function AboutPage() {
                   <h3 className="text-2xl font-bold mb-2" style={{ color: '#2A3080' }}>
                     אנדריי מייזלס (M.Sc) – מייסד, מנהל קליני ופיזיותרפיסט ספורט
                   </h3>
-                  <p className="text-lg mb-4" style={{ color: '#2080C0' }}>
+                  <p className="text-lg mb-4" style={{ color: '#1a6ea5' }}>
                     תואר שני <bdi dir="ltr">M.Sc</bdi> ותואר ראשון <bdi dir="ltr">B.P.T</bdi> בפיזיותרפיה, אוניברסיטת אריאל
                   </p>
 
@@ -453,25 +454,25 @@ export default function AboutPage() {
                     <h4 className="font-bold text-gray-900 mb-3">התמחויות:</h4>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-700">
                       <li className="flex items-center gap-2">
-                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         טיפול בכאבי גב, כתף, צוואר וברך
                       </li>
                       <li className="flex items-center gap-2">
-                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         שיקום לאחר ניתוחים
                       </li>
                       <li className="flex items-center gap-2">
-                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         שיקום וסטיבולרי - טיפול בסחרחורות
                       </li>
                       <li className="flex items-center gap-2">
-                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         טיפול במפרק הלסת (TMJ)
@@ -542,7 +543,7 @@ export default function AboutPage() {
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-700">
                       {TEAM_PHYSIO.specialties.map((specialty) => (
                         <li key={specialty} className="flex items-center gap-2">
-                          <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#2080C0' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                           </svg>
                           {specialty}

@@ -219,7 +219,7 @@ export default function Header() {
                 >
                   <Link
                     href={item.href}
-                    className="flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-[#2080C0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2080C0]/60 2xl:min-h-11 2xl:px-2.5 2xl:text-sm"
+                    className="flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-[#1a6ea5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2080C0]/60 2xl:min-h-11 2xl:px-2.5 2xl:text-sm"
                     aria-label={item.dropdown ? `${item.name} - תפריט עם אפשרויות נוספות` : item.name}
                     aria-expanded={item.dropdown ? activeDropdown === item.name : undefined}
                     aria-haspopup={item.dropdown ? 'true' : undefined}
@@ -237,7 +237,7 @@ export default function Header() {
                           <Link
                             key={subItem.name}
                             href={subItem.href}
-                            className="block px-4 py-2.5 text-sm text-gray-700 transition-colors hover:bg-blue-50 hover:text-[#2080C0]"
+                            className="block px-4 py-2.5 text-sm text-gray-700 transition-colors hover:bg-blue-50 hover:text-[#1a6ea5]"
                             role="menuitem"
                             aria-label={`${subItem.name} - ${item.name}`}
                           >
@@ -263,7 +263,7 @@ export default function Header() {
                     // ignore
                   }
                 }}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#25D366] px-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#20BA5A] 2xl:px-3"
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#25D366] px-2.5 text-sm font-semibold text-[#14161F] transition-colors hover:bg-[#20BA5A] 2xl:px-3"
                 aria-label="שלח הודעת WhatsApp"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -301,7 +301,7 @@ export default function Header() {
                     }
                   }
                 }}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#2080C0] px-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004080] 2xl:px-3"
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#1a6ea5] px-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004080] 2xl:px-3"
                 aria-label={`התקשר אלינו: ${phoneNumber}`}
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -326,7 +326,7 @@ export default function Header() {
                   }
                 }
               }}
-              className="p-2 bg-[#2080C0] text-white rounded-lg shadow-md hover:bg-[#004080] transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
+              className="p-2 bg-[#1a6ea5] text-white rounded-lg shadow-md hover:bg-[#004080] transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
               aria-label="התקשר"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -335,7 +335,7 @@ export default function Header() {
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-gray-700 hover:text-[#2080C0] hover:bg-blue-50 rounded-lg transition-colors"
+              className="p-2 text-gray-700 hover:text-[#1a6ea5] hover:bg-blue-50 rounded-lg transition-colors"
               aria-label={mobileMenuOpen ? "סגור תפריט" : "פתח תפריט"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -371,7 +371,7 @@ export default function Header() {
                       setMobileMenuOpen(false)
                       setActiveDropdown(null)
                     }}
-                    className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-[#2080C0] rounded-lg transition-colors"
+                    className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-[#1a6ea5] rounded-lg transition-colors"
                     role="menuitem"
                     aria-label={item.name}
                   >
@@ -387,7 +387,7 @@ export default function Header() {
                             setMobileMenuOpen(false)
                             setActiveDropdown(null)
                           }}
-                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-[#2080C0] rounded-lg transition-colors"
+                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-[#1a6ea5] rounded-lg transition-colors"
                           role="menuitem"
                           aria-label={`${subItem.name} - ${item.name}`}
                         >
@@ -430,7 +430,7 @@ export default function Header() {
                         // ignore
                       }
                     }}
-                    className="w-full text-center bg-[#25D366] hover:bg-[#20BA5A] text-white px-4 py-3 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                    className="w-full text-center bg-[#25D366] hover:bg-[#20BA5A] text-[#14161F] px-4 py-3 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
                     aria-label="שלח הודעת WhatsApp"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
