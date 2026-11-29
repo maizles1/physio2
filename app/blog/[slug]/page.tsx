@@ -7,7 +7,8 @@ import { getRelatedPosts, getPostFaq, getPostSeoTitle } from '@/lib/blog-utils'
 import { toIsoDate } from '@/lib/date-utils'
 import { authorEntity, getMedicalTopic } from '@/config/geo.config'
 import { optimizeMetaDescription } from '@/config/seo.config'
-import Breadcrumbs from '@/components/Breadcrumbs'
+import { ArrowLeft } from 'lucide-react'
+import { BLUE, BoldBreadcrumbs, BoldCtaRow, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
 import SocialSharing from '@/components/SocialSharing'
 import ArticleAuthor from '@/components/ArticleAuthor'
 import { sanitizeHtml } from '@/lib/security'
@@ -209,177 +210,177 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <article className="bg-white">
-      {/* Hero Section */}
-      <section className="relative text-white overflow-hidden py-12 sm:py-16" style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}>
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div 
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
+      <article style={{ background: PAPER }}>
+        <BoldSection surface="ink" className="pt-24! sm:pt-28!">
           <div className="max-w-4xl mx-auto">
-            <Breadcrumbs items={[
-              { label: 'דף בית', href: '/' },
-              { label: 'בלוג', href: '/blog' },
-              { label: displayTitle, href: `/blog/${post.slug}` }
-            ]} />
-            <span className="px-3 py-1 bg-white/20 rounded-full text-sm font-medium mb-4 inline-block">
+            <BoldBreadcrumbs
+              items={[
+                { label: 'דף בית', href: '/' },
+                { label: 'בלוג', href: '/blog' },
+                { label: displayTitle, href: `/blog/${post.slug}` },
+              ]}
+            />
+            <div className="mb-4 inline-block px-2.5 py-0.5 text-sm font-extrabold" style={{ background: YELLOW, color: INK }}>
               {post.category}
-            </span>
-            <h1 className="geo-headline text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">{displayTitle}</h1>
-            <p className="text-white text-base sm:text-lg">{post.date} · אנדריי מייזלס, פיזיותרפיסט (M.Sc)</p>
+            </div>
+            <h1
+              className="geo-headline m-0!"
+              style={{ color: PAPER, fontSize: 'clamp(1.9rem, 6vw, 3.1rem)', lineHeight: 1.15, fontWeight: 800, letterSpacing: 0 }}
+            >
+              {displayTitle}
+            </h1>
+            <p className="mt-4! mb-0!" style={{ color: SURFACES.ink.sub, fontSize: '1rem', lineHeight: 1.6 }}>
+              {post.date} · אנדריי מייזלס, פיזיותרפיסט (M.Sc)
+            </p>
           </div>
-        </div>
-      </section>
+        </BoldSection>
 
-      {/* Content */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            {/* Featured Image */}
-            {post.image && (
-              <div className="mb-8 rounded-xl overflow-hidden shadow-lg">
-                <div className="relative w-full h-64 sm:h-80 md:h-96">
-                  <Image
-                    src={post.image}
-                    alt={`תמונה המלווה את המאמר "${displayTitle}" - מאמר על פיזיותרפיה מאת אנדריי מייזלס`}
-                    fill
-                    className="object-cover w-full h-full"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 896px"
-                    priority
-                    quality={90}
-                  />
+        <section className="py-12 sm:py-16" style={{ background: PAPER }}>
+          <div className="container mx-auto px-5">
+            <div className="max-w-4xl mx-auto">
+              {post.image && (
+                <div className="relative mb-10">
+                  <div className="absolute inset-0 translate-x-[-10px] translate-y-[10px]" style={{ background: YELLOW }} aria-hidden="true" />
+                  <div className="relative h-64 w-full overflow-hidden border-2 sm:h-80 md:h-96" style={{ borderColor: INK }}>
+                    <Image
+                      src={post.image}
+                      alt={`תמונה המלווה את המאמר "${displayTitle}" - מאמר על פיזיותרפיה מאת אנדריי מייזלס`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 896px"
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="mb-8 border-b-2 pb-6" style={{ borderColor: INK }}>
+                <p className="geo-excerpt m-0! mb-6! border-r-4 pr-4" style={{ color: INK, borderColor: BLUE, fontSize: '1.2rem', lineHeight: 1.75, fontWeight: 600 }}>
+                  {post.excerpt}
+                </p>
+                <SocialSharing
+                  title={displayTitle}
+                  description={post.seoDescription?.trim() || post.excerpt}
+                  image={post.image}
+                  variant="horizontal"
+                  className="flex-wrap"
+                />
+              </div>
+              <div
+                className="prose prose-lg max-w-none prose-headings:mt-8 prose-headings:mb-4 prose-p:leading-relaxed prose-ul:space-y-2"
+                style={{ color: INK }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
+              />
+
+              <ArticleAuthor />
+
+              <div className="mt-12 border-2 bg-white p-6 shadow-[6px_6px_0_#14161F]" style={{ borderColor: INK }}>
+                <h2 className="m-0! mb-3!" style={{ color: INK, fontSize: '1.5rem', lineHeight: 1.3, fontWeight: 800, letterSpacing: 0 }}>
+                  שירותים רלוונטיים
+                </h2>
+                <p className="m-0! mb-5!" style={{ color: SURFACES.paper.sub, fontSize: '1rem', lineHeight: 1.7 }}>
+                  למדתם על הנושא? נשמח לעזור עם טיפול מקצועי. ראו את{' '}
+                  <Link href="/services" className="font-bold underline underline-offset-4" style={{ color: BLUE }}>
+                    השירותים שלנו
+                  </Link>{' '}
+                  או{' '}
+                  <Link href="/faq" className="font-bold underline underline-offset-4" style={{ color: BLUE }}>
+                    שאלות נפוצות
+                  </Link>
+                  .
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-2 border-2 px-5 py-2.5 font-extrabold"
+                    style={{ borderColor: INK, color: INK }}
+                  >
+                    כל השירותים
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 border-2 px-5 py-2.5 font-extrabold shadow-[4px_4px_0_#14161F]"
+                    style={{ borderColor: INK, background: YELLOW, color: INK }}
+                    aria-label="קבעו תור - עמוד יצירת קשר"
+                  >
+                    קבעו תור
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
-            )}
-            <div className="mb-6 pb-6 border-b border-gray-200">
-              <p className="geo-excerpt text-lg leading-relaxed text-gray-700 mb-6">
-                {post.excerpt}
-              </p>
-              <SocialSharing 
-                title={displayTitle}
-                description={post.seoDescription?.trim() || post.excerpt}
-                image={post.image}
-                variant="horizontal"
-              />
-            </div>
-            <div
-              className="prose prose-lg max-w-none prose-headings:mt-8 prose-headings:mb-4 prose-p:leading-relaxed prose-ul:space-y-2"
-              style={{
-                color: '#1f2937',
-              }}
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
-            />
 
-            <ArticleAuthor />
-            
-            {/* Related Services Links */}
-            <div className="mt-12 mb-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
-              <h2 className="text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                שירותים רלוונטיים
-              </h2>
-              <p className="text-gray-700 mb-4">
-                למדנו על הנושא? נשמח לעזור לך עם טיפול מקצועי. ראה את <Link href="/services" className="text-blue-600 hover:underline font-medium">השירותים שלנו</Link> או <Link href="/faq" className="text-blue-600 hover:underline font-medium">קרא שאלות נפוצות</Link>.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/services"
-                  className="inline-block bg-white text-blue-600 border-2 border-blue-600 hover:bg-blue-600 hover:text-white font-medium py-2 px-6 rounded-lg transition-all duration-200"
-                >
-                  כל השירותים
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-block bg-blue-600 text-white hover:bg-blue-700 font-medium py-2 px-6 rounded-lg transition-all duration-200"
-                >
-                  קבע תור
-                </Link>
+              <div className="mt-8 border-t-2 pt-6" style={{ borderColor: INK }}>
+                <SocialSharing
+                  title={displayTitle}
+                  description={post.seoDescription?.trim() || post.excerpt}
+                  image={post.image}
+                  variant="horizontal"
+                  className="flex-wrap"
+                />
               </div>
             </div>
-
-            <div className="mt-12 mb-8 text-center">
-              <Link
-                href="/contact"
-                className="btn btn-primary btn-large inline-flex items-center gap-2"
-                aria-label="קבע טיפול עכשיו - עמוד יצירת קשר"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                קבע טיפול עכשיו
-              </Link>
-            </div>
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <SocialSharing 
-                title={displayTitle}
-                description={post.seoDescription?.trim() || post.excerpt}
-                image={post.image}
-                variant="horizontal"
-              />
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Related Posts */}
-      {(() => {
-        const relatedPosts = getRelatedPosts(post, 3)
-        if (relatedPosts.length === 0) return null
-        
-        return (
-          <section className="py-16 bg-gray-50">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-8" style={{ color: '#2A3080' }}>
-                  מאמרים נוספים שעשויים לעניין אותך
+        <BoldSection surface="ink">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2
+              className={`${display.className} m-0! mb-3!`}
+              style={{ color: PAPER, fontSize: 'clamp(2.6rem, 9vw, 4.5rem)', lineHeight: 0.92, fontWeight: 700, letterSpacing: 0 }}
+            >
+              רוצים שנבדוק את זה אצלכם?
+            </h2>
+            <p className="m-0! mb-7!" style={{ color: SURFACES.ink.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+              כתבו לנו מה כואב, ונחזור אליכם לתיאום אבחון בקליניקה באשדוד
+            </p>
+            <BoldCtaRow surface="ink" page="blog" section="blog_post_cta" center />
+          </div>
+        </BoldSection>
+
+        {(() => {
+          const relatedPosts = getRelatedPosts(post, 3)
+          if (relatedPosts.length === 0) return null
+
+          return (
+            <BoldSection surface="paper">
+              <div className="max-w-5xl mx-auto">
+                <h2 className="m-0! mb-8!" style={{ color: INK, fontSize: 'clamp(1.6rem, 5vw, 2.2rem)', lineHeight: 1.2, fontWeight: 800, letterSpacing: 0 }}>
+                  מאמרים נוספים שעשויים לעניין אתכם
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {relatedPosts.map((relatedPost) => (
+                  {relatedPosts.map((relatedPost, i) => (
                     <Link
                       key={relatedPost.id}
                       href={`/blog/${relatedPost.slug}`}
-                      className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow"
+                      className="flex flex-col border-2 bg-white shadow-[5px_5px_0_#14161F] transition-all hover:translate-x-[-3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_#14161F]"
+                      style={{ borderColor: INK }}
                     >
-                      <div className="h-32 bg-gradient-to-br from-[#2080C0] to-[#2A3080]"></div>
-                      <div className="p-4">
-                        <span className="text-xs text-gray-500 mb-2 block">{relatedPost.date}</span>
-                        <h3 className="text-lg font-bold mb-2" style={{ color: '#2A3080' }}>
+                      <div className="h-2" style={{ background: i % 2 ? BLUE : YELLOW }} aria-hidden="true" />
+                      <div className="p-5">
+                        <div className="mb-2 text-xs font-bold" style={{ color: SURFACES.paper.sub }}>
+                          {relatedPost.date}
+                        </div>
+                        <h3 className="m-0! mb-2!" style={{ color: INK, fontSize: '1.1rem', lineHeight: 1.4, fontWeight: 800, letterSpacing: 0 }}>
                           {getPostSeoTitle(relatedPost)}
                         </h3>
-                        <p className="text-sm text-gray-600 line-clamp-2">{relatedPost.excerpt}</p>
+                        <p className="m-0! line-clamp-2" style={{ color: SURFACES.paper.sub, fontSize: '0.9rem', lineHeight: 1.6 }}>
+                          {relatedPost.excerpt}
+                        </p>
                       </div>
                     </Link>
                   ))}
                 </div>
+                <div className="mt-10 text-center">
+                  <Link href="/blog" className="inline-flex items-center gap-2 font-extrabold underline underline-offset-4 decoration-2" style={{ color: INK }}>
+                    חזרה לכל המאמרים
+                  </Link>
+                </div>
               </div>
-            </div>
-          </section>
-        )
-      })()}
-
-      {/* Back to Blog */}
-      <section className="py-8 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 font-medium transition-colors"
-              style={{ color: '#1a6ea5' }}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-              חזרה למאמרים נוספים
-            </Link>
-          </div>
-        </div>
-      </section>
-    </article>
+            </BoldSection>
+          )
+        })()}
+      </article>
     </>
   )
 }
