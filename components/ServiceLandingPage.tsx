@@ -1,12 +1,23 @@
 import Link from 'next/link'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import ClinicNapCta from '@/components/ClinicNapCta'
-import LeadForm from '@/components/LeadForm'
+import { ArrowLeft, Check } from 'lucide-react'
 import ServiceInlineCta from '@/components/ServiceInlineCta'
+import ServiceImage from '@/components/ServiceImage'
+import { BoldContact } from '@/components/home/BoldSections'
+import {
+  BoldBreadcrumbs,
+  BoldCtaRow,
+  BoldFaqList,
+  BoldHeading,
+  BoldSection,
+  BoldTitle,
+  INK,
+  PAPER,
+  SURFACES,
+  YELLOW,
+  display,
+} from '@/components/home/boldTheme'
 import { getReviewForService } from '@/config/manual-reviews.config'
 import { GOOGLE_RATING_DISPLAY } from '@/config/google-business.config'
-import ServiceFaqAccordion from '@/components/ServiceFaqAccordion'
-import ServiceImage from '@/components/ServiceImage'
 import type { ServiceLandingPageData } from '@/config/service-pages.config'
 import { absUrl } from '@/config/service-pages.config'
 import { getAshdodAreaServed, getClinicEntityRef } from '@/config/geo.config'
@@ -28,10 +39,42 @@ type ServiceLandingPageProps = {
   page: ServiceLandingPageData
 }
 
+/** Medium-size display heading for blocks inside a section (still an <h2>). */
+function BlockTitle({ color, children }: { color: string; children: React.ReactNode }) {
+  return (
+    <h2
+      className={`${display.className} m-0! mb-4!`}
+      style={{ color, fontSize: 'clamp(2.2rem, 7vw, 3rem)', lineHeight: 0.95, fontWeight: 700, letterSpacing: 0 }}
+    >
+      {children}
+    </h2>
+  )
+}
+
+function CheckList({ items, color, check }: { items: string[]; color: string; check: string }) {
+  return (
+    <ul className="list-none m-0! p-0! space-y-3">
+      {items.map((item) => (
+        <li key={item} className="m-0! flex items-start gap-3">
+          <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center" style={{ background: check }} aria-hidden="true">
+            <Check className="h-4 w-4" style={{ color: INK }} strokeWidth={3} />
+          </span>
+          <span className="text-[1.05rem] leading-relaxed" style={{ color }}>
+            {item}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
   const pageUrl = absUrl(`/services/${page.slug}`)
   const review = getReviewForService(page.slug)
   const clinicRef = getClinicEntityRef()
+  const trackPage = `service/${page.slug}`
+  const paper = SURFACES.paper
+  const ink = SURFACES.ink
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -53,8 +96,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
       '@type': 'ServiceChannel',
       serviceUrl: pageUrl,
       servicePhone: seoConfig.contact.phoneTel,
-      serviceLocation:
-        page.hubId === 'home-visits' ? getAshdodAreaServed() : clinicRef,
+      serviceLocation: page.hubId === 'home-visits' ? getAshdodAreaServed() : clinicRef,
     },
     hoursAvailable: [
       {
@@ -109,217 +151,219 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
       : null
 
   return (
-    <div className="bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }}
-      />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
+    <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} />
+      {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
 
-      <section
-        className="relative text-white overflow-hidden py-12 sm:py-16"
-        style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}
-      >
-        <div className="absolute inset-0 opacity-10" aria-hidden="true">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <Breadcrumbs
+      {/* Hero */}
+      <section className="relative overflow-hidden" style={{ background: INK }}>
+        <div className="container mx-auto px-5 relative pt-5 pb-12 sm:pt-10 lg:py-16">
+          <BoldBreadcrumbs
             items={[
               { label: 'דף בית', href: '/' },
               { label: 'שירותים', href: '/services' },
               { label: page.navTitle, href: `/services/${page.slug}` },
             ]}
           />
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">{page.h1}</h1>
-          <p className="text-lg sm:text-xl text-white max-w-3xl">{page.lead}</p>
-        </div>
-      </section>
-
-      <section className="py-12 sm:py-16">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-10 items-start max-w-6xl mx-auto">
-            <div className="flex-1">
-              {page.paragraphs.map((paragraph, i) => (
-                <div key={paragraph}>
-                  <p className="text-lg text-gray-700 leading-relaxed mb-5">{paragraph}</p>
-                  {i === 0 && (
-                    <ServiceInlineCta slug={page.slug} whatsappMessage={page.whatsappMessage} />
-                  )}
-                </div>
-              ))}
-              {page.evidence ? (
-                <p className="text-lg text-gray-700 leading-relaxed mb-5">
-                  {`${page.evidence.text} (`}
-                  <a
-                    href={page.evidence.doiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                    style={{ color: '#1a6ea5' }}
-                  >
-                    {page.evidence.sourceLabel}
-                  </a>
-                  {`). עוד במאמר `}
-                  <Link href={page.evidence.articleHref} className="underline" style={{ color: '#1a6ea5' }}>
-                    {page.evidence.articleLabel}
-                  </Link>{'.'}
-                </p>
-              ) : null}
-
-              {review ? (
-                <figure className="my-6 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
-                  <div className="flex items-center gap-2 mb-2" role="img" aria-label={`דירוג ${review.rating} מתוך 5`}>
-                    {Array.from({ length: review.rating }).map((_, i) => (
-                      <svg key={i} className="w-4 h-4" viewBox="0 0 20 20" fill="#FBBF24" aria-hidden="true">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                    <span className="text-sm text-gray-500">ביקורת בגוגל · {GOOGLE_RATING_DISPLAY}</span>
-                  </div>
-                  <blockquote className="text-gray-700 leading-relaxed line-clamp-5">&ldquo;{review.text}&rdquo;</blockquote>
-                  <figcaption className="mt-2 text-sm font-semibold text-gray-900">
-                    {review.authorName}
-                  </figcaption>
-                  <Link href="/testimonials" className="mt-2 inline-block text-sm underline" style={{ color: '#1a6ea5' }}>
-                    עוד המלצות מטופלים
-                  </Link>
-                </figure>
-              ) : null}
-
-              <h2 className="text-xl sm:text-2xl font-bold mb-4 mt-8" style={{ color: '#2A3080' }}>
-                מה כולל הטיפול?
-              </h2>
-              <ul className="space-y-2 mb-8">
-                {page.includes.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="text-lg text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                למי זה מתאים?
-              </h2>
-              <ul className="space-y-2 mb-8">
-                {page.suitableFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="text-lg text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                איך מתקדמים בטיפול?
-              </h2>
-              <p className="text-lg text-gray-700 leading-relaxed mb-8">{page.approach}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14 items-center">
+            <div>
+              <BoldTitle eyebrow="פיזיותרפיה.פלוס · אשדוד">{page.h1}</BoldTitle>
+              <p className="m-0! mt-5! max-w-xl" style={{ color: ink.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+                {page.lead}
+              </p>
+              <div className="mt-3 text-[0.95rem] font-bold" style={{ color: PAPER }}>
+                בניהולו הקליני של <span style={{ color: YELLOW }}>אנדריי מייזלס (M.Sc)</span>, לשעבר פיזיותרפיסט נבחרת ישראל בג׳ודו
+              </div>
+              <div className="mt-6">
+                <BoldCtaRow surface="ink" page={trackPage} section="hero" whatsappText={page.whatsappMessage} />
+              </div>
             </div>
-
-            <div className="w-full lg:w-[42%] lg:sticky lg:top-28">
-              <div className="rounded-xl shadow-xl overflow-hidden relative h-64 sm:h-80 lg:h-[420px]">
+            <div className="relative mx-auto w-[92%] max-w-lg lg:w-full pt-4 pb-6">
+              <div className="absolute inset-x-0 top-4 bottom-6 translate-x-4 translate-y-4" style={{ background: YELLOW }} aria-hidden="true" />
+              <div className="relative aspect-[4/3] overflow-hidden ring-[6px] ring-white shadow-2xl">
                 <ServiceImage
                   src={page.imagePath}
                   fallbackSrc={page.fallbackImagePath}
                   alt={page.imageAlt}
                   className="object-cover w-full h-full"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 1024px) 92vw, 45vw"
                   priority
                 />
               </div>
+              <div className="absolute top-1 right-8 h-7 w-24 rotate-[8deg] opacity-85" style={{ background: YELLOW }} aria-hidden="true" />
             </div>
           </div>
         </div>
+        {/* Quick facts */}
+        <div style={{ background: YELLOW }}>
+          <ul className="container mx-auto px-5 py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 list-none m-0!">
+            {[
+              <>
+                תור תוך{' '}
+                <span dir="ltr" className="inline-block">
+                  24–48
+                </span>{' '}
+                שעות
+              </>,
+              <>{GOOGLE_RATING_DISPLAY} בגוגל</>,
+              <>מרכז כלניות, אשדוד</>,
+            ].map((item, i) => (
+              <li key={i} className={`${display.className} m-0! flex items-center gap-6 text-[1.6rem] leading-none`} style={{ color: INK }}>
+                {i > 0 && (
+                  <span aria-hidden="true" style={{ color: '#1E78B8' }}>
+                    ✦
+                  </span>
+                )}
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {page.faqs.length > 0 ? (
-        <section className="py-12 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center" style={{ color: '#2A3080' }}>
-                שאלות נפוצות
-              </h2>
-              <ServiceFaqAccordion faqs={page.faqs} />
-            </div>
+      {/* About the treatment */}
+      <BoldSection surface="paper">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start">
+          <div className="max-w-2xl">
+            <BoldHeading surface="paper" index="01" label="על הטיפול" title={page.navTitle} />
+            {page.paragraphs.map((paragraph, i) => (
+              <div key={paragraph}>
+                <p className="m-0! mb-5!" style={{ color: paper.sub, fontSize: '1.08rem', lineHeight: 1.8 }}>
+                  {paragraph}
+                </p>
+                {i === 0 && <ServiceInlineCta slug={page.slug} whatsappMessage={page.whatsappMessage} />}
+              </div>
+            ))}
+            {page.evidence ? (
+              <p className="m-0! mb-5!" style={{ color: paper.sub, fontSize: '1.08rem', lineHeight: 1.8 }}>
+                {`${page.evidence.text} (`}
+                <a href={page.evidence.doiUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1a6ea5' }}>
+                  {page.evidence.sourceLabel}
+                </a>
+                {`). עוד במאמר `}
+                <Link href={page.evidence.articleHref} className="underline" style={{ color: '#1a6ea5' }}>
+                  {page.evidence.articleLabel}
+                </Link>
+                {'.'}
+              </p>
+            ) : null}
           </div>
-        </section>
+
+          {review ? (
+            <figure className="m-0! relative lg:sticky lg:top-28 p-6 pt-8" style={{ background: '#ffffff', boxShadow: `6px 6px 0 ${INK}`, border: `2px solid ${INK}` }}>
+              <div className={`${display.className} absolute -top-7 right-5 text-[5rem] leading-none`} style={{ color: YELLOW }} aria-hidden="true">
+                ״
+              </div>
+              <div className="flex items-center gap-2 mb-3" role="img" aria-label={`דירוג ${review.rating} מתוך 5`}>
+                <span className="tracking-[0.15em]" style={{ color: '#B47B00' }} aria-hidden="true">
+                  {'★'.repeat(review.rating)}
+                </span>
+                <span className="text-sm" style={{ color: '#4b5060' }}>
+                  ביקורת בגוגל · {GOOGLE_RATING_DISPLAY}
+                </span>
+              </div>
+              <blockquote className="m-0! leading-relaxed line-clamp-6" style={{ color: INK }}>
+                {review.text}
+              </blockquote>
+              <figcaption className="mt-4 border-t-2 pt-3 font-bold" style={{ borderColor: INK, color: INK }}>
+                {review.authorName}
+              </figcaption>
+              <Link href="/testimonials" className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4" style={{ color: '#1a6ea5' }}>
+                עוד המלצות מטופלים
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </figure>
+          ) : null}
+        </div>
+      </BoldSection>
+
+      {/* What's included / who it suits / how it progresses */}
+      <BoldSection surface="ink">
+        <div className="flex items-center gap-3 mb-8">
+          <div className={`${display.className} text-2xl leading-none`} style={{ color: YELLOW }}>
+            02
+          </div>
+          <div className="h-[2px] w-8" style={{ background: PAPER }} />
+          <div className="text-sm font-bold tracking-wide" style={{ color: PAPER }}>
+            איך זה עובד
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+          <div>
+            <BlockTitle color={PAPER}>מה כולל הטיפול?</BlockTitle>
+            <CheckList items={page.includes} color={PAPER} check={YELLOW} />
+          </div>
+          <div>
+            <BlockTitle color={PAPER}>למי זה מתאים?</BlockTitle>
+            <CheckList items={page.suitableFor} color={PAPER} check={YELLOW} />
+          </div>
+        </div>
+        <div className="mt-12 border-t pt-8 max-w-3xl" style={{ borderColor: ink.rule }}>
+          <BlockTitle color={YELLOW}>איך מתקדמים בטיפול?</BlockTitle>
+          <p className="m-0!" style={{ color: ink.sub, fontSize: '1.08rem', lineHeight: 1.8 }}>
+            {page.approach}
+          </p>
+        </div>
+      </BoldSection>
+
+      {/* FAQ */}
+      {page.faqs.length > 0 ? (
+        <BoldSection surface="paper">
+          <div className="max-w-3xl">
+            <BoldHeading surface="paper" index="03" label="שאלות נפוצות" title="לפני שמגיעים" />
+            <BoldFaqList surface="paper" faqs={page.faqs} />
+          </div>
+        </BoldSection>
       ) : null}
 
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                שירותים קשורים
-              </h2>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/services" className="text-[#1a6ea5] font-medium hover:underline">
-                    כל שירותי הפיזיותרפיה
+      {/* Related */}
+      <BoldSection surface="yellow">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div>
+            <BlockTitle color={INK}>שירותים קשורים</BlockTitle>
+            <ul className="list-none m-0! p-0! border-t-2" style={{ borderColor: INK }}>
+              {[{ href: '/services', title: 'כל שירותי הפיזיותרפיה' }, ...page.relatedServices, { href: '/contact', title: 'יצירת קשר וקביעת תור' }].map((link) => (
+                <li key={link.href} className="m-0! border-b-2" style={{ borderColor: INK }}>
+                  <Link href={link.href} className="group flex items-center justify-between gap-3 py-3.5 font-bold" style={{ color: INK }}>
+                    {link.title}
+                    <ArrowLeft className="h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                   </Link>
                 </li>
-                {page.relatedServices.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-[#1a6ea5] font-medium hover:underline">
+              ))}
+            </ul>
+          </div>
+          {page.relatedReads.length > 0 ? (
+            <div>
+              <BlockTitle color={INK}>לקריאה נוספת</BlockTitle>
+              <ul className="list-none m-0! p-0! border-t-2" style={{ borderColor: INK }}>
+                {page.relatedReads.map((link) => (
+                  <li key={link.href} className="m-0! border-b-2" style={{ borderColor: INK }}>
+                    <Link href={link.href} className="group flex items-center justify-between gap-3 py-3.5 font-bold" style={{ color: INK }}>
                       {link.title}
+                      <ArrowLeft className="h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link href="/contact" className="text-[#1a6ea5] font-medium hover:underline">
-                    יצירת קשר וקביעת תור
-                  </Link>
-                </li>
               </ul>
             </div>
-            {page.relatedReads.length > 0 ? (
-              <div>
-                <h2 className="text-xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                  לקריאה נוספת
-                </h2>
-                <ul className="space-y-2">
-                  {page.relatedReads.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className="text-[#1a6ea5] font-medium hover:underline">
-                        {link.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
+          ) : null}
         </div>
-      </section>
+      </BoldSection>
 
-      <section id="lead-form" className="py-12 bg-gray-50 scroll-mt-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto">
-            <LeadForm source="service" defaultArea={LEAD_AREA_BY_SLUG[page.slug] ?? ''} />
-          </div>
-        </div>
-      </section>
-
-      <ClinicNapCta whatsappMessage={page.whatsappMessage} />
+      <BoldContact
+        source="service"
+        page={trackPage}
+        defaultArea={LEAD_AREA_BY_SLUG[page.slug] ?? ''}
+        whatsappText={page.whatsappMessage}
+        index="04"
+        title={
+          <>
+            קובעים <br />
+            תור.
+          </>
+        }
+      />
     </div>
   )
 }

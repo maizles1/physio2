@@ -1,7 +1,9 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import ServiceImage from '@/components/ServiceImage'
-import Breadcrumbs from '@/components/Breadcrumbs'
+import { ArrowLeft, Check } from 'lucide-react'
+import { BoldContact } from '@/components/home/BoldSections'
+import { BoldBreadcrumbs, BoldCtaRow, BoldHeading, BoldSection, BoldTitle, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
 import { getClinicEntityRef } from '@/config/geo.config'
 import { clinicServiceNav, serviceLandingPages } from '@/config/service-pages.config'
 
@@ -219,235 +221,188 @@ export default function ServicesPage() {
     followup: service.details.join(', '),
   }))
 
+  const paper = SURFACES.paper
+  const ink = SURFACES.ink
+
   return (
-    <div className="bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
+    <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       {inlineSchemas.map((schema) => (
-        <script
-          key={String(schema.url)}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <script key={String(schema.url)} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      <section className="relative text-white overflow-hidden py-12 sm:py-16" style={{ background: 'linear-gradient(to bottom right, #2A3080, #2080C0, #40C0F0)' }}>
-        <div className="absolute inset-0 opacity-10" aria-hidden="true">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <Breadcrumbs items={[{ label: 'דף בית', href: '/' }, { label: 'שירותים', href: '/services' }]} />
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">שירותי פיזיותרפיה באשדוד</h1>
-          <p className="text-lg sm:text-xl text-white max-w-3xl">
-            מכון פיזיותרפיה פרטי במרכז כלניות: טיפול בכאבי גב ושריר-שלד, שיקום לאחר ניתוחים, שיקום וסטיבולרי, TMJ וביקורי בית.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-8 bg-blue-50/60 border-y border-blue-100">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-gray-700 leading-relaxed">
-              מבוטחי <strong>מאוחדת</strong> עם פציעת ספורט?{' '}
-              <Link href="/meuhedet" className="text-[#1a6ea5] font-semibold hover:underline">
-                לדף פיזיותרפיה לפציעות ספורט במסגרת מאוחדת
-              </Link>
+      {/* Hero */}
+      <section className="relative overflow-hidden" style={{ background: INK }}>
+        <div className="container mx-auto px-5 relative pt-5 pb-12 sm:pt-10 lg:py-16">
+          <BoldBreadcrumbs items={[{ label: 'דף בית', href: '/' }, { label: 'שירותים', href: '/services' }]} />
+          <div className="max-w-3xl">
+            <BoldTitle eyebrow="פיזיותרפיה.פלוס · אשדוד">שירותי פיזיותרפיה באשדוד</BoldTitle>
+            <p className="m-0! mt-5!" style={{ color: ink.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+              מכון פיזיותרפיה פרטי במרכז כלניות: טיפול בכאבי גב ושריר-שלד, שיקום לאחר ניתוחים, שיקום וסטיבולרי, TMJ וביקורי בית.
             </p>
+            <div className="mt-3 text-[0.95rem] font-bold" style={{ color: PAPER }}>
+              בניהולו הקליני של <span style={{ color: YELLOW }}>אנדריי מייזלס (M.Sc)</span>, לשעבר פיזיותרפיסט נבחרת ישראל בג׳ודו
+            </div>
+            <div className="mt-6">
+              <BoldCtaRow surface="ink" page="services" section="hero" />
+            </div>
+          </div>
+        </div>
+        <div style={{ background: YELLOW }}>
+          <div className="container mx-auto px-5 py-3 text-center">
+            <Link href="/meuhedet" className={`${display.className} inline-flex items-center gap-3 text-[1.6rem] leading-none`} style={{ color: INK }}>
+              מבוטחי מאוחדת עם פציעת ספורט? לדף מאוחדת
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ color: '#2A3080' }}>
-              עמודי שירות באשדוד
-            </h2>
-            <p className="text-lg text-gray-700">
-              דפי שירות ייעודיים לחיפושים מקומיים, בנוסף לפירוט כאן בעמוד. פציעות ספורט במאוחדת נשארות בדף{' '}
-              <Link href="/meuhedet" className="text-[#1a6ea5] font-semibold hover:underline">
-                /meuhedet
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {landingHubCards.map((card) => (
-              <article
-                key={card.id}
-                id={card.id}
-                className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow"
+      {/* Service pages */}
+      <BoldSection surface="paper">
+        <BoldHeading surface="paper" index="01" label="עמודי שירות" title="במה אנחנו מטפלים" />
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 list-none m-0! p-0!">
+          {landingHubCards.map((card) => (
+            <li key={card.id} id={card.id} className="m-0! scroll-mt-28">
+              <Link
+                href={card.href}
+                className="group flex h-full flex-col border-2 bg-white transition-transform hover:-translate-y-1"
+                style={{ borderColor: INK, boxShadow: `5px 5px 0 ${INK}` }}
+                aria-label={`${card.title} — ${card.cta}`}
               >
-                <Link href={card.href} className="block group" aria-label={`${card.title} — ${card.cta}`}>
-                  <div className="relative h-48 overflow-hidden">
-                    <ServiceImage
-                      src={card.imagePath}
-                      fallbackSrc={card.imagePath}
-                      alt={card.title}
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#1a6ea5] transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="text-gray-700 leading-relaxed mb-4">{card.description}</p>
-                    <span className="text-[#1a6ea5] font-semibold">{card.cta} ←</span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <ServiceImage
+                    src={card.imagePath}
+                    fallbackSrc={card.imagePath}
+                    alt={card.title}
+                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2 px-4 py-3" style={{ background: INK }}>
+                  <h3 className={`${display.className} m-0!`} style={{ color: PAPER, fontSize: '1.9rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>
+                    {card.title}
+                  </h3>
+                  <ArrowLeft className="h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-x-1" style={{ color: YELLOW }} aria-hidden="true" />
+                </div>
+                <div className="flex-1 p-4 text-[0.95rem] leading-relaxed" style={{ color: paper.sub }}>
+                  {card.description}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-      <section className="py-8 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-xl font-bold mb-4" style={{ color: '#2A3080' }}>
-              עוד שירותים בקליניקה
-            </h2>
-            <ul className="flex flex-wrap gap-3">
-              {clinicServiceNav
-                .filter((item) => !serviceLandingPages.some((page) => page.hubId === item.id))
-                .map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      href={item.href}
-                      className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#1a6ea5] font-medium hover:border-[#2080C0]"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              <li>
+        <div className="mt-12">
+          <h2 className={`${display.className} m-0! mb-4!`} style={{ color: INK, fontSize: '2.2rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 }}>
+            עוד שירותים בקליניקה
+          </h2>
+          <ul className="flex flex-wrap gap-3 list-none m-0! p-0!">
+            {[
+              ...clinicServiceNav.filter((item) => !serviceLandingPages.some((page) => page.hubId === item.id)),
+              { id: 'contact', title: 'יצירת קשר', href: '/contact' },
+            ].map((item) => (
+              <li key={item.id} className="m-0!">
                 <Link
-                  href="/contact"
-                  className="inline-block bg-white border border-gray-200 rounded-lg px-4 py-2 text-[#1a6ea5] font-medium hover:border-[#2080C0]"
+                  href={item.href}
+                  className="inline-flex items-center gap-2 border-2 bg-white px-4 py-2 font-bold hover:bg-[#FFD23F] transition-colors"
+                  style={{ borderColor: INK, color: INK }}
                 >
-                  יצירת קשר
+                  {item.title}
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
         </div>
-      </section>
+      </BoldSection>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="space-y-16">
-            {inlineServices.map((service, index) => (
-              <article
-                key={service.id}
-                id={service.id}
-                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center`}
-              >
-                <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                    {service.title}
-                  </h2>
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg border-r-4" style={{ borderColor: '#2080C0' }}>
-                    <p className="text-lg text-gray-700 leading-relaxed">
-                      {service.description}
-                    </p>
+      {/* In-page service details */}
+      <BoldSection surface="ink">
+        <BoldHeading surface="ink" index="02" label="פירוט טיפולים" title="מה כולל כל טיפול" />
+        <div className="space-y-16">
+          {inlineServices.map((service, index) => (
+            <article
+              key={service.id}
+              id={service.id}
+              className={`scroll-mt-28 flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-10 items-center border-t pt-12`}
+              style={{ borderColor: ink.rule }}
+            >
+              <div className="flex-1">
+                <h2 className={`${display.className} m-0! mb-4!`} style={{ color: PAPER, fontSize: 'clamp(2.4rem, 7vw, 3.4rem)', lineHeight: 0.95, fontWeight: 700, letterSpacing: 0 }}>
+                  {service.title}
+                </h2>
+                <p className="m-0! mb-6! border-r-4 pr-4" style={{ borderColor: YELLOW, color: ink.sub, fontSize: '1.08rem', lineHeight: 1.75 }}>
+                  {service.description}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-6">
+                  <div>
+                    <h3 className="m-0! mb-3!" style={{ color: YELLOW, fontSize: '1.15rem', fontWeight: 800, letterSpacing: 0 }}>
+                      מה כולל הטיפול?
+                    </h3>
+                    <ul className="list-none m-0! p-0! space-y-2">
+                      {service.details.slice(0, 4).map((detail) => (
+                        <li key={detail} className="m-0! flex items-start gap-2" style={{ color: PAPER }}>
+                          <Check className="h-5 w-5 mt-0.5 flex-shrink-0" style={{ color: YELLOW }} aria-hidden="true" />
+                          {detail}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                    מה כולל הטיפול?
-                  </h3>
-                  <ol className="space-y-3 mb-6 list-decimal list-inside">
-                    {service.details.slice(0, 4).map((detail) => (
-                      <li key={detail} className="text-lg text-gray-700">
-                        {detail}
-                      </li>
-                    ))}
-                  </ol>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                    למי מתאים?
-                  </h3>
-                  <ul className="space-y-2 mb-6">
-                    {service.audience.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <svg className="w-5 h-5 flex-shrink-0 mt-1" style={{ color: '#1a6ea5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span className="text-lg text-gray-700">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: '#2A3080' }}>
-                    איך מתקדמים?
-                  </h3>
-                  <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-                    {service.expectedResults}
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Link
-                      href="/contact"
-                      className="inline-block text-white font-bold py-3 px-8 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl text-center"
-                      style={{ background: 'linear-gradient(to left, #2080C0, #2A3080)' }}
-                      aria-label={`קבע תור לטיפול ב${service.title}`}
-                    >
-                      קבע תור לטיפול
-                    </Link>
-                    <Link
-                      href={service.blogHref}
-                      className="inline-block text-[#1a6ea5] border-2 border-[#2080C0] font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-[#1a6ea5] hover:text-white text-center"
-                    >
-                      {service.blogLabel}
-                    </Link>
-                    {service.extraHref ? (
-                      <Link
-                        href={service.extraHref}
-                        className="inline-block text-[#2A3080] border-2 border-[#2A3080] font-bold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-[#2A3080] hover:text-white text-center"
-                      >
-                        {service.extraLabel}
-                      </Link>
-                    ) : null}
+                  <div>
+                    <h3 className="m-0! mb-3!" style={{ color: YELLOW, fontSize: '1.15rem', fontWeight: 800, letterSpacing: 0 }}>
+                      למי מתאים?
+                    </h3>
+                    <ul className="list-none m-0! p-0! space-y-2">
+                      {service.audience.map((item) => (
+                        <li key={item} className="m-0! flex items-start gap-2" style={{ color: PAPER }}>
+                          <Check className="h-5 w-5 mt-0.5 flex-shrink-0" style={{ color: YELLOW }} aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-                <div className="flex-1 w-full">
-                  <div className="h-64 sm:h-80 md:h-96 lg:h-[500px] rounded-xl shadow-xl overflow-hidden relative">
+                <h3 className="m-0! mb-2!" style={{ color: YELLOW, fontSize: '1.15rem', fontWeight: 800, letterSpacing: 0 }}>
+                  איך מתקדמים?
+                </h3>
+                <p className="m-0! mb-6!" style={{ color: ink.sub, fontSize: '1.02rem', lineHeight: 1.75 }}>
+                  {service.expectedResults}
+                </p>
+                <BoldCtaRow surface="ink" page="services" section={service.id} />
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <Link href={service.blogHref} className="inline-flex items-center gap-1.5 font-bold underline underline-offset-4" style={{ color: YELLOW }}>
+                    {service.blogLabel}
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  {service.extraHref ? (
+                    <Link href={service.extraHref} className="inline-flex items-center gap-1.5 font-bold underline underline-offset-4" style={{ color: YELLOW }}>
+                      {service.extraLabel}
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+              <div className="flex-1 w-full">
+                <div className="relative pt-3 pb-5">
+                  <div className="absolute inset-x-0 top-3 bottom-5 translate-x-3 translate-y-3" style={{ background: YELLOW }} aria-hidden="true" />
+                  <div className="relative aspect-[4/3] overflow-hidden ring-[6px] ring-white">
                     <ServiceImage
                       src={service.imagePath}
                       fallbackSrc={service.imagePath}
                       alt={`${service.title} - טיפול פיזיותרפי מקצועי בקליניקת פיזיותרפיה.פלוס באשדוד`}
                       className="object-cover w-full h-full"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 1024px) 100vw, 45vw"
                     />
-                    <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-10 pointer-events-none`} aria-hidden="true"></div>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </BoldSection>
 
-      <section className="py-16 text-white" style={{ background: 'linear-gradient(to left, #2A3080, #2080C0)' }}>
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-            מוכנים להתחיל את תהליך השיקום?
-          </h2>
-          <p className="text-lg sm:text-xl mb-8 text-white">
-            צרו איתנו קשר עוד היום וקבלו ייעוץ מקצועי — הקליניקה במרכז כלניות, אשדוד
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-white text-[#2A3080] hover:bg-blue-50 font-bold py-4 px-8 rounded-lg transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105 text-lg"
-          >
-            קבע טיפול עכשיו
-          </Link>
-        </div>
-      </section>
+      <BoldContact source="service" page="services" index="03" title={<>קובעים <br />תור.</>} />
     </div>
   )
 }
