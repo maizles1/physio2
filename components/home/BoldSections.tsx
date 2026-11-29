@@ -175,8 +175,8 @@ export function BoldPainPicker() {
 
 /* ---------------------------------- 02: reviews ---------------------------------- */
 
-export function BoldReviews() {
-  const reviews = getTopManualReviews(4)
+export function BoldReviews({ index = '03', count = 4 }: { index?: string; count?: number } = {}) {
+  const reviews = getTopManualReviews(count)
   const reviewUrl = getReviewUrl()
   if (reviews.length === 0) return null
   const s = SURFACES.ink
@@ -184,7 +184,7 @@ export function BoldReviews() {
     <BoldSection surface="ink">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
         <div className="[&>div]:mb-0!">
-          <BoldHeading surface="ink" index="03" label="ביקורות בגוגל" title="מה אומרים עלינו" />
+          <BoldHeading surface="ink" index={index} label="ביקורות בגוגל" title="מה אומרים עלינו" />
         </div>
         <div className="flex items-end gap-4">
           <div className={`${display.className} leading-[0.8]`} style={{ color: YELLOW, fontSize: 'clamp(5rem, 18vw, 8rem)' }}>
@@ -495,6 +495,7 @@ export function BoldContact({
   defaultArea = '',
   whatsappText = 'שלום, אשמח לקבוע תור',
   index = '08',
+  formSubtitle,
   title = (
     <>
       מתחילים <br />
@@ -507,6 +508,7 @@ export function BoldContact({
   defaultArea?: string
   whatsappText?: string
   index?: string
+  formSubtitle?: string
   title?: React.ReactNode
 } = {}) {
   const s = SURFACES.ink
@@ -580,7 +582,7 @@ export function BoldContact({
           </address>
         </div>
         <div style={{ boxShadow: `8px 8px 0 ${YELLOW}` }}>
-          <LeadForm source={source} defaultArea={defaultArea} />
+          <LeadForm source={source} defaultArea={defaultArea} {...(formSubtitle ? { subtitle: formSubtitle } : {})} />
         </div>
       </div>
     </BoldSection>
