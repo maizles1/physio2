@@ -263,7 +263,7 @@ export default function LeadForm({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-l from-[#2A3080] via-[#2080C0] to-[#40C0F0] px-6 py-4 text-lg font-bold text-white shadow-md transition-opacity hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-[#2080C0]/30 disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#14161F] px-6 py-4 text-lg font-extrabold text-white shadow-[4px_4px_0_#FFD23F] transition-transform hover:translate-x-[-2px] hover:translate-y-[2px] focus:outline-none focus:ring-4 focus:ring-[#FFD23F]/60 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? 'שולח…' : 'חזרו אליי'}
       </button>

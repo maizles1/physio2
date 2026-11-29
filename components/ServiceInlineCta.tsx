@@ -22,13 +22,13 @@ export default function ServiceInlineCta({ slug, whatsappMessage }: ServiceInlin
   }
 
   return (
-    <div className="my-6 rounded-2xl border border-blue-100 bg-blue-50 p-4 sm:p-5">
-      <p className="font-bold text-[#2A3080] mb-3">רוצים לבדוק אם הטיפול מתאים לכם?</p>
+    <div className="my-7 border-2 border-[#14161F] bg-white p-4 sm:p-5 shadow-[6px_6px_0_#FFD23F]">
+      <div className="font-extrabold text-[#14161F] text-lg mb-3">רוצים לבדוק אם הטיפול מתאים לכם?</div>
       <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
         <a
           href={`tel:${getContactPhoneTel()}`}
           onClick={() => track('click_to_call', seoConfig.contact.phone)}
-          className="inline-flex items-center justify-center rounded-xl bg-[#1a6ea5] px-4 py-3 font-bold text-white hover:bg-[#2A3080] transition-colors"
+          className="inline-flex items-center justify-center rounded-md bg-[#14161F] px-5 py-3 font-bold text-white hover:opacity-85 transition-opacity"
         >
           התקשרו
         </a>
@@ -37,14 +37,14 @@ export default function ServiceInlineCta({ slug, whatsappMessage }: ServiceInlin
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp_click', `service_inline_${slug}`)}
-          className="inline-flex items-center justify-center rounded-xl bg-[#25D366] px-4 py-3 font-bold text-[#14161F] hover:bg-[#1ebe57] transition-colors"
+          className="inline-flex items-center justify-center rounded-md bg-[#25D366] px-5 py-3 font-extrabold text-[#14161F] hover:bg-[#1ebe57] transition-colors"
         >
           WhatsApp
         </a>
         <a
           href="#lead-form"
           onClick={() => track('button_click', `service_inline_form_${slug}`)}
-          className="col-span-2 inline-flex items-center justify-center rounded-xl border-2 border-[#2080C0] px-4 py-2.5 font-semibold text-[#2A3080] hover:bg-white transition-colors"
+          className="col-span-2 inline-flex items-center justify-center rounded-md border-2 border-[#14161F] px-5 py-2.5 font-bold text-[#14161F] hover:bg-[#F3EEE5] transition-colors"
         >
           השאירו פרטים ונחזור אליכם
         </a>

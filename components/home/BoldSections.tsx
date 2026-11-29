@@ -483,21 +483,46 @@ export function BoldFAQ() {
 
 /* ---------------------------------- 07: contact ---------------------------------- */
 
-export function BoldContact() {
+type LeadSource = 'home' | 'contact' | 'service' | 'meuhedet' | 'misrad-habitachon' | 'vertigo'
+
+/**
+ * Contact section with WhatsApp / phone buttons, address and hours, and the lead form.
+ * Keeps id="lead-form" (links and the tag check rely on it).
+ */
+export function BoldContact({
+  source = 'home',
+  page = 'home',
+  defaultArea = '',
+  whatsappText = 'שלום, אשמח לקבוע תור',
+  index = '08',
+  title = (
+    <>
+      מתחילים <br />
+      לזוז.
+    </>
+  ),
+}: {
+  source?: LeadSource
+  page?: string
+  defaultArea?: string
+  whatsappText?: string
+  index?: string
+  title?: React.ReactNode
+} = {}) {
   const s = SURFACES.ink
   return (
     <BoldSection surface="ink" id="lead-form" className="scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
-          <BoldHeading surface="ink" index="08" label="קביעת תור" title={<>מתחילים <br />לזוז.</>} />
+          <BoldHeading surface="ink" index={index} label="קביעת תור" title={title} />
           <div className="max-w-md text-[1.05rem] leading-relaxed mb-6" style={{ color: s.sub }}>
             כתבו לנו בוואטסאפ או התקשרו, ונמצא תור תוך {withRanges('24–48')} שעות. לא נוח לדבר? השאירו פרטים בטופס ונחזור אליכם.
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <MeuhedetContactLink
-              page="home"
+              page={page}
               type="whatsapp"
-              href={homeWhatsappHref('שלום, אשמח לקבוע תור')}
+              href={homeWhatsappHref(whatsappText)}
               section="cta_section"
               target="_blank"
               rel="noopener noreferrer"
@@ -507,7 +532,7 @@ export function BoldContact() {
               כתבו לנו ב-WhatsApp
             </MeuhedetContactLink>
             <MeuhedetContactLink
-              page="home"
+              page={page}
               type="phone"
               href={`tel:${getContactPhoneTel()}`}
               section="cta_section"
@@ -517,19 +542,45 @@ export function BoldContact() {
               <div style={{ color: PAPER }}>{seoConfig.contact.phone}</div>
             </MeuhedetContactLink>
           </div>
-          <div className="mt-6 text-sm" style={{ color: s.sub }}>
-            יקינטון 3, מרכז כלניות, אשדוד · א׳–ה׳{' '}
-            <span dir="ltr" className="inline-block">
-              08:00–20:00
-            </span>{' '}
-            · ו׳{' '}
-            <span dir="ltr" className="inline-block">
-              08:00–14:00
-            </span>
-          </div>
+          <address className="mt-7 not-italic border-t pt-4 text-sm leading-7" style={{ borderColor: s.rule, color: s.sub }}>
+            <div>
+              <strong style={{ color: PAPER }}>פיזיותרפיה.פלוס</strong> · יקינטון 3, מרכז כלניות, אשדוד
+            </div>
+            <div>
+              א׳–ה׳{' '}
+              <span dir="ltr" className="inline-block">
+                08:00–20:00
+              </span>{' '}
+              · ו׳{' '}
+              <span dir="ltr" className="inline-block">
+                08:00–14:00
+              </span>{' '}
+              · שבת סגור
+            </div>
+            <div className="mt-1 flex gap-4">
+              <a
+                href="https://waze.com/ul?q=31.783106159195388,34.65489203389065&navigate=yes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-4"
+                style={{ color: YELLOW }}
+              >
+                ניווט ב-Waze
+              </a>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=31.783106159195388,34.65489203389065"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-4"
+                style={{ color: YELLOW }}
+              >
+                Google Maps
+              </a>
+            </div>
+          </address>
         </div>
         <div style={{ boxShadow: `8px 8px 0 ${YELLOW}` }}>
-          <LeadForm source="home" />
+          <LeadForm source={source} defaultArea={defaultArea} />
         </div>
       </div>
     </BoldSection>
