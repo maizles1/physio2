@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { authorEntity, clinicEntity } from '@/config/geo.config'
-import { BLUE, INK, PAPER, SURFACES, YELLOW } from '@/components/home/boldTheme'
+import { INK, PAPER, SURFACES, YELLOW } from '@/components/home/boldTheme'
 
 export default function ArticleAuthor() {
   return (
@@ -30,7 +30,7 @@ export default function ArticleAuthor() {
           <p className="m-0!" style={{ color: INK, fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3 }}>
             {authorEntity.name}
           </p>
-          <p className="mt-1! mb-2!" style={{ color: BLUE, fontSize: '0.875rem', fontWeight: 700, lineHeight: 1.5 }}>
+          <p className="mt-1! mb-2!" style={{ color: '#1a6ea5', fontSize: '0.875rem', fontWeight: 700, lineHeight: 1.5 }}>
             {authorEntity.jobTitle} · {clinicEntity.clinician.credentials} · {clinicEntity.clinician.university.nameHe}
           </p>
           <p className="m-0! mb-3!" style={{ color: SURFACES.paper.sub, fontSize: '0.925rem', lineHeight: 1.7 }}>

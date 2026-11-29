@@ -280,11 +280,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </h2>
                 <p className="m-0! mb-5!" style={{ color: SURFACES.paper.sub, fontSize: '1rem', lineHeight: 1.7 }}>
                   למדתם על הנושא? נשמח לעזור עם טיפול מקצועי. ראו את{' '}
-                  <Link href="/services" className="font-bold underline underline-offset-4" style={{ color: BLUE }}>
+                  <Link href="/services" className="font-bold underline underline-offset-4" style={{ color: '#1a6ea5' }}>
                     השירותים שלנו
                   </Link>{' '}
                   או{' '}
-                  <Link href="/faq" className="font-bold underline underline-offset-4" style={{ color: BLUE }}>
+                  <Link href="/faq" className="font-bold underline underline-offset-4" style={{ color: '#1a6ea5' }}>
                     שאלות נפוצות
                   </Link>
                   .

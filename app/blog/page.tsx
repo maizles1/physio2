@@ -105,7 +105,7 @@ export default function BlogPage() {
                   <Link
                     href={`/blog/${post.slug}`}
                     className="inline-flex items-center gap-2 self-start font-extrabold"
-                    style={{ color: BLUE }}
+                    style={{ color: '#1a6ea5' }}
                     aria-label={`קראו עוד: ${getPostSeoTitle(post)}`}
                   >
                     קראו עוד

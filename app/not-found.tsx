@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import { display, INK, PAPER, YELLOW, BoldCtaRow } from '@/components/home/boldTheme'
+import { display, INK, PAPER, YELLOW } from '@/components/home/boldTheme'
 
 export const metadata: Metadata = {
   title: 'דף לא נמצא - 404',
@@ -55,7 +55,7 @@ export default function NotFound() {
         <p className="m-0! mt-10! mb-4!" style={{ color: PAPER, fontSize: '1rem', fontWeight: 700 }}>
           או נסה אחד מהקישורים הבאים:
         </p>
-        <ul className="flex flex-wrap gap-3 list-none m-0! p-0! mb-10">
+        <ul className="flex flex-wrap gap-3 list-none m-0! p-0!">
           {LINKS.map((l) => (
             <li key={l.href} className="m-0!">
               <Link
@@ -68,8 +68,6 @@ export default function NotFound() {
             </li>
           ))}
         </ul>
-
-        <BoldCtaRow page="404" section="not_found" />
       </div>
     </section>
   )
