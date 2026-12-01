@@ -208,12 +208,12 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: YELLOW }} aria-hidden="true" />
                 <div>
                   <div style={{ color: PAPER }}>{address}</div>
-                  <div className="mt-1 flex gap-3">
+                  <div className="mt-1 flex gap-5">
                     <a
                       href="https://www.google.com/maps/dir/?api=1&destination=31.783106159195388,34.65489203389065"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold underline underline-offset-4"
+                      className="inline-block py-1.5 text-sm font-bold underline underline-offset-4"
                       style={{ color: YELLOW }}
                       aria-label="נווט עם Google Maps"
                     >
@@ -223,7 +223,7 @@ export default function Footer() {
                       href="https://waze.com/ul?q=31.783106159195388,34.65489203389065&navigate=yes"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold underline underline-offset-4"
+                      className="inline-block py-1.5 text-sm font-bold underline underline-offset-4"
                       style={{ color: YELLOW }}
                       aria-label="נווט עם Waze"
                     >
