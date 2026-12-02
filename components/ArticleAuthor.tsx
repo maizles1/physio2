@@ -1,18 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { authorEntity, clinicEntity } from '@/config/geo.config'
+import { INK, PAPER, SURFACES, YELLOW } from '@/components/home/boldTheme'
 
 export default function ArticleAuthor() {
   return (
     <aside
-      className="geo-author mt-12 rounded-xl border border-gray-200 bg-gray-50 p-6"
+      className="geo-author relative mt-12 border-2 p-6 shadow-[6px_6px_0_#14161F]"
+      style={{ borderColor: INK, background: PAPER }}
       aria-label="על כותב המאמר"
     >
-      <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <div
+        className="absolute -top-3.5 right-5 px-2.5 py-0.5 text-xs font-extrabold tracking-wide"
+        style={{ background: YELLOW, color: INK, border: `2px solid ${INK}` }}
+      >
         נכתב ונסקר מקצועית
-      </p>
+      </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-full">
+        <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden border-2" style={{ borderColor: INK }}>
           <Image
             src="/images/andrey-meizels.JPG"
             alt={`${authorEntity.name}, ${authorEntity.jobTitle}`}
@@ -22,20 +27,16 @@ export default function ArticleAuthor() {
           />
         </div>
         <div>
-          <p className="text-lg font-bold" style={{ color: '#2A3080' }}>
+          <p className="m-0!" style={{ color: INK, fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3 }}>
             {authorEntity.name}
           </p>
-          <p className="mb-2 text-sm font-medium" style={{ color: '#1a6ea5' }}>
+          <p className="mt-1! mb-2!" style={{ color: '#1a6ea5', fontSize: '0.875rem', fontWeight: 700, lineHeight: 1.5 }}>
             {authorEntity.jobTitle} · {clinicEntity.clinician.credentials} · {clinicEntity.clinician.university.nameHe}
           </p>
-          <p className="mb-3 text-sm leading-relaxed text-gray-700">
+          <p className="m-0! mb-3!" style={{ color: SURFACES.paper.sub, fontSize: '0.925rem', lineHeight: 1.7 }}>
             {authorEntity.description}
           </p>
-          <Link
-            href="/about"
-            className="text-sm font-medium hover:underline"
-            style={{ color: '#1a6ea5' }}
-          >
+          <Link href="/about" className="text-sm font-extrabold underline underline-offset-4 decoration-2" style={{ color: INK }}>
             קראו עוד על המטפל ←
           </Link>
         </div>

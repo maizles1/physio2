@@ -1,6 +1,15 @@
 import LeaveReviewButton from './LeaveReviewButton'
 import { getAllManualReviews, type ManualReview } from '@/config/manual-reviews.config'
 import Image from 'next/image'
+import { Star } from 'lucide-react'
+import { BLUE, BoldCtaRow, BoldSection, INK, PAPER, SURFACES, YELLOW, display, type Surface } from '@/components/home/boldTheme'
+
+/** LeaveReviewButton ships blue classes; these override them to the bold look. */
+export function boldReviewButtonClass(surface: Surface): string {
+  const edge = surface === 'ink' ? 'border-[#F3EEE5]! shadow-[5px_5px_0_#FFD23F]!' : 'border-[#14161F]! shadow-[5px_5px_0_#14161F]!'
+  const fill = surface === 'yellow' ? 'bg-[#F3EEE5]! hover:bg-[#F3EEE5]!' : 'bg-[#FFD23F]! hover:bg-[#FFD23F]!'
+  return `${fill} ${edge} text-[#14161F]! hover:text-[#14161F]! border-2! rounded-md! font-extrabold! hover:translate-x-[-3px] hover:translate-y-[3px]`
+}
 
 interface ReviewsResponse {
   reviews: ManualReview[]
@@ -130,114 +139,124 @@ export default function TestimonialsContent() {
         />
       ))}
 
-      {/* Testimonials */}
-      <section className="py-16">
-        <div className="container">
-          <div className="max-w-6xl mx-auto">
-            {/* Average Rating */}
-            {reviewsData.averageRating > 0 && (
-              <div className="text-center mb-12">
-                <div className="inline-flex flex-col items-center gap-3 bg-blue-50 rounded-xl px-8 py-6 border-2 border-blue-200">
-                  <div className="flex items-center gap-4">
-                    <div className="text-4xl font-bold text-primary-dark">
-                      {reviewsData.averageRating.toFixed(1)}
-                    </div>
-                    <div className="flex gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <svg
-                          key={i}
-                          className="w-8 h-8 text-yellow-400"
-                          fill={i < Math.round(reviewsData.averageRating) ? 'currentColor' : 'none'}
-                          stroke={i < Math.round(reviewsData.averageRating) ? 'currentColor' : '#d1d5db'}
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-                          />
-                        </svg>
-                      ))}
-                    </div>
-                  </div>
+      <BoldSection surface="paper">
+        <div className="max-w-6xl mx-auto">
+          {reviewsData.averageRating > 0 && (
+            <div className="mb-10 flex flex-wrap items-end gap-5 border-b-2 pb-6" style={{ borderColor: INK }}>
+              <div className={`${display.className}`} style={{ color: INK, fontSize: 'clamp(4rem, 14vw, 6.5rem)', lineHeight: 0.85 }}>
+                {reviewsData.averageRating.toFixed(1)}
+              </div>
+              <div className="pb-2">
+                <Stars rating={Math.round(reviewsData.averageRating)} size="h-7 w-7" />
+                <div className="mt-1.5 font-bold" style={{ color: SURFACES.paper.sub, fontSize: '0.95rem' }}>
+                  {reviewsData.totalReviews} המלצות מטופלים
                 </div>
               </div>
-            )}
-
-            {/* Reviews Grid */}
-            {allReviews.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {allReviews.map((review) => (
-                  <article
-                    key={review.id}
-                    className="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-xl transition-shadow"
-                  >
-                    <div className="flex items-center gap-4 mb-4">
-                      {review.profilePhotoUrl ? (
-                        <Image
-                          src={review.profilePhotoUrl}
-                          alt={`תמונת פרופיל של ${review.authorName}, מטופל בקליניקת פיזיותרפיה.פלוס`}
-                          width={64}
-                          height={64}
-                          className="w-16 h-16 rounded-full object-cover"
-                          loading="lazy"
-                          quality={85}
-                        />
-                      ) : (
-                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
-                          {getInitials(review.authorName)}
-                        </div>
-                      )}
-                      <div className="flex-1">
-                        <h3 className="font-bold text-lg text-gray-900">{review.authorName}</h3>
-                        <div className="flex items-center gap-2 text-sm text-gray-600">
-                          <span>{review.relativeTimeDescription}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex gap-1 mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg
-                          key={i}
-                          className={`w-5 h-5 ${i < review.rating ? 'text-yellow-400' : 'text-gray-300'}`}
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                          aria-hidden="true"
-                        >
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-gray-700 leading-relaxed italic">
-                      &quot;{review.text}&quot;
-                    </p>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-gray-600 mb-6">אין ביקורות זמינות כרגע.</p>
-                <LeaveReviewButton />
-              </div>
-            )}
-
-            {/* Call to Action */}
-            <div className="mt-12 text-center">
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-8">
-                <h2 className="text-2xl font-bold mb-4 text-primary-dark">
-                  חווית טיפול טובה? נשמח לשמוע מכם!
-                </h2>
-                <p className="text-gray-600 mb-6">
-                  השאירו ביקורת ב-Google ועזרו לאחרים למצוא את השירותים הטובים ביותר
-                </p>
-                <LeaveReviewButton redirectTo="/review" variant="primary" />
-              </div>
             </div>
-          </div>
+          )}
+
+          {allReviews.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+              {allReviews.map((review, i) => (
+                <article
+                  key={review.id}
+                  className="relative flex flex-col border-2 bg-white p-6 shadow-[6px_6px_0_#14161F]"
+                  style={{ borderColor: INK }}
+                >
+                  <div
+                    className={`${display.className} absolute -top-5 left-5 px-2 leading-none`}
+                    style={{ background: i % 2 ? BLUE : YELLOW, color: i % 2 ? PAPER : INK, fontSize: '3rem' }}
+                    aria-hidden="true"
+                  >
+                    &rdquo;
+                  </div>
+                  <Stars rating={review.rating} />
+                  <p className="mt-4! mb-6! flex-1" style={{ color: INK, fontSize: '1.05rem', lineHeight: 1.75 }}>
+                    {review.text}
+                  </p>
+                  <div className="flex items-center gap-3 border-t-2 pt-4" style={{ borderColor: INK }}>
+                    {review.profilePhotoUrl ? (
+                      <Image
+                        src={review.profilePhotoUrl}
+                        alt={`תמונת פרופיל של ${review.authorName}, מטופל בקליניקת פיזיותרפיה.פלוס`}
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 object-cover border-2"
+                        style={{ borderColor: INK }}
+                        loading="lazy"
+                        quality={85}
+                      />
+                    ) : (
+                      <div
+                        className="flex h-12 w-12 flex-shrink-0 items-center justify-center font-extrabold"
+                        style={{ background: INK, color: YELLOW }}
+                        aria-hidden="true"
+                      >
+                        {getInitials(review.authorName)}
+                      </div>
+                    )}
+                    <div>
+                      <h3 className="m-0!" style={{ color: INK, fontSize: '1.05rem', lineHeight: 1.3, fontWeight: 800 }}>
+                        {review.authorName}
+                      </h3>
+                      <div style={{ color: SURFACES.paper.sub, fontSize: '0.875rem' }}>{review.relativeTimeDescription}</div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="mb-6!" style={{ color: SURFACES.paper.sub }}>אין ביקורות זמינות כרגע.</p>
+              <LeaveReviewButton className={boldReviewButtonClass('paper')} />
+            </div>
+          )}
         </div>
-      </section>
+      </BoldSection>
+
+      <BoldSection surface="yellow">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2
+            className={`${display.className} m-0!`}
+            style={{ color: INK, fontSize: 'clamp(2.6rem, 9vw, 4.5rem)', lineHeight: 0.92, fontWeight: 700, letterSpacing: 0 }}
+          >
+            חווית טיפול טובה? נשמח לשמוע!
+          </h2>
+          <p className="mt-4! mb-7!" style={{ color: SURFACES.yellow.sub, fontSize: '1.1rem', lineHeight: 1.7 }}>
+            השאירו ביקורת ב-Google ועזרו לאחרים למצוא טיפול שמתאים להם
+          </p>
+          <LeaveReviewButton redirectTo="/review" variant="primary" className={boldReviewButtonClass('yellow')} />
+        </div>
+      </BoldSection>
+
+      <BoldSection surface="ink">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2
+            className={`${display.className} m-0! mb-6!`}
+            style={{ color: PAPER, fontSize: 'clamp(2.6rem, 9vw, 4.5rem)', lineHeight: 0.92, fontWeight: 700, letterSpacing: 0 }}
+          >
+            רוצים להתחיל טיפול?
+          </h2>
+          <BoldCtaRow surface="ink" page="testimonials" section="testimonials_cta" center />
+        </div>
+      </BoldSection>
     </>
+  )
+}
+
+function Stars({ rating, size = 'h-5 w-5' }: { rating: number; size?: string }) {
+  return (
+    <div className="flex gap-0.5" role="img" aria-label={`דירוג ${rating} מתוך 5`}>
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={size}
+          style={{ color: i < rating ? '#E8A400' : '#c9c4ba' }}
+          fill="currentColor"
+          strokeWidth={0}
+          aria-hidden="true"
+        />
+      ))}
+    </div>
   )
 }
