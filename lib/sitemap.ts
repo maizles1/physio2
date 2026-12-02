@@ -5,7 +5,7 @@ export const SITEMAP_XMLNS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000
 const STATIC_PAGE_LASTMOD = '2025-01-01'
 /** Last real content change to the core pages (NAP/address update). Bump when core copy changes. */
-const CORE_PAGES_LASTMOD = '2026-09-27'
+const CORE_PAGES_LASTMOD = '2026-12-02'
 const SAFE_PATH = /^\/[A-Za-z0-9/_-]*$/
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i
 
@@ -18,6 +18,7 @@ export const FALLBACK_SERVICE_PATHS = [
   '/services/post-surgery-ashdod',
   '/services/tmj-ashdod',
   '/services/home-visits-ashdod',
+  '/services/sports-injuries-ashdod',
 ] as const
 
 export type SitemapChangeFreq =

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft, Check } from 'lucide-react'
 import ServiceInlineCta from '@/components/ServiceInlineCta'
+import HomeBacklink from '@/components/HomeBacklink'
 import ServiceImage from '@/components/ServiceImage'
 import { BoldContact } from '@/components/home/BoldSections'
 import {
@@ -33,6 +34,7 @@ const LEAD_AREA_BY_SLUG: Record<string, string> = {
   'post-surgery-ashdod': 'שיקום אחרי ניתוח',
   'tmj-ashdod': 'כאבי לסת',
   'home-visits-ashdod': 'ביקור בית',
+  'sports-injuries-ashdod': 'פציעת ספורט',
 }
 
 type ServiceLandingPageProps = {
@@ -235,10 +237,11 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
                 {i === 0 && <ServiceInlineCta slug={page.slug} whatsappMessage={page.whatsappMessage} />}
               </div>
             ))}
+            <HomeBacklink seed={page.slug} color={paper.sub} />
             {page.evidence ? (
               <p className="m-0! mb-5!" style={{ color: paper.sub, fontSize: '1.08rem', lineHeight: 1.8 }}>
                 {`${page.evidence.text} (`}
-                <a href={page.evidence.doiUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#1a6ea5' }}>
+                <a href={page.evidence.doiUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className="underline" style={{ color: '#1a6ea5' }}>
                   {page.evidence.sourceLabel}
                 </a>
                 {`). עוד במאמר `}

@@ -66,7 +66,7 @@ export default function Footer() {
     { href: '/services/post-surgery-ashdod', label: 'שיקום לאחר ניתוחים' },
     { href: '/services/tmj-ashdod', label: 'טיפול במפרק הלסת' },
     { href: '/services/home-visits-ashdod', label: 'ביקורי בית באשדוד' },
-    { href: '/services#sports-teams', label: 'ליווי קבוצות ספורט וספורטאים' },
+    { href: '/services/sports-injuries-ashdod', label: 'פציעות ספורט וליווי ספורטאים' },
   ]
   const headingStyle = { color: PAPER, fontSize: '1.9rem', lineHeight: 1, fontWeight: 700, letterSpacing: 0 } as const
   const linkClass = 'hover:underline underline-offset-4 transition-colors'
@@ -125,9 +125,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* About */}
           <div>
-            <h3 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
+            <h2 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
               אודות הקליניקה
-            </h3>
+            </h2>
             <p className="m-0! mb-4!" style={{ color: muted, fontSize: '0.95rem', lineHeight: 1.75 }}>
               מכון פיזיותרפיה פרטי באשדוד, בניהולו הקליני של אנדריי מייזלס (M.Sc), לשעבר פיזיותרפיסט נבחרת ישראל בג׳ודו. אבחון
               מדויק, מדידות כוח ותוכנית שיקום אקטיבית.
@@ -168,9 +168,9 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h3 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
+            <h2 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
               קישורים מהירים
-            </h3>
+            </h2>
             <ul className="list-none m-0! p-0! space-y-2">
               {quickLinks.map((l) => (
                 <li key={l.href} className="m-0!">
@@ -184,9 +184,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
+            <h2 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
               השירותים שלנו
-            </h3>
+            </h2>
             <ul className="list-none m-0! p-0! space-y-2">
               {serviceLinks.map((l) => (
                 <li key={l.href} className="m-0!">
@@ -200,9 +200,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
+            <h2 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
               יצירת קשר
-            </h3>
+            </h2>
             <ul className="list-none m-0! p-0! space-y-3 text-[0.95rem]">
               <li className="m-0! flex items-start gap-3">
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: YELLOW }} aria-hidden="true" />
@@ -291,9 +291,9 @@ export default function Footer() {
 
         {/* Newsletter signup */}
         <div className="border-t mt-10 pt-8" style={{ borderColor: 'rgba(243,238,229,0.15)' }}>
-          <h3 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
+          <h2 className={`${display.className} m-0! mb-4!`} style={headingStyle}>
             עדכונים ומאמרים חדשים
-          </h3>
+          </h2>
           <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md">
             <input
               type="email"

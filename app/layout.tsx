@@ -18,7 +18,8 @@ import {
   clinicSchemaIds,
   getAshdodAreaServed,
   getClinicPostalAddress,
-  getMastersCredentialSchema,
+  ANDREY_PERSON_ID,
+  getAndreyPersonSchema,
   getOpeningHoursSpecification,
 } from "@/config/geo.config";
 import { getServiceCatalogOffers } from "@/config/service-pages.config";
@@ -69,8 +70,8 @@ export const metadata: Metadata = {
     locale: 'he_IL',
     url: 'https://physio-plus.co.il',
     siteName: 'פיזיותרפיה.פלוס',
-    title: 'פיזיותרפיה פרטית באשדוד - פיזיותרפיסט פרטי באשדוד | פיזיותרפיה.פלוס',
-    description: 'פיזיותרפיה פרטית באשדוד - מכון פיזיותרפיה פרטי באשדוד. אנדריי מייזלס, פיזיותרפיסט פרטי באשדוד, פיזיותרפיסט מקצועי בעל תואר שני, פיזיותרפיסט לשעבר של נבחרת ישראל בג\'ודו, מתמחה בטיפול בכאבי גב, כתף, צוואר וברך, שיקום לאחר ניתוחים ושיקום וסטיבולרי.',
+    title: 'פיזיותרפיסט פרטי באשדוד | פיזיותרפיה.פלוס',
+    description: 'פיזיותרפיה פרטית באשדוד בניהולו של אנדריי מייזלס (M.Sc), לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו. טיפול בכאבי גב, כתף, צוואר וברך, פציעות ספורט ושיקום.',
     images: [
       {
         url: 'https://physio-plus.co.il/images/logo/clinic-logo.png',
@@ -82,8 +83,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'פיזיותרפיה פרטית באשדוד - פיזיותרפיסט פרטי באשדוד | פיזיותרפיה.פלוס',
-    description: 'פיזיותרפיה פרטית באשדוד - מכון פיזיותרפיה פרטי באשדוד. אנדריי מייזלס, פיזיותרפיסט פרטי באשדוד, פיזיותרפיסט מקצועי בעל תואר שני, פיזיותרפיסט לשעבר של נבחרת ישראל בג\'ודו',
+    title: 'פיזיותרפיסט פרטי באשדוד | פיזיותרפיה.פלוס',
+    description: 'פיזיותרפיה פרטית באשדוד בניהולו של אנדריי מייזלס (M.Sc), לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו. טיפול בכאבי גב, כתף, צוואר וברך, פציעות ספורט ושיקום.',
   },
   robots: {
     index: true,
@@ -95,9 +96,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  alternates: {
-    canonical: 'https://physio-plus.co.il',
   },
   other: {
     'facebook-domain-verification': 'ckan6zgvnc71v4gv1yuxlcsb1s5kw4',
@@ -133,7 +131,7 @@ const organizationSchema = {
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': ['MedicalBusiness', 'LocalBusiness'],
+  '@type': ['MedicalBusiness', 'Physiotherapy', 'LocalBusiness'],
   '@id': clinicSchemaIds.medicalBusiness,
   name: clinicEntity.brandHe,
   alternateName: ['Physio Plus', clinicEntity.brandEn],
@@ -152,15 +150,8 @@ const structuredData = {
   openingHoursSpecification,
   priceRange: '₪₪',
   medicalSpecialty: ['Physical Therapy', 'Sports Medicine', 'Vestibular Rehabilitation'],
-  founder: {
-    '@type': 'Person',
-    '@id': 'https://physio-plus.co.il/about#andrey-meizels',
-    name: 'אנדריי מייזלס',
-    url: 'https://physio-plus.co.il/about',
-    jobTitle: 'פיזיותרפיסט מוסמך',
-    description: 'פיזיותרפיסט מוסמך בעל תואר שני (M.Sc) בפיזיותרפיה מאוניברסיטת אריאל, לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו, ופיזיותרפיסט של סיירת חרוב',
-    hasCredential: getMastersCredentialSchema(),
-  },
+  founder: { '@id': ANDREY_PERSON_ID },
+  employee: { '@id': ANDREY_PERSON_ID },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'שירותי פיזיותרפיה',
@@ -231,6 +222,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getAndreyPersonSchema()) }}
         />
         <script
           type="application/ld+json"

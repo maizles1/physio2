@@ -16,7 +16,7 @@ import {
   display,
 } from '@/components/home/boldTheme'
 import { HERO_TREATMENT_PHOTO } from '@/components/home/HeroConcepts'
-import { getMastersCredentialSchema, getUniversitySchema, getClinicEntityRef } from '@/config/geo.config'
+import { getMastersCredentialSchema, getClinicEntityRef } from '@/config/geo.config'
 import {
   TEAM_PHYSIO,
   isPlaceholderValue,
@@ -32,11 +32,11 @@ const aboutLead =
 
 export const metadata: Metadata = {
   title: 'הצוות הקליני | אנדריי מייזלס באשדוד',
-  description: `${aboutLead}. מכון פיזיותרפיה פרטי באשדוד, לשעבר נבחרת ישראל בג'ודו.`,
+  description: `${aboutLead}. מכון פיזיותרפיה פרטי באשדוד.`,
   authors: [{ name: 'אנדריי מייזלס' }],
   openGraph: {
     title: 'הצוות הקליני | אנדריי מייזלס באשדוד',
-    description: `${aboutLead}. מכון פיזיותרפיה פרטי באשדוד, לשעבר נבחרת ישראל בג'ודו.`,
+    description: `${aboutLead}. מכון פיזיותרפיה פרטי באשדוד.`,
     url: 'https://physio-plus.co.il/about',
     type: 'website',
     locale: 'he_IL',
@@ -234,61 +234,6 @@ export default function AboutPage() {
     },
   }
 
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': 'https://physio-plus.co.il/about#andrey-meizels',
-    name: 'אנדריי מייזלס',
-    alternateName: ['Andrey Meizels', 'Andrey Maizles'],
-    jobTitle: 'מייסד, מנהל קליני ופיזיותרפיסט ספורט',
-    description:
-      'אנדריי מייזלס (M.Sc) – מייסד, מנהל קליני ופיזיותרפיסט ספורט. בעל תואר שני (M.Sc) ותואר ראשון (B.P.T) בפיזיותרפיה מאוניברסיטת אריאל, פיזיותרפיסט לשעבר של נבחרת ישראל בג\'ודו ופיזיותרפיסט של סיירת חרוב.',
-    url: 'https://physio-plus.co.il/about',
-    image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
-    telephone: '+972-50-883-8982',
-    knowsLanguage: ['he', 'Hebrew'],
-    worksFor: getClinicEntityRef(),
-    knowsAbout: [
-      'Physical Therapy',
-      'Rehabilitation',
-      'Orthopedic Physical Therapy',
-      'Vestibular Rehabilitation',
-      'Sports Medicine',
-      'Pain Management',
-      'Post-Surgical Rehabilitation',
-      'TMJ Treatment',
-    ],
-    hasCredential: getMastersCredentialSchema(),
-    alumniOf: getUniversitySchema(),
-    memberOf: [
-      {
-        '@type': 'SportsTeam',
-        name: 'נבחרת ישראל בג\'ודו',
-        roleName: 'פיזיותרפיסט לשעבר',
-      },
-      {
-        '@type': 'Organization',
-        name: 'סיירת חרוב',
-        roleName: 'פיזיותרפיסט',
-      },
-    ],
-    hasOccupation: {
-      '@type': 'Occupation',
-      name: 'Physiotherapist',
-      occupationLocation: {
-        '@type': 'City',
-        name: 'אשדוד',
-      },
-      skills: [
-        'טיפול בכאבי גב',
-        'טיפול בכאבי כתף',
-        'שיקום לאחר ניתוחים',
-        'שיקום וסטיבולרי',
-        'טיפול במפרק הלסת',
-      ],
-    },
-  }
-
   const teamPhysioSchema = isTeamPhysioConfigured()
     ? {
         '@context': 'https://schema.org',
@@ -324,7 +269,6 @@ export default function AboutPage() {
   return (
     <div style={{ background: PAPER }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(credentialSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       {teamPhysioSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(teamPhysioSchema) }} />
       )}

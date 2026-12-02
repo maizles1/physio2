@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import HomeBacklink from '@/components/HomeBacklink'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -379,6 +380,9 @@ export default function MeuhedetPage() {
             )
           })}
         </ol>
+        <div className="mt-8 max-w-2xl">
+          <HomeBacklink seed="meuhedet" />
+        </div>
         <div className="mt-8">
           <BoldCtaRow surface="paper" page={PAGE} section="steps" whatsappText={WHATSAPP_TEXT} />
         </div>
