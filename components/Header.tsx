@@ -98,7 +98,7 @@ export default function Header() {
         { name: 'שיקום לאחר ניתוחים', href: '/services/post-surgery-ashdod' },
         { name: 'טיפול במפרק הלסת (TMJ)', href: '/services/tmj-ashdod' },
         { name: 'ביקורי בית באשדוד', href: '/services/home-visits-ashdod' },
-        { name: 'ליווי קבוצות ספורט וספורטאים', href: '/services#sports-teams' },
+        { name: 'פציעות ספורט וליווי ספורטאים', href: '/services/sports-injuries-ashdod' },
         { name: 'פציעות ספורט – מאוחדת', href: '/meuhedet' },
         { name: 'טיפול בורטיגו וסחרחורות', href: '/vertigo-ashdod' },
         { name: 'פיזיותרפיה לזכאי משרד הביטחון', href: '/misrad-habitachon' },

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import HomeBacklink from '@/components/HomeBacklink'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -382,6 +383,9 @@ export default function MisradHabitachonPage() {
             )
           })}
         </ol>
+        <div className="mt-8 max-w-2xl">
+          <HomeBacklink seed="misrad-habitachon" />
+        </div>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <a
             href={SHIKUM_PERSONAL_AREA_URL}

@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic'
 import { HeroBold } from '@/components/home/HeroConcepts'
-import { BoldAbout, BoldContact, BoldFAQ, BoldInsurance, BoldJudo, BoldPainPicker, BoldReviews } from '@/components/home/BoldSections'
+import { BoldAbout, BoldContact, BoldFAQ, BoldInsurance, BoldJudo, BoldPainPicker, BoldReviews, BoldWhyPrivate } from '@/components/home/BoldSections'
 
 // Videos are below the fold; reserve their height so the page doesn't jump.
 const BoldVideos = dynamic(() => import('@/components/home/BoldVideos'), {
@@ -16,10 +16,11 @@ export default function HomePage() {
       <BoldPainPicker />
       <BoldReviews />
       <BoldInsurance />
+      <BoldWhyPrivate />
       <BoldAbout />
       <BoldVideos />
       <BoldFAQ />
-      <BoldContact />
+      <BoldContact index="09" />
     </>
   )
 }

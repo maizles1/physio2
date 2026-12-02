@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import HomeBacklink from '@/components/HomeBacklink'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -381,6 +382,9 @@ export default function VertigoPage() {
             </span>
           </li>
         </ul>
+        <div className="mt-8 max-w-2xl">
+          <HomeBacklink seed="vertigo-ashdod" />
+        </div>
         <div className="mt-8">
           <BoldCtaRow surface="paper" page={PAGE} section="symptoms" whatsappText={WHATSAPP_TEXT} />
         </div>

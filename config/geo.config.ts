@@ -139,7 +139,7 @@ export const serviceCitationPages = [
   { path: '/services/knee-pain-ashdod', name: 'טיפול בכאבי ברך באשדוד' },
   { path: '/services/post-surgery-ashdod', name: 'שיקום לאחר ניתוחים באשדוד' },
   { path: '/services/tmj-ashdod', name: 'טיפול במפרק הלסת (TMJ) באשדוד' },
-  { path: '/services#sports-teams', name: 'ליווי ספורטאים וקבוצות' },
+  { path: '/services/sports-injuries-ashdod', name: 'פציעות ספורט וליווי ספורטאים' },
   { path: '/meuhedet', name: 'פיזיותרפיה לפציעות ספורט – מאוחדת' },
   { path: '/misrad-habitachon', name: 'פיזיותרפיה לזכאי משרד הביטחון' },
   { path: '/vertigo-ashdod', name: 'טיפול בורטיגו וסחרחורות באשדוד' },
@@ -231,6 +231,56 @@ export function getClinicEntityRef() {
     '@id': clinicSchemaIds.medicalBusiness,
     name: clinicEntity.brandHe,
     url: seoConfig.siteUrl,
+  }
+}
+
+export const ANDREY_PERSON_ID = 'https://physio-plus.co.il/about#andrey-meizels'
+
+/** Full Person schema for Andrey Maizels. Emitted site-wide from the root layout. */
+export function getAndreyPersonSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': ANDREY_PERSON_ID,
+    name: 'אנדריי מייזלס',
+    alternateName: ['Andrey Meizels', 'Andrey Maizles'],
+    jobTitle: ['פיזיותרפיסט ספורט', 'מנהל קליני'],
+    description:
+      'אנדריי מייזלס (M.Sc) – מייסד, מנהל קליני ופיזיותרפיסט ספורט בפיזיותרפיה.פלוס באשדוד. בעל תואר שני (M.Sc) ותואר ראשון (B.P.T) בפיזיותרפיה מאוניברסיטת אריאל, לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו ופיזיותרפיסט של סיירת חרוב.',
+    url: 'https://physio-plus.co.il/about',
+    image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
+    telephone: clinicEntity.phoneE164,
+    knowsLanguage: ['he'],
+    worksFor: getClinicEntityRef(),
+    knowsAbout: [
+      'Physical Therapy',
+      'Sports Physiotherapy',
+      'Sports Injuries',
+      'Orthopedic Physical Therapy',
+      'Vestibular Rehabilitation',
+      'Post-Surgical Rehabilitation',
+      'TMJ Treatment',
+      'Strength Testing (Dynamometry)',
+    ],
+    hasCredential: getMastersCredentialSchema(),
+    alumniOf: getUniversitySchema(),
+    memberOf: [
+      {
+        '@type': 'OrganizationRole',
+        roleName: 'פיזיותרפיסט הנבחרת (לשעבר)',
+        memberOf: { '@type': 'SportsTeam', name: 'נבחרת ישראל בג\'ודו', sport: 'Judo' },
+      },
+      {
+        '@type': 'OrganizationRole',
+        roleName: 'פיזיותרפיסט',
+        memberOf: { '@type': 'Organization', name: 'סיירת חרוב' },
+      },
+    ],
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'פיזיותרפיסט',
+      occupationLocation: { '@type': 'City', name: 'אשדוד' },
+    },
   }
 }
 

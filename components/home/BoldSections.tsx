@@ -127,13 +127,14 @@ const painAreas = [
   { title: 'מפרק הלסת', href: '/services/tmj-ashdod', image: '/images/services/tmj/service-image.png' },
   { title: 'שיקום אחרי ניתוח', href: '/services/post-surgery-ashdod', image: '/images/services/post-surgery/service-image.jpg' },
   { title: 'ביקור בית', href: '/services/home-visits-ashdod', image: '/images/services/home-visits/service-image.png' },
+  { title: 'פציעות ספורט', href: '/services/sports-injuries-ashdod', image: '/images/services/sports-teams/service-image.jpg' },
 ]
 
 export function BoldPainPicker() {
   return (
     <BoldSection surface="paper">
       <BoldHeading surface="paper" index="02" label="במה אנחנו מטפלים" title="מה כואב לך?" />
-      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 list-none m-0! p-0!">
+      <ul className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 list-none m-0! p-0! [&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
         {painAreas.map((p) => (
           <li key={p.href} className="m-0!">
             <Link
@@ -147,7 +148,7 @@ export function BoldPainPicker() {
                   alt={`${p.title}: פיזיותרפיה באשדוד`}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 1024px) 50vw, 33vw"
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-3 py-2.5" style={{ background: INK }}>
@@ -267,7 +268,7 @@ const funds: { title: string; text: string; logo: string; link: string; href?: s
   },
   {
     title: 'ביטוחים פרטיים',
-    text: 'ביטוחים פרטיים ומשלימים כוללים לרוב החזר על פיזיותרפיה.',
+    text: 'ביטוחים פרטיים ומשלימים כוללים לרוב החזר חלקי על טיפול אצל פיזיותרפיסט פרטי, לפי תנאי הפוליסה.',
     logo: '/images/insurance/private-insurance-logo.svg',
     whatsapp: 'שלום, אשמח לברר זכאות להחזר מביטוח פרטי',
     link: 'בירור זכאות בוואטסאפ',
@@ -316,6 +317,63 @@ export function BoldInsurance() {
   )
 }
 
+/* ---------------------------------- 05: why private ---------------------------------- */
+
+const privatePoints = [
+  {
+    title: 'זמינות',
+    text: 'תור תוך 24–48 שעות, בלי המתנה ארוכה. מתחילים לטפל כשהבעיה עוד טרייה.',
+  },
+  {
+    title: 'אבחון מעמיק',
+    text: 'בטיפול הראשון יש זמן לבדיקה קלינית מלאה, להסבר על מקור הכאב ולבניית תוכנית.',
+  },
+  {
+    title: 'מדידות כוח אובייקטיביות',
+    text: 'דינמומטריה מודדת כוח במספרים ומשווה לצד הבריא, כך שרואים את ההתקדמות ולא רק מרגישים אותה.',
+  },
+  {
+    title: 'תוכנית מבוססת ראיות',
+    text: 'תרגול מדורג לפי ההנחיות הקליניות העדכניות, עם אפליקציה לתרגול בבית ומעקב בכל מפגש.',
+  },
+]
+
+export function BoldWhyPrivate() {
+  const s = SURFACES.ink
+  return (
+    <BoldSection surface="ink">
+      <BoldHeading surface="ink" index="05" label="פיזיותרפיה פרטית באשדוד" title={<>פרטי <br />או קופה?</>} />
+      <p className="m-0! mb-8! max-w-2xl" style={{ color: s.sub, fontSize: '1.05rem', lineHeight: 1.75 }}>
+        מה מקבלים כשבוחרים פיזיותרפיסט פרטי באשדוד במקום מסלול הקופה. מבוטחי מאוחדת שיא וזכאי משרד הביטחון מטופלים אצלנו
+        במסגרת ההסדר, ובעלי ביטוח פרטי או משלים יכולים להגיש להחזר.
+      </p>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 list-none m-0! p-0!">
+        {privatePoints.map((pt, i) => (
+          <li key={pt.title} className="m-0! border-2 p-5" style={{ borderColor: PAPER, boxShadow: `5px 5px 0 ${YELLOW}` }}>
+            <div className={`${display.className} text-[2.4rem] leading-none mb-2`} style={{ color: YELLOW }} aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </div>
+            <h3 className="m-0! mb-2!" style={{ color: PAPER, fontSize: '1.2rem', lineHeight: 1.3, fontWeight: 800, letterSpacing: 0 }}>
+              {pt.title}
+            </h3>
+            <p className="m-0!" style={{ color: s.sub, fontSize: '0.95rem', lineHeight: 1.7 }}>
+              {withRanges(pt.text)}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/blog/private-vs-kupa-physiotherapy-guide"
+        className="mt-8 inline-flex items-center gap-2 font-bold underline underline-offset-4"
+        style={{ color: YELLOW }}
+      >
+        ההשוואה המלאה: פיזיותרפיה פרטית מול קופת חולים
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </BoldSection>
+  )
+}
+
 /* ---------------------------------- 04: about ---------------------------------- */
 
 export function BoldAbout() {
@@ -342,7 +400,7 @@ export function BoldAbout() {
     <BoldSection surface="paper">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         <div>
-          <BoldHeading surface="paper" index="05" label="אודות הקליניקה" title={<>מודדים, <br />לא מנחשים.</>} />
+          <BoldHeading surface="paper" index="06" label="אודות הקליניקה" title={<>מודדים, <br />לא מנחשים.</>} />
           <p className="m-0! mb-4!" style={{ color: s.sub, fontSize: '1.05rem' }}>
             פיזיותרפיה.פלוס הוא מכון פיזיותרפיה פרטי באשדוד, בניהולו הקליני של אנדריי מייזלס (M.Sc), לשעבר פיזיותרפיסט נבחרת
             ישראל בג׳ודו. הצוות מלווה שיקום אורתופדי, פציעות ספורט ושיקום אקטיבי, לפי שיטת עבודה אחת.
@@ -432,6 +490,16 @@ const faqs = [
       'הטיפול לא אמור להיות כואב. חלק מהטכניקות יכולות לגרום לאי נוחות קלה או תחושת לחץ, אך לא לכאב משמעותי. הפיזיותרפיסט מתאים את הטיפול לרמת הכאב והסבילות שלך ומעודד תקשורת פתוחה במהלך הטיפול. אם חווית כאב במהלך הטיפול, חשוב מאוד ליידע את המטפל מיד כדי להתאים את הטכניקות. המטרה היא לשפר את המצב ללא יצירת כאב נוסף.',
   },
   {
+    question: 'מה ההבדל בין פיזיותרפיסט פרטי לפיזיותרפיה בקופת חולים?',
+    answer:
+      'בפיזיותרפיה פרטית אין המתנה ארוכה לתור, והטיפול הראשון מוקדש לאבחון מלא. בקליניקה מודדים כוח בדינמומטריה, בונים תוכנית תרגול מדורגת ובודקים את ההתקדמות בכל מפגש. בקופה הטיפול מכוסה, אבל לרוב יש המתנה לתור ומפגשים קצרים יותר.',
+  },
+  {
+    question: 'יש לי ביטוח פרטי. אקבל החזר על הטיפול?',
+    answer:
+      'ברוב הביטוחים הפרטיים והמשלימים יש החזר חלקי על פיזיותרפיה, לפי תנאי הפוליסה. כדאי לבדוק מול חברת הביטוח את גובה ההחזר והאם נדרשת הפניה מרופא. אפשר לכתוב לנו בוואטסאפ ונעזור לברר.',
+  },
+  {
     question: 'כיצד אפשר לקבל החזרים?',
     answer:
       'אנחנו ספק של מאוחדת (למבוטחי מאוחדת שיא) וספק מוכר של משרד הביטחון. מבוטחי כללית ובעלי ביטוחים פרטיים יכולים לקבל החזרים לפי תנאי הביטוח המשלים או הפוליסה. מבוטחי שאר הקופות מטופלים באופן פרטי.',
@@ -450,7 +518,7 @@ export function BoldFAQ() {
     <BoldSection surface="paper">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="max-w-3xl">
-        <BoldHeading surface="paper" index="07" label="שאלות נפוצות" title="לפני שמגיעים" />
+        <BoldHeading surface="paper" index="08" label="שאלות נפוצות" title="לפני שמגיעים" />
         <div className="border-t-2" style={{ borderColor: INK }}>
           {faqs.map((f) => (
             <details key={f.question} className="group border-b-2" style={{ borderColor: INK }}>
