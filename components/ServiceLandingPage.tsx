@@ -21,7 +21,7 @@ import { getReviewForService } from '@/config/manual-reviews.config'
 import { GOOGLE_RATING_DISPLAY } from '@/config/google-business.config'
 import type { ServiceLandingPageData } from '@/config/service-pages.config'
 import { absUrl } from '@/config/service-pages.config'
-import { getAshdodAreaServed, getClinicEntityRef } from '@/config/geo.config'
+import { getAshdodAreaServed, getClinicAreaServed, getClinicEntityRef } from '@/config/geo.config'
 import { seoConfig } from '@/config/seo.config'
 
 /** Pre-selects the matching option in the lead form. */
@@ -73,6 +73,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
   const pageUrl = absUrl(`/services/${page.slug}`)
   const review = getReviewForService(page.slug)
   const clinicRef = getClinicEntityRef()
+  const serviceArea = page.hubId === 'home-visits' ? getAshdodAreaServed() : getClinicAreaServed()
   const trackPage = `service/${page.slug}`
   const paper = SURFACES.paper
   const ink = SURFACES.ink
@@ -87,10 +88,10 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
     url: pageUrl,
     image: absUrl(page.imagePath),
     provider: clinicRef,
-    areaServed: getAshdodAreaServed(),
+    areaServed: serviceArea,
     audience: {
       '@type': 'PeopleAudience',
-      geographicArea: getAshdodAreaServed(),
+      geographicArea: serviceArea,
     },
     termsOfService: absUrl('/terms'),
     availableChannel: {
@@ -132,7 +133,7 @@ export default function ServiceLandingPage({ page }: ServiceLandingPageProps) {
     preparation: 'מומלץ להביא מסמכים רפואיים רלוונטיים אם קיימים.',
     condition: page.conditions,
     provider: clinicRef,
-    areaServed: getAshdodAreaServed(),
+    areaServed: serviceArea,
   }
 
   const faqSchema =

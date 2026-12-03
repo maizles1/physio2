@@ -12,13 +12,13 @@ import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
 import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
 import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
-import { getAshdodAreaServed, clinicSchemaIds } from '@/config/geo.config'
+import { getClinicAreaServed, clinicSchemaIds } from '@/config/geo.config'
 import { getContactPhoneTel } from '@/config/seo.config'
 
 export const metadata: Metadata = {
-  title: 'פיזיותרפיה לפציעות ספורט – מאוחדת | אשדוד',
+  title: 'פיזיותרפיה מאוחדת באשדוד – פציעות ספורט',
   description:
-    'ספק מאוחדת רשמי לפיזיותרפיה ופציעות ספורט באשדוד. פיזיותרפיה.פלוס – אנדריי מייזלס, M.Sc, פיזיותרפיסט לשעבר של נבחרת ישראל. התקשרו או שלחו WhatsApp לקביעת תור.',
+    'פיזיותרפיה למבוטחי מאוחדת שיא באשדוד: ספק רשמי לטיפול בפציעות ספורט. אנדריי מייזלס, M.Sc, לשעבר פיזיותרפיסט נבחרת ישראל בג׳ודו. תיאום בטלפון או ב-WhatsApp.',
   keywords: [
     'פיזיותרפיה מאוחדת',
     'פיזיותרפיה מאוחדת אשדוד',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     'פיזיותרפיה דרך קופת חולים',
   ],
   openGraph: {
-    title: 'פיזיותרפיה לפציעות ספורט – מאוחדת | אשדוד | פיזיותרפיה.פלוס',
+    title: 'פיזיותרפיה מאוחדת באשדוד – פציעות ספורט | פיזיותרפיה.פלוס',
     description:
       'ספק מאוחדת לפיזיותרפיה ופציעות ספורט באשדוד. התקשרו או שלחו WhatsApp לקביעת תור – נשמח לעזור בתהליך מול מאוחדת.',
     url: 'https://physio-plus.co.il/meuhedet',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'פיזיותרפיה לפציעות ספורט – מאוחדת | אשדוד | פיזיותרפיה.פלוס',
+    title: 'פיזיותרפיה מאוחדת באשדוד – פציעות ספורט | פיזיותרפיה.פלוס',
     description:
       'ספק מאוחדת לפיזיותרפיה ופציעות ספורט באשדוד. התקשרו או שלחו WhatsApp לקביעת תור.',
     images: ['https://physio-plus.co.il/images/andrey-meizels.JPG'],
@@ -187,7 +187,7 @@ export default function MeuhedetPage() {
     serviceType: 'Sports injury physiotherapy',
     url: 'https://physio-plus.co.il/meuhedet',
     provider: { '@id': clinicSchemaIds.medicalBusiness },
-    areaServed: getAshdodAreaServed(),
+    areaServed: getClinicAreaServed(),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'פציעות ספורט שמטופלות במסלול מאוחדת',

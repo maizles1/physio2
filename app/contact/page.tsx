@@ -85,6 +85,9 @@ export default function ContactPage() {
                 <p className="m-0!" style={{ color: paper.sub, fontSize: '1rem', lineHeight: 1.6 }}>
                   {address}
                 </p>
+                <p className="m-0! mt-2!" style={{ color: paper.sub, fontSize: '0.95rem', lineHeight: 1.6 }}>
+                  מגיעים אלינו מטופלים מאשדוד, גן יבנה, יבנה, אשקלון ובאר טוביה. ביקורי בית ניתנים באשדוד בלבד.
+                </p>
                 <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold">
                   <a
                     href={googleMapsHref}
