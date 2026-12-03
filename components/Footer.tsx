@@ -207,6 +207,9 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: YELLOW }} aria-hidden="true" />
                 <div>
                   <div style={{ color: PAPER }}>{address}</div>
+                  <div className="mt-1 text-sm" style={{ color: PAPER, opacity: 0.85 }}>
+                    מטופלים מאשדוד, גן יבנה, יבנה, אשקלון ובאר טוביה
+                  </div>
                   <div className="mt-1 flex gap-5">
                     <a
                       href="https://www.google.com/maps/dir/?api=1&destination=31.783106159195388,34.65489203389065"

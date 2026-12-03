@@ -11,7 +11,7 @@ import MeuhedetStickyCTA from '@/components/MeuhedetStickyCTA'
 import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
 import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
-import { getAshdodAreaServed, clinicSchemaIds } from '@/config/geo.config'
+import { getClinicAreaServed, clinicSchemaIds } from '@/config/geo.config'
 import { getContactPhoneTel } from '@/config/seo.config'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
 
@@ -191,7 +191,7 @@ export default function MisradHabitachonPage() {
       'טיפולי פיזיותרפיה ושיקום באשדוד למוכרי משרד הביטחון, בקליניקה שהיא ספק מוכר של משרד הביטחון.',
     url: 'https://physio-plus.co.il/misrad-habitachon',
     provider: { '@id': clinicSchemaIds.medicalBusiness },
-    areaServed: getAshdodAreaServed(),
+    areaServed: getClinicAreaServed(),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'טיפולים למוכרי משרד הביטחון',

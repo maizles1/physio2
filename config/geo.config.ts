@@ -224,6 +224,13 @@ export function getAshdodAreaServed() {
   }
 }
 
+/** Cities clinic patients come from. Home visits stay Ashdod-only (getAshdodAreaServed). */
+export const clinicServiceAreaCities = ['אשדוד', 'גן יבנה', 'יבנה', 'אשקלון', 'באר טוביה'] as const
+
+export function getClinicAreaServed() {
+  return clinicServiceAreaCities.map((name) => ({ '@type': 'City' as const, name }))
+}
+
 export function getClinicEntityRef() {
   return {
     '@type': 'MedicalBusiness' as const,

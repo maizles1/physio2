@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: '/blog/barefoot-minimalist-shoes-minimalist-shoes-running-walking-guide',
+        destination: '/blog/barefoot-minimalist-shoes-running-walking-guide',
+        permanent: true,
+      },
+      {
         source: '/services/lower-back-pain-ashdod',
         destination: '/services/back-pain-ashdod',
         permanent: true,

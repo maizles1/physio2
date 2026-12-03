@@ -17,6 +17,7 @@ import {
   clinicGeo,
   clinicSchemaIds,
   getAshdodAreaServed,
+  getClinicAreaServed,
   getClinicPostalAddress,
   ANDREY_PERSON_ID,
   getAndreyPersonSchema,
@@ -120,7 +121,7 @@ const organizationSchema = {
     telephone: clinicEntity.phoneE164,
     email: seoConfig.contact.email,
     contactType: 'Customer Service',
-    areaServed: getAshdodAreaServed(),
+    areaServed: getClinicAreaServed(),
     availableLanguage: ['Hebrew'],
   },
   location: {
@@ -165,7 +166,7 @@ const structuredData = {
       },
     })),
   },
-  areaServed: getAshdodAreaServed(),
+  areaServed: getClinicAreaServed(),
   acceptedPaymentMethod: [
     { '@type': 'PaymentMethod', name: 'ביטוח משלים כללית' },
     { '@type': 'PaymentMethod', name: 'קופת חולים מאוחדת' },

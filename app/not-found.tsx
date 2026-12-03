@@ -6,13 +6,6 @@ import { display, INK, PAPER, YELLOW } from '@/components/home/boldTheme'
 export const metadata: Metadata = {
   title: 'דף לא נמצא - 404',
   description: 'הדף שביקשת לא נמצא. חזור לדף הבית או עיין בתפריט הניווט.',
-  robots: {
-    index: false,
-    follow: true,
-  },
-  alternates: {
-    canonical: 'https://physio-plus.co.il/404',
-  },
 }
 
 const LINKS = [
