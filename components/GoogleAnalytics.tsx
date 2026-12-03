@@ -81,6 +81,9 @@ export const gtag = {
   pageview: (url: string) => {
     if (typeof window !== 'undefined' && window.gtag && GA_ID) {
       window.gtag('event', 'page_view', {
+        // GTM's Google tag only forwards gtag() events that name their
+        // destination, so address GA4 explicitly.
+        send_to: GA_ID,
         page_path: url,
         page_location: window.location.href,
         page_title: document.title,
@@ -102,6 +105,9 @@ export const gtag = {
     queueClickConversionIfGtmNotReady(action)
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', action, {
+        // Without send_to the event reaches GTM triggers (Ads conversions)
+        // but never GA4. Ads conversions are unaffected by this.
+        ...(GA_ID ? { send_to: GA_ID } : {}),
         event_category: category,
         event_label: label,
         value: value,
