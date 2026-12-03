@@ -27,7 +27,6 @@ import { seoConfig } from '@/config/seo.config'
 /** Pre-selects the matching option in the lead form. */
 const LEAD_AREA_BY_SLUG: Record<string, string> = {
   'back-pain-ashdod': 'כאבי גב',
-  'lower-back-pain-ashdod': 'כאבי גב',
   'shoulder-pain-ashdod': 'כאבי כתף',
   'neck-pain-ashdod': 'כאבי צוואר',
   'knee-pain-ashdod': 'כאבי ברך',

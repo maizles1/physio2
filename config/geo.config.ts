@@ -42,7 +42,7 @@ export const clinicEntity = {
   hoursHe: 'ראשון–חמישי 08:00–20:00, שישי 08:00–14:00, שבת סגור',
   hoursEn: 'Sun–Thu 08:00–20:00, Fri 08:00–14:00, Saturday closed',
   insurance: [
-    'החזרים מכללית',
+    'החזר חלקי מכללית (ביטוח משלים)',
     'ספק מאוחדת שיא (פציעות ספורט)',
     'משרד הביטחון',
     'ביטוחים פרטיים לפי פוליסה',
@@ -133,7 +133,6 @@ export const preferredCitationPages = [
 
 export const serviceCitationPages = [
   { path: '/services/back-pain-ashdod', name: 'טיפול בכאבי גב באשדוד' },
-  { path: '/services/lower-back-pain-ashdod', name: 'טיפול בכאבי גב תחתון באשדוד' },
   { path: '/services/shoulder-pain-ashdod', name: 'טיפול בכאבי כתף באשדוד' },
   { path: '/services/neck-pain-ashdod', name: 'טיפול בכאבי צוואר באשדוד' },
   { path: '/services/knee-pain-ashdod', name: 'טיפול בכאבי ברך באשדוד' },

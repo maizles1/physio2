@@ -64,89 +64,10 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     navTitle: 'טיפול בכאבי גב',
     title: 'טיפול בכאבי גב באשדוד',
     metaDescription:
-      'פיזיותרפיה לכאבי גב ושריר-שלד באשדוד: הערכה קלינית ותוכנית טיפול מותאמת במרכז כלניות. קביעת תור בטלפון או ב-WhatsApp.',
+      'פיזיותרפיה פרטית לכאבי גב באשדוד: גב תחתון, פריצת דיסק, סיאטיקה ו"גב תפוס". הערכה קלינית ותוכנית שיקום אקטיבית במרכז כלניות. תור תוך 24–48 שעות.',
     keywords: [
       'טיפול בכאבי גב באשדוד',
       'פיזיותרפיה גב אשדוד',
-      'כאבי גב תחתון אשדוד',
-      'פיזיותרפיסט כאבי גב אשדוד',
-      'טיפול שריר שלד אשדוד',
-    ],
-    h1: 'טיפול בכאבי גב ושריר-שלד באשדוד',
-    lead:
-      'כאבי גב, צוואר ומפרקים הם פניות שכיחות לקליניקה. בפיזיותרפיה.פלוס באשדוד מתחילים בהערכה מסודרת, ורק אחריה בונים תוכנית טיפול שמתאימה לתפקוד היומיומי שלכם — בלי הבטחות לריפוי מיידי.',
-    imagePath: '/images/services/back-pain/service-image.jpg',
-    fallbackImagePath: '/images/services/back-pain/service-image.svg',
-    imageAlt: 'טיפול פיזיותרפי בכאבי גב באשדוד — פיזיותרפיה.פלוס, מרכז כלניות',
-    paragraphs: [
-      'כאבי גב תחתון, כאב שמקרין לרגל, נוקשות אחרי ישיבה ממושכת או עומס בעבודה פיזית — כולם דורשים אבחון תפקודי ולא רשימת תרגילים גנרית. במפגש הראשון בודקים טווחי תנועה, כוח, דפוסי תנועה וגורמים מחמירים, ומתאימים את הטיפול לממצאים.',
-      'הטיפול משלב בדיקה חוזרת, טיפול ידני לפי הצורך, תרגול מודרך והדרכה להרגלי ישיבה, הרמה ותנועה. המטרה היא להפחית כאב ולהחזיר ביטחון בתנועה, תוך מעקב אחרי מה שבאמת משתנה בין מפגש למפגש.',
-      'אותו עיקרון חל גם על כאבי צוואר, כתף וברך: מתייחסים למערכת שריר-שלד כמכלול, ומפנים לשירות המתאים בקליניקה כשהבעיה ממוקדת במפרק אחר. אם הכאב קשור לפציעת ספורט ומגיעים דרך מאוחדת, יש דף ייעודי לתהליך הזה.',
-    ],
-    includes: [
-      'הערכה קלינית של הגב והתנועה',
-      'טיפול ידני מותאם לממצאים',
-      'תרגול לחיזוק הליבה וליציבה',
-      'הדרכה להרגלי עבודה ותנועה יומיומית',
-    ],
-    suitableFor: [
-      'כאבי גב תחתון או עליון, חריפים או ממושכים',
-      'נוקשות, הגבלה בתנועה או כאב אחרי ישיבה ועמידה',
-      'כאבים הקשורים לעבודה, אימון או הרמת משאות',
-      'צורך בליווי מקצועי אחרי החמרה חוזרת',
-    ],
-    approach:
-      'משך השיקום משתנה לפי חומרת התסמינים, משך הכאב והרקע הרפואי. אחרי ההערכה הראשונה מגדירים מטרות תפקודיות ברורות — למשל חזרה להליכה, לשינה רציפה או לעבודה — ומעדכנים את התוכנית לפי ההתקדמות בפועל.',
-    faqs: [
-      {
-        question: 'מתי כדאי לפנות לפיזיותרפיה לכאבי גב באשדוד?',
-        answer:
-          'כדאי לפנות כשהכאב מגביל תנועה, שינה או עבודה, כשהוא חוזר שוב ושוב, או כשיש הקרנה לרגל. אין צורך להמתין עד שהכאב יהפוך כרוני. במפגש הראשון נבדוק אם הטיפול מתאים או אם נדרשת הפניה להמשך בירור רפואי.',
-      },
-      {
-        question: 'האם צריך הפניה או צילום לפני הטיפול?',
-        answer:
-          'ברוב הפניות הפרטיות אפשר להגיע בלי הפניה. אם יש צילומים, בדיקות או מכתב רופא — כדאי להביא אותם. לא כל כאב גב דורש הדמיה; ההחלטה מתקבלת לפי הבדיקה הקלינית וההיסטוריה.',
-      },
-      {
-        question: 'כמה טיפולים צריך לכאבי גב?',
-        answer:
-          'אין מספר אחיד. חלק מהמטופלים משתפרים אחרי סדרה קצרה, ואחרים צריכים ליווי ארוך יותר — בעיקר בכאב ממושך או עם הגבלה משמעותית. אחרי ההערכה תקבלו הערכה ריאלית לתוכנית, לא הבטחה לתוצאה.',
-      },
-    ],
-    relatedServices: [
-      { title: 'שיקום לאחר ניתוח באשדוד', href: '/services/post-surgery-ashdod' },
-      { title: 'טיפול בכאבי גב תחתון באשדוד', href: '/services/lower-back-pain-ashdod' },
-      { title: 'טיפול בכאבי צוואר באשדוד', href: '/services/neck-pain-ashdod' },
-      { title: 'ביקורי בית באשדוד', href: '/services/home-visits-ashdod' },
-      { title: 'פציעות ספורט במאוחדת', href: '/meuhedet' },
-    ],
-    relatedReads: [
-      { title: 'כאבי גב תחתון: מה המדע באמת ממליץ', href: '/blog/lower-back-pain-complete-guide' },
-      { title: 'יושבים כל היום? ארגונומיה לעבודה מהבית', href: '/blog/ergonomics-work-from-home-guide' },
-    ],
-    evidence: {
-      text: 'בהנחיות לכאבי גב, ההמלצה היא להישאר פעילים ולא לשכב במיטה',
-      sourceLabel: 'Foster et al., 2018',
-      doiUrl: 'https://doi.org/10.1016/S0140-6736(18)30489-6',
-      articleHref: '/blog/lower-back-pain-complete-guide',
-      articleLabel: 'כאבי גב תחתון: מה המדע באמת ממליץ',
-    },
-    whatsappMessage: 'שלום, אשמח לקבוע תור לטיפול בכאבי גב באשדוד',
-    schemaName: 'טיפול בכאבי גב ושריר-שלד באשדוד',
-    schemaDescription:
-      'פיזיותרפיה לכאבי גב ולבעיות שריר-שלד באשדוד, במרכז כלניות. הערכה קלינית ותוכנית טיפול מותאמת.',
-    conditions: ['כאבי גב תחתון', 'כאבי גב עליון', 'כאבי שריר-שלד', 'מתיחות שרירים בגב'],
-    serviceType: 'Orthopedic physiotherapy',
-  },
-  {
-    slug: 'lower-back-pain-ashdod',
-    hubId: 'lower-back-pain',
-    navTitle: 'טיפול בכאבי גב תחתון',
-    title: 'טיפול בכאבי גב תחתון באשדוד',
-    metaDescription:
-      'פיזיותרפיה לכאבי גב תחתון באשדוד: פריצת דיסק, סיאטיקה, "גב תפוס" וכאב ממושך. הערכה קלינית ותוכנית שיקום אקטיבית במרכז כלניות. תור תוך 24–48 שעות.',
-    keywords: [
       'כאבי גב תחתון אשדוד',
       'פיזיותרפיה גב תחתון אשדוד',
       'פריצת דיסק אשדוד',
@@ -154,12 +75,12 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
       'גב תפוס אשדוד',
       'פיזיותרפיסט לכאבי גב תחתון',
     ],
-    h1: 'טיפול בכאבי גב תחתון באשדוד',
+    h1: 'טיפול בכאבי גב באשדוד: גב תחתון, דיסק וסיאטיקה',
     lead:
-      'כאב גב תחתון הוא הסיבה השכיחה ביותר לפנייה לפיזיותרפיה. ברוב המקרים הוא אינו מסוכן ומשתפר עם תנועה מבוקרת — לא עם מנוחה במיטה. בפיזיותרפיה.פלוס באשדוד מאבחנים מה מקור הכאב, שוללים דגלים אדומים, ובונים תוכנית שמחזירה אותכם לתפקוד.',
+      'כאבי גב, ובעיקר כאב גב תחתון, הם הסיבה השכיחה ביותר לפנייה לפיזיותרפיה. ברוב המקרים הוא אינו מסוכן ומשתפר עם תנועה מבוקרת — לא עם מנוחה במיטה. בפיזיותרפיה.פלוס באשדוד מאבחנים מה מקור הכאב, שוללים דגלים אדומים, ובונים תוכנית שמחזירה אותכם לתפקוד.',
     imagePath: '/images/services/back-pain/service-image.jpg',
-    fallbackImagePath: '/images/services/back-pain/service-image.jpg',
-    imageAlt: 'טיפול פיזיותרפי בכאבי גב תחתון באשדוד — פיזיותרפיה.פלוס, מרכז כלניות',
+    fallbackImagePath: '/images/services/back-pain/service-image.svg',
+    imageAlt: 'טיפול פיזיותרפי בכאבי גב באשדוד — פיזיותרפיה.פלוס, מרכז כלניות',
     paragraphs: [
       '"גב תפוס" אחרי הרמה, כאב שמקרין לישבן או לרגל (סיאטיקה), נוקשות בבוקר או כאב שחוזר כל כמה חודשים — לכל אחד מהם מנגנון אחר ותוכנית טיפול אחרת. במפגש הראשון בודקים תנועה, כוח, תחושה ורפלקסים, ומזהים אילו תנוחות ותנועות מקלות ואילו מחמירות.',
       'הראיות העדכניות ברורות: הדמיה (CT או MRI) אינה נדרשת ברוב מקרי כאב הגב, וממצאים כמו "בלט דיסק" נפוצים גם אצל אנשים בלי כאב. לכן ההחלטות מתקבלות לפי הבדיקה הקלינית. הטיפול משלב טיפול ידני להקלה בטווח הקצר, תרגול מדורג לחיזוק ושליטה, וחזרה מוקדמת ככל האפשר לפעילות רגילה.',
@@ -177,6 +98,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
       'פריצת דיסק או בלט דיסק עם או בלי הקרנה לרגל',
       'סיאטיקה — כאב, נימול או עקצוץ לאורך הרגל',
       'כאב גב ממושך שחוזר או לא נעלם מעל 6 שבועות',
+      'כאבי גב עליון ונוקשות אחרי ישיבה ועמידה ממושכות',
       'כאב גב הקשור לישיבה ממושכת, עבודה פיזית או אימונים',
     ],
     approach:
@@ -204,12 +126,13 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
       },
     ],
     relatedServices: [
-      { title: 'טיפול בכאבי גב ושריר-שלד באשדוד', href: '/services/back-pain-ashdod' },
       { title: 'טיפול בכאבי צוואר באשדוד', href: '/services/neck-pain-ashdod' },
       { title: 'שיקום לאחר ניתוח באשדוד', href: '/services/post-surgery-ashdod' },
       { title: 'ביקורי בית באשדוד', href: '/services/home-visits-ashdod' },
+      { title: 'פציעות ספורט במאוחדת', href: '/meuhedet' },
     ],
     relatedReads: [
+      { title: 'תרגילי פיזיותרפיה לגב: 6 תרגילים לבית', href: '/blog/back-exercises-physiotherapy' },
       { title: 'כאבי גב תחתון: מה המדע באמת ממליץ', href: '/blog/lower-back-pain-complete-guide' },
       { title: 'שיקום אקטיבי: כמה זמן לוקח לרקמות להחלים', href: '/blog/active-rehabilitation-tissue-adaptation-guide' },
       { title: 'למה אתם מבזבזים זמן אצל אורטופד?', href: '/blog/why-waste-time-at-orthopedist' },
@@ -222,12 +145,12 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
       articleHref: '/blog/lower-back-pain-complete-guide',
       articleLabel: 'כאבי גב תחתון: מה המדע באמת ממליץ',
     },
-    whatsappMessage: 'שלום, אשמח לקבוע תור לטיפול בכאבי גב תחתון באשדוד',
-    schemaName: 'טיפול בכאבי גב תחתון באשדוד',
+    whatsappMessage: 'שלום, אשמח לקבוע תור לטיפול בכאבי גב באשדוד',
+    schemaName: 'טיפול בכאבי גב באשדוד',
     schemaDescription:
-      'פיזיותרפיה לכאבי גב תחתון באשדוד: גב תפוס, פריצת דיסק, סיאטיקה וכאב ממושך. הערכה קלינית ושיקום אקטיבי במרכז כלניות.',
-    conditions: ['כאבי גב תחתון', 'פריצת דיסק', 'סיאטיקה', 'גב תפוס', 'כאב גב כרוני'],
-    serviceType: 'Lumbar spine physiotherapy',
+      'פיזיותרפיה לכאבי גב באשדוד: גב תחתון, גב תפוס, פריצת דיסק, סיאטיקה וכאב ממושך. הערכה קלינית ושיקום אקטיבי במרכז כלניות.',
+    conditions: ['כאבי גב תחתון', 'כאבי גב עליון', 'פריצת דיסק', 'סיאטיקה', 'גב תפוס', 'כאב גב כרוני'],
+    serviceType: 'Spine physiotherapy',
   },
   {
     slug: 'shoulder-pain-ashdod',
@@ -386,7 +309,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
       { title: 'טיפול בכאבי כתף באשדוד', href: '/services/shoulder-pain-ashdod' },
       { title: 'טיפול במפרק הלסת (TMJ) באשדוד', href: '/services/tmj-ashdod' },
       { title: 'טיפול בורטיגו וסחרחורות באשדוד', href: '/vertigo-ashdod' },
-      { title: 'טיפול בכאבי גב תחתון באשדוד', href: '/services/lower-back-pain-ashdod' },
+      { title: 'טיפול בכאבי גב באשדוד', href: '/services/back-pain-ashdod' },
     ],
     relatedReads: [
       { title: 'כאבי צוואר: למה ממצא ב-MRI אינו הכאב', href: '/blog/neck-pain-complete-guide' },
@@ -474,7 +397,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     ],
     relatedServices: [
       { title: 'שיקום לאחר ניתוח באשדוד', href: '/services/post-surgery-ashdod' },
-      { title: 'טיפול בכאבי גב תחתון באשדוד', href: '/services/lower-back-pain-ashdod' },
+      { title: 'טיפול בכאבי גב באשדוד', href: '/services/back-pain-ashdod' },
       { title: 'פציעות ספורט במאוחדת', href: '/meuhedet' },
     ],
     relatedReads: [
@@ -833,7 +756,6 @@ const landingBySlug = new Map(serviceLandingPages.map((page) => [page.slug, page
 /** Hub / nav services. Landing pages use dedicated URLs; the rest keep hash anchors. */
 export const clinicServiceNav = [
   { id: 'back-pain', title: 'טיפול בכאבי גב', href: '/services/back-pain-ashdod' },
-  { id: 'lower-back-pain', title: 'טיפול בכאבי גב תחתון', href: '/services/lower-back-pain-ashdod' },
   { id: 'shoulder-pain', title: 'טיפול בכאבי כתף', href: '/services/shoulder-pain-ashdod' },
   { id: 'neck-pain', title: 'טיפול בכאבי צוואר', href: '/services/neck-pain-ashdod' },
   { id: 'knee-pain', title: 'טיפול בכאבי ברך', href: '/services/knee-pain-ashdod' },

@@ -91,7 +91,6 @@ export default function Header() {
       href: '/services',
       dropdown: [
         { name: 'טיפול בכאבי גב', href: '/services/back-pain-ashdod' },
-        { name: 'טיפול בכאבי גב תחתון', href: '/services/lower-back-pain-ashdod' },
         { name: 'טיפול בכאבי כתף', href: '/services/shoulder-pain-ashdod' },
         { name: 'טיפול בכאבי צוואר', href: '/services/neck-pain-ashdod' },
         { name: 'טיפול בכאבי ברך', href: '/services/knee-pain-ashdod' },

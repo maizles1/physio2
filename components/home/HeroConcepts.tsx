@@ -188,7 +188,7 @@ function Headline({ t, fontSize, inline = false, center = false }: { t: Palette;
       <span className={`flex items-center gap-2.5 mb-2.5 ${center ? 'justify-center' : ''}`}>
         <span className="h-[3px] w-8" style={{ background: t.accent }} aria-hidden="true" />
         <span className="font-bold tracking-wide" style={{ color: t.fg, fontSize: '0.95rem', lineHeight: 1.3, fontFamily: 'var(--font-sans)' }}>
-          פיזיותרפיסט פרטי באשדוד · מכון פיזיותרפיה פרטי
+          פיזיותרפיה פרטית באשדוד · פיזיותרפיסט פרטי
         </span>
       </span>{' '}
       <span className={`${display.className} block`} style={{ fontSize, lineHeight: 0.86 }}>
