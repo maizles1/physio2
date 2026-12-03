@@ -26,6 +26,12 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://physio-plus.co.il',
+    languages: {
+      he: 'https://physio-plus.co.il',
+      ru: 'https://physio-plus.co.il/ru',
+      en: 'https://physio-plus.co.il/en',
+      'x-default': 'https://physio-plus.co.il',
+    },
   },
   other: {
     'geo.region': 'IL',
