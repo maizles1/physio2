@@ -318,7 +318,13 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm" style={{ borderColor: 'rgba(243,238,229,0.15)' }}>
           <div style={{ color: muted }}>© {new Date().getFullYear()} פיזיותרפיה.פלוס. כל הזכויות שמורות.</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link href="/ru" lang="ru" hrefLang="ru" className={linkClass} style={{ color: muted }}>
+              Русский
+            </Link>
+            <Link href="/en" lang="en" hrefLang="en" className={linkClass} style={{ color: muted }}>
+              English
+            </Link>
             <Link href="/accessibility" className={linkClass} style={{ color: muted }}>
               הצהרת נגישות
             </Link>

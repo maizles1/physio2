@@ -30,7 +30,7 @@ test('inTextLabel follows author-date rules', () => {
 })
 
 test('every blog post exposes at least five DOI citations after the article body', () => {
-  assert.equal(blogPosts.length, 18)
+  assert.equal(blogPosts.length, 25)
   for (const post of blogPosts) {
     const refAt = post.content.indexOf('id="references"')
     const ctaAt = post.content.indexOf('צור קשר לקביעת תור')

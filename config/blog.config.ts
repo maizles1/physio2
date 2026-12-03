@@ -39,6 +39,1023 @@ export const blogContentReviewedOn = '4 באוקטובר 2026'
  */
 export const blogPosts: BlogPost[] = [
   {
+    id: '101',
+    slug: 'physiotherapy-exercises-home-guide',
+    title: 'תרגילי פיזיותרפיה בבית: איך לתרגל נכון, כמה, ומתי לעצור',
+    seoTitle: 'תרגילי פיזיותרפיה בבית: איך לתרגל נכון',
+    seoDescription: 'מדריך לתרגילי פיזיותרפיה בבית: כמה חזרות, איזו רמת כאב מקובלת, איך מתקדמים ומתי לעצור ולפנות לפיזיותרפיסט.',
+    summaryEn: 'Home physiotherapy exercise works best with clear dosage, simple pain monitoring and gradual progression, and it should be guided by an assessment.',
+    excerpt:
+      'תרגול בבית הוא החלק המרכזי בשיקום, אבל רק כשהוא נעשה במינון נכון. במדריך: כמה לתרגל, איזה כאב מקובל בזמן תרגול, איך להתקדם ומתי לעצור.',
+    date: '3 בדצמבר 2026',
+    category: 'תהליך הטיפול',
+    categoryId: 'treatment-process',
+    image: '/images/blog/physiotherapy-treatment-process.png',
+    keywords: [
+      'תרגילי פיזיותרפיה',
+      'תרגילי פיזיותרפיה בבית',
+      'תוכנית תרגילים',
+      'כאב בזמן תרגול',
+      'העמסה הדרגתית',
+      'פיזיותרפיסט פרטי באשדוד',
+      'פיזיותרפיה פרטית באשדוד',
+      'שיקום אקטיבי',
+    ],
+    relatedPosts: [
+      'back-exercises-physiotherapy',
+      'knee-exercises-physiotherapy',
+      'active-rehabilitation-tissue-adaptation-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> תרגול פעיל הוא אחד המרכיבים הנחקרים ביותר בשיקום כאבי שריר ושלד (Hayden et al., 2021). כאב קל בזמן תרגול, שחוזר לרמתו הקודמת עד למחרת, בדרך כלל מקובל (Silbernagel et al., 2007; Smith et al., 2017). המפתח הוא מינון נכון, התקדמות הדרגתית ועקביות.</p>
+      </div>
+
+      <p>רוב העבודה בשיקום לא קורית על מיטת הטיפול, אלא בבית. מפגש בקליניקה פעם בשבוע הוא הזדמנות לאבחן, להסביר, לבדוק את הביצוע ולהתאים את התוכנית. השינוי ברקמות קורה בזכות מה שעושים בשאר ימות השבוע. לכן השאלה החשובה היא לא רק "איזה תרגיל", אלא גם "כמה, באיזו עצימות, ומתי מתקדמים".</p>
+
+      <p>המדריך הזה מרכז את העקרונות הכלליים. בהמשך תמצאו מדריכים ממוקדים לפי אזור: <a href="/blog/back-exercises-physiotherapy" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה לגב</a>, <a href="/blog/shoulder-exercises-physiotherapy" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה לכתף</a>, <a href="/blog/knee-exercises-physiotherapy" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה לברך</a> ו<a href="/blog/ankle-fracture-exercises" style="color: #1a6ea5; text-decoration: underline;">תרגילים אחרי שבר בקרסול</a>.</p>
+
+      <h2>למה תרגול עובד: הרקמות מגיבות לעומס</h2>
+
+      <p>שרירים, גידים, רצועות ועצמות מסתגלים לעומס שמופעל עליהם. התהליך הביולוגי שבו התאים מתרגמים עומס מכני לבנייה מחדש של הרקמה נקרא מכנו-תרפיה (Khan &amp; Scott, 2009). המשמעות המעשית: מנוחה מוחלטת לאורך זמן מחלישה את הרקמה, ועומס מבוקר ומדורג מחזק אותה.</p>
+
+      <p>לכן הסקירות המקיפות ממליצות על תרגול כטיפול מרכזי בכאבי גב כרוניים (Hayden et al., 2021), בשחיקת סחוס בברך (Fransen et al., 2015) ובכאבי כתף מסוגים רבים. חשוב להבין גם את הגבול: התרגול משפר כוח, סבולת ותפקוד, ומפחית כאב אצל רבים, אבל קצב השיפור שונה מאדם לאדם.</p>
+
+      <h2>כמה לתרגל? עקרונות המינון</h2>
+
+      <p>אין מספר קסם שמתאים לכולם, אבל יש נקודות פתיחה סבירות שמהן מתאימים:</p>
+
+      <ul>
+        <li><strong>תרגילי טווח תנועה:</strong> <span dir="ltr">10–15</span> חזרות, פעם עד כמה פעמים ביום. התנועה צריכה להיות רכה ובטווח שנוח לכם.</li>
+        <li><strong>תרגילי כוח:</strong> <span dir="ltr">2–3</span> סטים של <span dir="ltr">8–15</span> חזרות, <span dir="ltr">2–4</span> פעמים בשבוע. החזרות האחרונות בכל סט צריכות להרגיש מאתגרות, אבל בלי לאבד את איכות הביצוע.</li>
+        <li><strong>תרגילי סבולת:</strong> יותר חזרות בעומס נמוך, או החזקות של <span dir="ltr">20–45</span> שניות. מתאים במיוחד לשרירי הגב והבטן.</li>
+        <li><strong>תרגילי שיווי משקל:</strong> <span dir="ltr">3–5</span> החזקות של <span dir="ltr">20–30</span> שניות, ליד משטח יציב שאפשר להיאחז בו.</li>
+      </ul>
+
+      <p>עקביות חשובה יותר מעוצמה. תוכנית קצרה של <span dir="ltr">15–20</span> דקות שמבצעים באופן קבוע עדיפה על אימון ארוך פעם בשבועיים.</p>
+
+      <h2>איזה כאב מקובל בזמן תרגול? מודל ניטור הכאב</h2>
+
+      <p>אחת השאלות הנפוצות בקליניקה היא "מותר שיכאב?". מחקרים על תרגול בכאב שריר ושלד מראים שכאב מסוים בזמן התרגול אינו מזיק בהכרח, ובחלק מהמצבים אף קשור לתוצאות טובות בטווח הקצר (Smith et al., 2017). כלי מעשי הוא מודל ניטור הכאב (Silbernagel et al., 2007):</p>
+
+      <ul>
+        <li><strong>בזמן התרגיל:</strong> כאב של עד <span dir="ltr">3–5</span> בסולם של <span dir="ltr">0–10</span> נחשב בדרך כלל מקובל.</li>
+        <li><strong>אחרי האימון:</strong> הכאב חוזר לרמתו הקודמת תוך זמן קצר.</li>
+        <li><strong>למחרת בבוקר:</strong> אין החמרה לעומת היום הקודם. אם יש החמרה, מורידים את העומס באימון הבא.</li>
+      </ul>
+
+      <p>הכלל הזה אינו מתאים לכל מצב. אחרי ניתוח, אחרי שבר טרי או בכאב חריף מאוד, הגבולות נקבעים על ידי הצוות המטפל.</p>
+
+      <h2>איך מתקדמים?</h2>
+
+      <p>כשתרגיל הופך לקל, הגוף כבר לא מקבל ממנו גירוי חדש. מתקדמים בשלב אחד בכל פעם:</p>
+
+      <ul>
+        <li>מוסיפים חזרות או סט.</li>
+        <li>מוסיפים משקל או גומייה קשה יותר.</li>
+        <li>מאריכים את הטווח או מאטים את הקצב, במיוחד בשלב הירידה.</li>
+        <li>עוברים מתרגיל על שתי רגליים לרגל אחת, או ממשטח יציב לפחות יציב.</li>
+        <li>מוסיפים תנועות שדומות למה שאתם צריכים בחיים: עלייה במדרגות, הרמת ילד, ריצה.</li>
+      </ul>
+
+      <h2>טעויות נפוצות</h2>
+
+      <ul>
+        <li><strong>להתחיל חזק מדי:</strong> הרבה התלקחויות כאב נגרמות מקפיצה חדה בכמות, לא מהתרגיל עצמו.</li>
+        <li><strong>להפסיק כשהכאב יורד:</strong> ירידה בכאב קורית לפני שהרקמה סיימה להסתגל. הפסקה מוקדמת מגדילה את הסיכון לחזרה.</li>
+        <li><strong>לבחור תרגילים מהאינטרנט בלי אבחנה:</strong> אותו כאב בכתף יכול לנבוע ממקורות שונים, ותרגיל שמתאים לאחד עלול להחמיר אצל אחר.</li>
+        <li><strong>להתמקד רק במתיחות:</strong> מתיחה יכולה להקל, אבל ברוב המצבים חיזוק הוא מרכיב מרכזי בשיקום.</li>
+      </ul>
+
+      <h2>מתי לעצור ולפנות לבדיקה?</h2>
+
+      <p>הפסיקו לתרגל ופנו לרופא או לפיזיותרפיסט אם מופיעים:</p>
+
+      <ul>
+        <li>כאב חד ופתאומי, נפיחות חדשה או חום מקומי.</li>
+        <li>נימול, חולשה מתגברת או "נפילת" רגל או יד.</li>
+        <li>כאב לילי קבוע שלא משתנה עם תנוחה, חום, ירידה לא מוסברת במשקל.</li>
+        <li>שינוי בשליטה על שתן או צואה, או תחושה מופחתת באזור המפשעה. במצב כזה יש לפנות למיון מיד.</li>
+        <li>כאב בחזה, קוצר נשימה או סחרחורת בזמן מאמץ.</li>
+      </ul>
+
+      <h2>למה כדאי להתחיל עם אבחנה</h2>
+
+      <p>תוכנית תרגילים טובה מתחילה בבדיקה: מה מקור הכאב, מה המטרות, אילו תנועות מחמירות ואילו מקלות. בפגישה אצל <a href="/" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיסט פרטי באשדוד</a> ניתן לבנות תוכנית אישית, לבדוק את הביצוע ולהתאים את העומס לאורך הדרך. מידע נוסף על התהליך יש במאמר <a href="/blog/what-happens-in-physiotherapy-treatment" style="color: #1a6ea5; text-decoration: underline;">מה קורה בטיפול פיזיותרפיה</a> ובמאמר על <a href="/blog/active-rehabilitation-tissue-adaptation-guide" style="color: #1a6ea5; text-decoration: underline;">שיקום אקטיבי והסתגלות רקמות</a>.</p>
+
+      <h2>שאלות נפוצות על תרגילי פיזיותרפיה בבית</h2>
+
+      <h3>כמה זמן לוקח לראות שיפור מתרגול?</h3>
+      <p>שיפור ראשון בכוח ובביטחון בתנועה מורגש לרוב תוך <span dir="ltr">2–4</span> שבועות, בעיקר בזכות הסתגלות של מערכת העצבים. שינויים מבניים בשריר ובגיד דורשים בדרך כלל <span dir="ltr">6–12</span> שבועות ויותר של תרגול עקבי.</p>
+
+      <h3>האם צריך ציוד מיוחד?</h3>
+      <p>ברוב המקרים לא. גומיית התנגדות, כיסא יציב, מדרגה ומשקולת קלה או בקבוק מים מספיקים לתוכנית ביתית טובה.</p>
+
+      <h3>מה עושים ביום שהכאב גבוה יותר?</h3>
+      <p>לא חייבים לוותר על האימון. מורידים עומס או טווח, מבצעים פחות חזרות, ונותנים עדיפות לתרגילים שמרגישים טוב. אם ההחמרה נמשכת יותר מכמה ימים, כדאי להתייעץ.</p>
+
+      <h3>האם מתיחות לפני תרגול הכרחיות?</h3>
+      <p>לא בהכרח. חימום קצר של כמה דקות בתנועה קלה, כמו הליכה או תנועות במפרק, מספיק לרוב התוכניות הביתיות.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Fransen, M., et al. (2015). <a href="https://doi.org/10.1002/14651858.CD004376.pub3" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise for osteoarthritis of the knee</a>. <em>Cochrane Database of Systematic Reviews</em>, CD004376. https://doi.org/10.1002/14651858.CD004376.pub3</li>
+        <li>Hayden, J. A., et al. (2021). <a href="https://doi.org/10.1002/14651858.CD009790.pub2" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise therapy for chronic low back pain</a>. <em>Cochrane Database of Systematic Reviews</em>, CD009790. https://doi.org/10.1002/14651858.CD009790.pub2</li>
+        <li>Khan, K. M., &amp; Scott, A. (2009). <a href="https://doi.org/10.1136/bjsm.2008.054239" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Mechanotherapy: how physical therapists' prescription of exercise promotes tissue repair</a>. <em>British Journal of Sports Medicine, 43</em>(4), 247-252. https://doi.org/10.1136/bjsm.2008.054239</li>
+        <li>Silbernagel, K. G., et al. (2007). <a href="https://doi.org/10.1177/0363546506298279" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy</a>. <em>The American Journal of Sports Medicine, 35</em>(6), 897-906. https://doi.org/10.1177/0363546506298279</li>
+        <li>Smith, B. E., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-097383" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis</a>. <em>British Journal of Sports Medicine, 51</em>(23), 1679-1687. https://doi.org/10.1136/bjsports-2016-097383</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '102',
+    slug: 'back-exercises-physiotherapy',
+    title: 'תרגילי פיזיותרפיה לגב: 6 תרגילי תנועה וחיזוק לגב התחתון',
+    seoTitle: 'תרגילי פיזיותרפיה לגב: 6 תרגילים לבית',
+    seoDescription: '6 תרגילי פיזיותרפיה לגב תחתון: שלושה לטווח תנועה ושלושה לחיזוק וסבולת, עם הסבר ביצוע, מינון וסימנים שמחייבים בדיקה.',
+    summaryEn: 'Six home exercises for low back pain, three for mobility and three for strength and endurance, with dosage and red flags.',
+    excerpt:
+      'שלושה תרגילי תנועה ושלושה תרגילי חיזוק לגב התחתון, מבוססים על העקרונות שהמחקר תומך בהם: לזוז, לחזק את השרירים סביב עמוד השדרה ולבנות סבולת.',
+    date: '3 בדצמבר 2026',
+    category: 'טיפול בכאבי גב',
+    categoryId: 'back-pain',
+    image: '/images/blog/lower-back-pain-guide.png',
+    keywords: [
+      'תרגילי פיזיותרפיה לגב',
+      'תרגילים לגב תחתון',
+      'חיזוק גב',
+      'כאבי גב תחתון',
+      'גשר אגן',
+      'פשיטת גו',
+      'פיזיותרפיה פרטית באשדוד',
+      'פיזיותרפיסט לגב באשדוד',
+    ],
+    relatedPosts: [
+      'lower-back-pain-complete-guide',
+      'physiotherapy-exercises-home-guide',
+      'ergonomics-work-from-home-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> תרגול הוא אחד הטיפולים המומלצים בכאבי גב תחתון כרוניים (Hayden et al., 2021; Foster et al., 2018), ותרגול קבוע מפחית את הסיכון לאפיזודה חוזרת (Steffens et al., 2016). אין "תרגיל אחד הכי טוב": סוגי תרגול שונים מועילים, ומה שחשוב הוא התאמה ועקביות (Owen et al., 2020).</p>
+      </div>
+
+      <p>כאבי גב תחתון הם מהסיבות הנפוצות ביותר לפנייה לפיזיותרפיה. ברוב המקרים אין מאחוריהם פגיעה מסוכנת, והגב הוא מבנה חזק ועמיד. מחקרים מראים שתרגול מפחית כאב ומשפר תפקוד בכאב גב כרוני, ושתרגול קבוע מקטין את הסיכון לאפיזודות חוזרות.</p>
+
+      <h2>איך לחשוב על הגב: ארבעה "קירות" סביב עמוד השדרה</h2>
+
+      <p>דרך פשוטה להבין את התמיכה בגב התחתון היא לדמיין קופסה עם ארבעה קירות:</p>
+
+      <ul>
+        <li><strong>הקיר האחורי:</strong> שרירי זוקפי הגב והשרירים העמוקים לאורך עמוד השדרה.</li>
+        <li><strong>הקיר הקדמי:</strong> שרירי הבטן.</li>
+        <li><strong>הקיר העליון:</strong> הסרעפת, שריר הנשימה.</li>
+        <li><strong>הקיר התחתון:</strong> שרירי רצפת האגן.</li>
+      </ul>
+
+      <p>במדריך נתמקד בקיר הקדמי והאחורי. כשמחזקים אותם, גם הסרעפת ורצפת האגן עובדות. לפעמים יש צורך בתרגול ממוקד של רצפת האגן, למשל אחרי לידה, ואז כדאי ליווי מקצועי.</p>
+
+      <p>לשרירים שעוטפים את עמוד השדרה יש תפקיד של סבולת: הם עובדים לאורך כל היום במאמץ נמוך יחסית. לכן חלק מהתרגול צריך לשפר סבולת, ולא רק כוח מרבי.</p>
+
+      <h2>למה גם תנועה, ולא רק חיזוק?</h2>
+
+      <p>אורח חיים יושבני מצמצם את טווחי התנועה שאנחנו משתמשים בהם ביומיום. בקליניקה רואים לא מעט אנשים בגילאי <span dir="ltr">50–60</span> שכמעט לא מגיעים לפשיטה או לסיבוב מלאים של הגב. טווח מוגבל אינו "גורם" לכאב בפני עצמו, אבל שימוש מחודש בטווחים האלה מרגיש לרבים טוב ומקל על התנועה. לכן התרגילים מחולקים לשתי קבוצות: תנועה וחיזוק.</p>
+
+      <h2>שלושה תרגילי תנועה</h2>
+
+      <h3>1. פשיטת גו (בעמידה או בשכיבה על הבטן)</h3>
+      <p><strong>בעמידה:</strong> ידיים על המותניים, נשענים לאחור עד כמה שנוח, וחוזרים. <strong>בשכיבה על הבטן:</strong> כפות הידיים ליד הכתפיים, דוחפים עם הידיים ומקשתים את הגב כשהאגן נשאר על הרצפה.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">10</span> חזרות, כמה פעמים ביום. התנועה צריכה להיות רכה. אם הכאב מתפשט לרגל, עצרו.</p>
+
+      <h3>2. הטיית ברכיים מצד לצד</h3>
+      <p>שוכבים על הגב, ברכיים כפופות וצמודות. מטים את הברכיים יחד לצד אחד ואז לשני, כשהכתפיים נשארות על הרצפה. התרגיל מניע את הגב התחתון בסיבוב בעדינות.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">10–15</span> חזרות לכל צד.</p>
+
+      <h3>3. סיבובי גוף בעמידה</h3>
+      <p>עומדים ברגליים ברוחב הכתפיים ומסובבים את הגו מצד לצד, כשהידיים משוחררות. תרגיל טוב להפסקות בעבודה: <span dir="ltr">2–3</span> דקות מספיקות כדי להניע את הגב אחרי ישיבה ארוכה.</p>
+
+      <h2>שלושה תרגילי חיזוק וסבולת</h2>
+
+      <h3>4. גשר אגן</h3>
+      <p>שוכבים על הגב, ברכיים כפופות, כפות רגליים על הרצפה. מרימים את האגן עד שהגוף בקו ישר מהכתפיים לברכיים, מחזיקים <span dir="ltr">2–3</span> שניות ויורדים לאט.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">2–3</span> סטים של <span dir="ltr">10–15</span>. <strong>התקדמות:</strong> החזקה ארוכה יותר, ואחר כך גשר על רגל אחת.</p>
+
+      <h3>5. פשיטת גב בשכיבה על הבטן</h3>
+      <p>שוכבים על הבטן, הסנטר על הידיים. מרימים מעט את החזה יחד עם הידיים, מחזיקים ויורדים. אין צורך להרים גבוה. המטרה היא עבודת סבולת של שרירי הגב.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">8–12</span> חזרות עם החזקה של <span dir="ltr">3–5</span> שניות.</p>
+
+      <h3>6. הרמה מהרצפה (Hip Hinge ודדליפט)</h3>
+      <p>תרגיל מעולם חדר הכושר שמלמד את הגב לעשות את מה שהוא עושה בחיים: להרים. מתחילים בלי משקל: עומדים, ידיים על הירכיים, דוחפים את האגן אחורה כשהגב ארוך, ומחליקים את הידיים עד מעל הברכיים. חוזרים לעמידה בדחיפת האגן קדימה.</p>
+      <p><strong>התקדמות:</strong> מקל לאורך הגב לשמירת היציבה, אחר כך בקבוק מים או קטלבל קל, ובהמשך משקל כבד יותר. הרמה מהרצפה אינה "מסוכנת לגב". כשמתקדמים בהדרגה היא מחזקת את הגב ומכינה אותו לעומסים בבית ובעבודה.</p>
+
+      <h2>כמה ומתי?</h2>
+
+      <p>התחילו בתרגילי התנועה כל יום ובתרגילי החיזוק <span dir="ltr">2–3</span> פעמים בשבוע. כאב קל בזמן התרגיל, שחוזר לרמתו עד למחרת, בדרך כלל מקובל. העקרונות המלאים נמצאים במדריך <a href="/blog/physiotherapy-exercises-home-guide" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה בבית</a>. סקירות מראות שסוגי תרגול שונים, כמו פילאטיס, אימון כוח ואימון ייצוב, מועילים כולם (Owen et al., 2020), כך שכדאי לבחור את מה שתתמידו בו.</p>
+
+      <h2>טעויות נפוצות בתרגול לגב</h2>
+
+      <ul>
+        <li><strong>לחפש את "היציבה הנכונה" בכל רגע:</strong> אין יציבה אחת מושלמת. גיוון בתנוחות ובתנועה חשוב יותר משמירה נוקשה על גב "ישר".</li>
+        <li><strong>להימנע מכיפוף הגב:</strong> כיפוף הוא תנועה רגילה ובריאה. המטרה היא להחזיר לגב את הביטחון לנוע בכל הכיוונים.</li>
+        <li><strong>לעשות רק תרגילי בטן:</strong> הגב זקוק לחיזוק של כל ה"קירות", כולל הישבן והאחורי של הירך.</li>
+      </ul>
+
+      <h2>מתי לא לתרגל לבד?</h2>
+
+      <ul>
+        <li>חולשה ברגל, נימול מתפשט או "נפילת כף רגל".</li>
+        <li>שינוי בשליטה על שתן או צואה, או תחושה מופחתת באזור המפשעה. במקרה כזה יש לפנות מיד למיון.</li>
+        <li>כאב לילי קבוע, חום או ירידה לא מוסברת במשקל.</li>
+        <li>כאב אחרי נפילה או חבלה משמעותית.</li>
+      </ul>
+
+      <p>במצבים האלה, ובכל כאב שאינו משתפר תוך כמה שבועות, כדאי לקבל אבחנה. בקליניקה ל<a href="/" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיה פרטית באשדוד</a> מתחילים בבדיקה ובונים תוכנית אישית. למידע נוסף: <a href="/services/back-pain-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בכאבי גב באשדוד</a> ו<a href="/blog/lower-back-pain-complete-guide" style="color: #1a6ea5; text-decoration: underline;">המדריך המלא לכאבי גב תחתון</a>.</p>
+
+      <p>כאב קל בזמן תרגול אינו סימן אוטומטי לנזק. סקירה שיטתית מצאה שבכאב שריר-שלד כרוני, תרגילים שמותר להרגיש בהם כאב מתון היו יעילים לפחות כמו תרגילים ללא כאב בטווח הקצר (Smith et al., 2017). הקו המנחה: כאב שנשאר מתון ונרגע תוך יממה.</p>
+
+      <h2>שאלות נפוצות על תרגילים לגב</h2>
+
+      <h3>האם לתרגל כשהגב כואב?</h3>
+      <p>ברוב כאבי הגב, תנועה עדיפה על מנוחה במיטה. בכאב חריף מתחילים בתרגילי תנועה עדינים ומעלים בהדרגה. אם התרגיל מחמיר משמעותית או גורם לכאב מתפשט לרגל, עוצרים ומתייעצים.</p>
+
+      <h3>האם הרמת משקל מזיקה לגב?</h3>
+      <p>לא, כשהעומס עולה בהדרגה. הגב מסתגל לעומס כמו כל רקמה אחרת. הבעיה היא בדרך כלל קפיצה חדה בעומס, לא ההרמה עצמה.</p>
+
+      <h3>כמה זמן לוקח לראות שינוי?</h3>
+      <p>רבים מרגישים שיפור בתנועה כבר בשבועות הראשונים. שיפור בכוח ובסבולת דורש בדרך כלל <span dir="ltr">6–12</span> שבועות של תרגול קבוע. התגובה שונה מאדם לאדם.</p>
+
+      <h3>האם צריך לתרגל לכל החיים?</h3>
+      <p>פעילות גופנית קבועה מקטינה את הסיכון לאפיזודה חוזרת של כאב גב (Steffens et al., 2016). זה לא חייב להיות התרגילים האלה: הליכה, אימון כוח או פילאטיס, כל עוד מתמידים.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Foster, N. E., et al. (2018). <a href="https://doi.org/10.1016/S0140-6736(18)30489-6" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Prevention and treatment of low back pain: evidence, challenges, and promising directions</a>. <em>The Lancet, 391</em>(10137), 2368-2383. https://doi.org/10.1016/S0140-6736(18)30489-6</li>
+        <li>Hayden, J. A., et al. (2021). <a href="https://doi.org/10.1002/14651858.CD009790.pub2" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise therapy for chronic low back pain</a>. <em>Cochrane Database of Systematic Reviews</em>, CD009790. https://doi.org/10.1002/14651858.CD009790.pub2</li>
+        <li>Owen, P. J., et al. (2020). <a href="https://doi.org/10.1136/bjsports-2019-100886" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Which specific modes of exercise training are most effective for treating low back pain? Network meta-analysis</a>. <em>British Journal of Sports Medicine, 54</em>(21), 1279-1287. https://doi.org/10.1136/bjsports-2019-100886</li>
+        <li>Smith, B. E., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-097383" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis</a>. <em>British Journal of Sports Medicine, 51</em>(23), 1679-1687. https://doi.org/10.1136/bjsports-2016-097383</li>
+        <li>Steffens, D., et al. (2016). <a href="https://doi.org/10.1001/jamainternmed.2015.7431" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Prevention of low back pain: a systematic review and meta-analysis</a>. <em>JAMA Internal Medicine, 176</em>(2), 199-208. https://doi.org/10.1001/jamainternmed.2015.7431</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '103',
+    slug: 'shoulder-exercises-physiotherapy',
+    title: 'תרגילי פיזיותרפיה לכתף: חיזוק השרוול המסובב, השכמה והתקדמות הדרגתית',
+    seoTitle: 'תרגילי פיזיותרפיה לכתף: מדריך לבית',
+    seoDescription: 'תרגילי פיזיותרפיה לכתף לבית: סיבוב חיצוני עם גומייה, לחיצת כתפיים, תרגילי שכמה והחזקות סטטיות, עם מינון והתקדמות.',
+    summaryEn: 'Home shoulder exercises covering isometrics, banded external rotation, scapular work and overhead pressing, with a staged progression.',
+    excerpt:
+      'כאבי כתף רבים מגיבים היטב לתרגול מדורג. במדריך: החזקות סטטיות, סיבוב חיצוני עם גומייה, תרגילי שכמה ולחיצת כתפיים, ואיך מתקדמים ביניהם.',
+    date: '3 בדצמבר 2026',
+    category: 'טיפול בכאבי כתף',
+    categoryId: 'shoulder-pain',
+    image: '/images/blog/shoulder-pain-guide.png',
+    keywords: [
+      'תרגילי פיזיותרפיה לכתף',
+      'תרגילים לכתף',
+      'חיזוק שרוול מסובב',
+      'סיבוב חיצוני כתף',
+      'כאבי כתף',
+      'תרגילי שכמה',
+      'פיזיותרפיסט פרטי באשדוד',
+      'פיזיותרפיה לכתף באשדוד',
+    ],
+    relatedPosts: [
+      'shoulder-pain-complete-guide',
+      'frozen-shoulder-complete-guide',
+      'physiotherapy-exercises-home-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> בכאבי כתף שמקורם בשרוול המסובב, תרגול מדורג הוא טיפול הבחירה הראשון ומשיג תוצאות דומות לניתוח אצל חלק גדול מהמטופלים (Kuhn, 2009; Littlewood et al., 2012; Steuri et al., 2017). מתחילים בעומס שהכתף סובלת ומעלים בהדרגה.</p>
+      </div>
+
+      <p>הכתף היא המפרק הנייד ביותר בגוף, וזה גם מה שהופך אותה לרגישה. היציבות שלה תלויה במידה רבה בשרירים: השרוול המסובב, שמחזיק את ראש עצם הזרוע במרכז המפרק, והשרירים ששולטים בתנועת השכמה. כשהשרירים האלה לא עומדים בעומס, מופיע כאב, לרוב בהרמת היד או בשכיבה על הצד.</p>
+
+      <p>חשוב לדעת: לא כל כאב כתף מתאים לתרגול עצמאי. כתף קפואה, פריקה או חבלה טרייה דורשים גישה אחרת. כאב בכתף שמאל עם לחץ בחזה או קוצר נשימה מחייב פנייה דחופה לבדיקה רפואית.</p>
+
+      <h2>איך לבצע תרגילי פיזיותרפיה לכתף</h2>
+
+      <ul>
+        <li><strong>כאב מקובל:</strong> עד <span dir="ltr">3–5</span> מתוך <span dir="ltr">10</span> בזמן התרגיל, שחוזר לרמתו עד למחרת.</li>
+        <li><strong>קצב:</strong> תנועה איטית ומבוקרת, במיוחד בשלב החזרה.</li>
+        <li><strong>יציבה:</strong> כתפיים רחוקות מהאוזניים, חזה פתוח, בלי לגנוב תנועה מהגב.</li>
+        <li><strong>תדירות:</strong> תרגילי כוח <span dir="ltr">3–4</span> פעמים בשבוע, החזקות סטטיות אפשר גם כל יום.</li>
+      </ul>
+
+      <h2>שלב 1: החזקות סטטיות (איזומטריות)</h2>
+
+      <p>כשהכתף רגישה מאוד, מתחילים בכיווץ שריר בלי תנועה. עומדים ליד קיר, המרפק כפוף ב-<span dir="ltr">90</span> מעלות וצמוד לגוף:</p>
+      <ul>
+        <li><strong>סיבוב חיצוני:</strong> גב כף היד דוחפת את הקיר החוצה.</li>
+        <li><strong>סיבוב פנימי:</strong> כף היד דוחפת פנימה כנגד משקוף.</li>
+        <li><strong>הרחקה:</strong> המרפק דוחף את הקיר לצד.</li>
+      </ul>
+      <p><strong>מינון:</strong> <span dir="ltr">5</span> החזקות של <span dir="ltr">20–30</span> שניות לכל כיוון, במאמץ בינוני. החזקות כאלה מאפשרות להפעיל את השרירים גם כשתנועה עדיין כואבת.</p>
+
+      <h2>שלב 2: סיבוב חיצוני עם גומייה</h2>
+
+      <p>התרגיל המרכזי לשרוול המסובב. קושרים גומייה לידית דלת בגובה המותן. עומדים כשהצד המתורגל רחוק מהדלת, המרפק צמוד לגוף ומגבת מגולגלת בינו לבין הגוף. מסובבים את האמה החוצה, מחזיקים שנייה וחוזרים לאט.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">10–15</span>. <strong>התקדמות:</strong> גומייה קשה יותר, ואחר כך ביצוע עם הזרוע מורחקת לצד בזווית של <span dir="ltr">45–90</span> מעלות.</p>
+
+      <h2>שלב 3: עבודת שכמה</h2>
+
+      <h3>חתירה עם גומייה</h3>
+      <p>הגומייה קשורה מולכם בגובה החזה. מושכים את המרפקים לאחור, מקרבים מעט את השכמות ומשאירים את הכתפיים נמוכות.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">12</span>.</p>
+
+      <h3>החלקה על הקיר</h3>
+      <p>האמות על הקיר, מחליקים את הידיים למעלה בתנועה איטית ושומרים על לחץ קל לקיר. התרגיל משלב תנועת שכמה עם הרמת היד.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">10–12</span> חזרות.</p>
+
+      <h2>שלב 4: לחיצת כתפיים</h2>
+
+      <p>מעבר לעבודה מעל הראש, שם הכתף צריכה לתפקד ביומיום. מתחילים בישיבה עם משקולות קלות או בקבוקי מים, מרימים את הידיים מגובה הכתפיים למעלה וחוזרים לאט. אם הרמה מלאה עדיין כואבת, מתחילים בטווח חלקי, למשל לחיצה בשיפוע או לחיצה מול קיר.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">8–12</span>. <strong>התקדמות:</strong> משקל כבד יותר, ביצוע בעמידה, ובהמשך יד אחת בכל פעם.</p>
+
+      <h2>איך יודעים מתי להתקדם?</h2>
+
+      <p>עוברים לשלב הבא כשהתרגיל הנוכחי קל לביצוע, הכאב בזמן התרגיל נמוך, ואין החמרה למחרת. ההתקדמות לא חייבת להיות ליניארית: לפעמים כתף מגיבה טוב לעומס כבד יותר ולא לחזרות רבות. סקירות מראות שגם תוכניות פשוטות, כולל כאלה שמבוצעות בבית, יעילות (Littlewood et al., 2012).</p>
+
+      <h2>למה תרגול עוזר לכתף?</h2>
+
+      <p>ברוב כאבי הכתף שאינם נובעים מחבלה, הבעיה היא חוסר התאמה בין העומס שהכתף נדרשת לשאת לבין היכולת של הגידים והשרירים לשאת אותו. זה קורה למשל אחרי תקופה של עבודה מעל הראש, חזרה מהירה לחדר הכושר, או דווקא אחרי תקופה של מעט תנועה. גידי השרוול המסובב מגיבים לעומס הדרגתי בהתחזקות, ולכן חיזוק מדורג מטפל בדיוק בפער הזה.</p>
+
+      <p>גם ממצאים בבדיקות הדמיה דורשים פרשנות זהירה. שינויים ניווניים וקרעים חלקיים בשרוול המסובב שכיחים מאוד גם אצל אנשים בלי כאב, במיוחד מעל גיל <span dir="ltr">50</span>. לכן תוצאת אולטרסאונד או MRI אינה קובעת לבדה את הטיפול, והתמונה הקלינית חשובה לא פחות.</p>
+
+      <h2>טעויות נפוצות בתרגול לכתף</h2>
+
+      <ul>
+        <li><strong>להימנע לגמרי מהרמת היד:</strong> הימנעות ממושכת מחלישה את הכתף. עדיף להרים בטווח חלקי מאשר לא להרים בכלל.</li>
+        <li><strong>לתרגל עם גומייה קלה מדי לאורך חודשים:</strong> כשהתרגיל קל, הוא כבר לא מחזק. צריך להעלות עומס.</li>
+        <li><strong>להרים את הכתף לכיוון האוזן:</strong> פיצוי נפוץ שמעביר את העבודה לשריר הטרפז העליון. מראה או וידאו מהטלפון עוזרים לזהות אותו.</li>
+      </ul>
+
+      <h2>מתי לפנות לבדיקה?</h2>
+
+      <ul>
+        <li>כאב שהתחיל אחרי נפילה, עם חולשה פתאומית בהרמת היד.</li>
+        <li>הגבלה משמעותית בתנועה גם כשמישהו אחר מרים את היד (אפשרות של כתף קפואה).</li>
+        <li>נימול או חולשה שיורדים לאורך היד.</li>
+        <li>כאב בכתף שמאל עם לחץ בחזה, הזעה או קוצר נשימה. במצב כזה יש לפנות מיד למיון.</li>
+      </ul>
+
+      <p>אבחנה מדויקת עוזרת לבחור את התרגילים הנכונים. ב<a href="/" style="color: #1a6ea5; text-decoration: underline;">קליניקת פיזיותרפיה פרטית באשדוד</a> נבדוק את מקור הכאב ונבנה תוכנית מותאמת. למידע נוסף: <a href="/services/shoulder-pain-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בכאבי כתף באשדוד</a>, <a href="/blog/shoulder-pain-complete-guide" style="color: #1a6ea5; text-decoration: underline;">המדריך לכאבי כתף</a> ו<a href="/blog/frozen-shoulder-complete-guide" style="color: #1a6ea5; text-decoration: underline;">המדריך לכתף קפואה</a>.</p>
+
+      <p>ברוב כאבי הכתף שאינם נובעים מחבלה, הבדיקה הקלינית ממוקדת בתגובת הכאב לתנועה ולעומס יותר מאשר בממצאי הדמיה, וגם תוכנית התרגול נבנית על בסיס זה (Lewis, 2016). מותר להרגיש כאב קל ומבוקר בזמן התרגילים, כל עוד הוא נרגע עד למחרת (Smith et al., 2017).</p>
+
+      <h2>שאלות נפוצות על תרגילים לכתף</h2>
+
+      <h3>האם לתרגל אם הכתף כואבת בלילה?</h3>
+      <p>כאב לילי שכיח בבעיות שרוול מסובב, ואינו סיבה להפסיק לתרגל. מתחילים בעומס נמוך ובהחזקות סטטיות. אם הכאב הלילי מתגבר לאורך השבועות, כדאי להיבדק.</p>
+
+      <h3>האם תרגול יכול להחליף ניתוח?</h3>
+      <p>בכאבי כתף רבים מסוג "תסמונת הצביטה", תרגול מדורג משיג תוצאות דומות לניתוח ולכן הוא טיפול הבחירה הראשון (Kuhn, 2009; Steuri et al., 2017). בקרעים טראומטיים גדולים, בעיקר אצל צעירים, ניתוח עשוי להיות נחוץ. ההחלטה נעשית עם אורתופד.</p>
+
+      <h3>כמה זמן לוקח שיקום כתף?</h3>
+      <p>בדרך כלל <span dir="ltr">6–12</span> שבועות של תרגול קבוע ויותר, תלוי במצב, במטרות ובעקביות.</p>
+
+      <h3>האם מתיחות לכתף מספיקות?</h3>
+      <p>ברוב המצבים לא. מתיחה יכולה לעזור כשיש הגבלה בטווח, אבל חיזוק הדרגתי הוא המרכיב שהמחקר תומך בו ביותר.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Kuhn, J. E. (2009). <a href="https://doi.org/10.1016/j.jse.2008.06.004" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise in the treatment of rotator cuff impingement: a systematic review and a synthesized evidence-based rehabilitation protocol</a>. <em>Journal of Shoulder and Elbow Surgery, 18</em>(1), 138-160. https://doi.org/10.1016/j.jse.2008.06.004</li>
+        <li>Lewis, J. (2016). <a href="https://doi.org/10.1016/j.math.2016.03.009" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Rotator cuff related shoulder pain: assessment, management and uncertainties</a>. <em>Manual Therapy, 23</em>, 57-68. https://doi.org/10.1016/j.math.2016.03.009</li>
+        <li>Littlewood, C., et al. (2012). <a href="https://doi.org/10.1016/j.physio.2011.08.002" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise for rotator cuff tendinopathy: a systematic review</a>. <em>Physiotherapy, 98</em>(2), 101-109. https://doi.org/10.1016/j.physio.2011.08.002</li>
+        <li>Smith, B. E., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-097383" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis</a>. <em>British Journal of Sports Medicine, 51</em>(23), 1679-1687. https://doi.org/10.1136/bjsports-2016-097383</li>
+        <li>Steuri, R., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-096515" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Effectiveness of conservative interventions including exercise, manual therapy and medical management in adults with shoulder impingement: a systematic review and meta-analysis of RCTs</a>. <em>British Journal of Sports Medicine, 51</em>(18), 1340-1347. https://doi.org/10.1136/bjsports-2016-096515</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '104',
+    slug: 'knee-exercises-physiotherapy',
+    title: 'תרגילי פיזיותרפיה לברך: חיזוק לשחיקה, לקרע במניסקוס ולפציעות רצועה',
+    seoTitle: 'תרגילי פיזיותרפיה לברך: מדריך לבית',
+    seoDescription: 'תרגילי פיזיותרפיה לברך לבית: חיזוק לשחיקת סחוס, למניסקוס ולרצועות, כולל קימה מכיסא, עלייה למדרגה ושיווי משקל.',
+    summaryEn: 'Home knee exercises for mild osteoarthritis, degenerative meniscal tears and ligament injuries, progressing from basic strength to balance and steps.',
+    excerpt:
+      'חיזוק השרירים סביב הברך הוא הבסיס לטיפול בשחיקת סחוס, בקרעים ניווניים במניסקוס ובחלק מפציעות הרצועה. במדריך: שבעה תרגילים לבית והתקדמות ביניהם.',
+    date: '3 בדצמבר 2026',
+    category: 'פציעות ספורט',
+    categoryId: 'sports-injuries',
+    image: '/images/blog/knee-rehabilitation-guide.png',
+    keywords: [
+      'תרגילי פיזיותרפיה לברך',
+      'פיזיותרפיה לברך תרגילים',
+      'חיזוק ברך',
+      'שחיקת סחוס בברך',
+      'קרע במניסקוס',
+      'כאבי ברכיים',
+      'פיזיותרפיה פרטית באשדוד',
+      'פיזיותרפיסט לברך באשדוד',
+    ],
+    relatedPosts: [
+      'knee-rehabilitation-after-surgery-complete-guide',
+      'physiotherapy-exercises-home-guide',
+      'running-injuries-prevention-treatment-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> תרגול מפחית כאב ומשפר תפקוד בשחיקת סחוס בברך (Fransen et al., 2015) והוא טיפול ליבה לפי ההנחיות הבינלאומיות (Bannuru et al., 2019). בקרע ניווני במניסקוס, תרגול מפוקח השיג תוצאות דומות לניתוח ארתרוסקופי (Kise et al., 2016).</p>
+      </div>
+
+      <p>הברך נושאת את משקל הגוף בכל צעד, בעלייה במדרגות ובקימה מכיסא. השרירים סביבה, בעיקר הארבע-ראשי בקדמת הירך, שרירי האחורי והישבן, סופגים חלק גדול מהעומס. כשהם חלשים, המפרק עצמו "סופג" יותר. לכן חיזוק הוא חלק מרכזי בטיפול ברוב בעיות הברך.</p>
+
+      <h2>למי התרגילים מתאימים?</h2>
+
+      <ul>
+        <li><strong>שחיקת סחוס קלה עד בינונית (אוסטאוארתריטיס):</strong> חיזוק מפחית כאב ומשפר תפקוד אצל רבים (Fransen et al., 2015). צילום עם "שחיקה" אינו גזירת גורל.</li>
+        <li><strong>קרע ברצועות:</strong> בחלק מהמקרים, כולל חלק מקרעי הרצועה הצולבת הקדמית, שיקום מובנה הוא אפשרות לגיטימית לפני החלטה על ניתוח (Frobell et al., 2010). ההחלטה נעשית עם אורתופד, לפי הגיל, הספורט והיציבות.</li>
+        <li><strong>קרע ניווני במניסקוס:</strong> בלי נעילות אמיתיות של הברך, תרגול הוא טיפול ראשון מומלץ (Kise et al., 2016).</li>
+      </ul>
+
+      <p>אחרי ניתוח ברך יש פרוטוקול נפרד. ראו <a href="/blog/knee-rehabilitation-after-surgery-complete-guide" style="color: #1a6ea5; text-decoration: underline;">שיקום ברך לאחר ניתוח</a>.</p>
+
+      <h2>שלב בסיס: שלושה תרגילים פשוטים</h2>
+
+      <h3>1. כפיפת ברך</h3>
+      <p>בעמידה, נאחזים בכיסא ומכופפים את הברך כך שהעקב עולה לכיוון הישבן. הירך נשארת ישרה ולא נעה קדימה. אפשר לבצע גם בשכיבה על הבטן.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">2–3</span> סטים של <span dir="ltr">12–15</span>. <strong>התקדמות:</strong> משקולת קרסול או גומייה.</p>
+
+      <h3>2. יישור ברך בישיבה</h3>
+      <p>יושבים על כיסא, גבוה אם אפשר. מיישרים את הברך עד הסוף, מחזיקים <span dir="ltr">2–3</span> שניות ומורידים לאט.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">2–3</span> סטים של <span dir="ltr">10–15</span>. <strong>התקדמות:</strong> משקולת קרסול.</p>
+
+      <h3>3. הרמת רגל ישרה</h3>
+      <p>שוכבים על הגב, רגל אחת כפופה. מכווצים את קדמת הירך של הרגל הישרה ומרימים אותה לגובה הברך השנייה. נראה פשוט, אבל מועיל מאוד כשכיפוף הברך עדיין כואב.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">10</span>.</p>
+
+      <h2>שלב תפקודי: ארבעה תרגילים שדומים לחיים</h2>
+
+      <h3>4. קימה מכיסא</h3>
+      <p>קמים מכיסא בלי עזרת הידיים, ויושבים לאט. אם קשה, מתחילים מכיסא גבוה או מוסיפים כרית.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">8–12</span>. <strong>התקדמות:</strong> כיסא נמוך יותר, משקל ביד, ובהמשך עמידה על רגל אחת.</p>
+
+      <h3>5. עלייה למדרגה</h3>
+      <p>עולים על מדרגה עם הרגל המתורגלת ויורדים לאט. שמים לב שהברך נשארת מעל כף הרגל ולא "נופלת" פנימה.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">8–10</span> לכל רגל. <strong>התקדמות:</strong> מדרגה גבוהה יותר, ירידה איטית מהמדרגה.</p>
+
+      <h3>6. גשר אגן</h3>
+      <p>שוכבים על הגב, ברכיים כפופות, ומרימים את האגן. מחזק את הישבן והאחורי, ששומרים על יציבות הברך.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">12</span>.</p>
+
+      <h3>7. שיווי משקל (פרופריוספציה)</h3>
+      <p>עומדים על רגל אחת ליד משטח יציב. כשזה קל, עוצמים עיניים, עומדים על כרית, או זורקים ותופסים כדור.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3–5</span> החזקות של <span dir="ltr">30</span> שניות.</p>
+
+      <h2>כמה כאב מקובל?</h2>
+
+      <p>כאב של עד <span dir="ltr">3–5</span> מתוך <span dir="ltr">10</span> בזמן התרגול, שחוזר לרמתו עד למחרת, בדרך כלל מקובל. אם הברך נפוחה יותר למחרת, מורידים עומס. עקרונות נוספים במדריך <a href="/blog/physiotherapy-exercises-home-guide" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה בבית</a>.</p>
+
+      <h2>למה חיזוק עוזר לברך?</h2>
+
+      <p>הכאב בברך אינו תלוי רק במצב הסחוס. אנשים עם צילומים דומים יכולים להרגיש רמות כאב שונות מאוד. כוח השרירים, משקל הגוף, רמת הפעילות והביטחון בתנועה משפיעים על התסמינים לא פחות מהממצא בצילום. שריר ארבע-ראשי חזק סופג חלק מהעומס בכל צעד, ושרירי הישבן שומרים על הברך בקו נכון בירידה במדרגות ובנחיתה.</p>
+
+      <p>לכן ההנחיות הבינלאומיות ממליצות על תרגול כטיפול בסיס בשחיקת סחוס, לצד ניהול משקל ופעילות גופנית כללית (Bannuru et al., 2019). אין צורך לחכות ל"ברך בלי כאב" כדי להתחיל. מתחילים בעומס שמתאים להיום ומעלים בהדרגה.</p>
+
+      <h2>טעויות נפוצות בתרגול לברך</h2>
+
+      <ul>
+        <li><strong>להימנע ממדרגות וכיפוף:</strong> הימנעות מחלישה את השרירים ומקטינה את הביטחון. עדיף לתרגל את התנועות האלה בעומס מבוקר.</li>
+        <li><strong>להסתפק בתרגילי מכשיר בישיבה:</strong> יישור ברך בישיבה הוא התחלה טובה, אבל הברך צריכה גם תרגילים בעמידה ובנשיאת משקל.</li>
+        <li><strong>להתעלם מהירך:</strong> חולשה בשרירי הירך והישבן קשורה לכאבי ברך, ולכן הם חלק מהתוכנית.</li>
+      </ul>
+
+      <h2>מתי לפנות לבדיקה?</h2>
+
+      <ul>
+        <li>נעילה אמיתית של הברך: היא נתקעת ולא מצליחה להתיישר.</li>
+        <li>נפיחות גדולה שהופיעה מהר אחרי פציעה.</li>
+        <li>תחושת "בריחה" חוזרת של הברך.</li>
+        <li>ברך חמה, אדומה, עם חום. במצב כזה יש לפנות לרופא בהקדם.</li>
+        <li>כאב בשוק עם נפיחות ורגישות, במיוחד אחרי ניתוח או טיסה ארוכה. יש לפנות לבדיקה דחופה.</li>
+      </ul>
+
+      <p>בבדיקה אצל <a href="/" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיסט פרטי באשדוד</a> נבדוק כוח, יציבות ותנועה, ונבנה תוכנית שמתאימה למצב ולמטרות. למידע נוסף: <a href="/services/knee-pain-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בכאבי ברכיים באשדוד</a> ו<a href="/services/sports-injuries-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בפציעות ספורט</a>.</p>
+
+      <p>כאב קל בברך בזמן תרגול אינו מחייב לעצור. בכאב שריר-שלד כרוני, תרגול שמאפשר כאב מתון היה יעיל לפחות כמו תרגול ללא כאב בטווח הקצר (Smith et al., 2017), בתנאי שהברך לא נפוחה יותר ביום שלמחרת.</p>
+
+      <h2>שאלות נפוצות על תרגילים לברך</h2>
+
+      <h3>האם לתרגל כשיש שחיקה בברך?</h3>
+      <p>כן. תרגול הוא אחד הטיפולים הבסיסיים בשחיקת סחוס לפי ההנחיות הבינלאומיות (Bannuru et al., 2019). תנועה מזינה את הסחוס, וחיזוק השרירים מפחית את העומס על המפרק.</p>
+
+      <h3>האם סקוואט מזיק לברכיים?</h3>
+      <p>לא, כשהעומס והטווח מותאמים. קימה מכיסא היא בעצם סקוואט חלקי, וזו תנועה שאנחנו צריכים כל יום.</p>
+
+      <h3>קרע במניסקוס: ניתוח או תרגול?</h3>
+      <p>בקרע ניווני בלי נעילות, תרגול מפוקח השיג תוצאות דומות לניתוח (Kise et al., 2016). בקרע טראומטי עם נעילה, יש להתייעץ עם אורתופד.</p>
+
+      <h3>כמה זמן לוקח לחזק את הברך?</h3>
+      <p>בדרך כלל <span dir="ltr">8–12</span> שבועות של תרגול קבוע, <span dir="ltr">2–3</span> פעמים בשבוע, עד לשינוי משמעותי בכוח. שיפור בכאב מופיע אצל רבים מוקדם יותר.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Bannuru, R. R., et al. (2019). <a href="https://doi.org/10.1016/j.joca.2019.06.011" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis</a>. <em>Osteoarthritis and Cartilage, 27</em>(11), 1578-1589. https://doi.org/10.1016/j.joca.2019.06.011</li>
+        <li>Fransen, M., et al. (2015). <a href="https://doi.org/10.1002/14651858.CD004376.pub3" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise for osteoarthritis of the knee</a>. <em>Cochrane Database of Systematic Reviews</em>, CD004376. https://doi.org/10.1002/14651858.CD004376.pub3</li>
+        <li>Frobell, R. B., et al. (2010). <a href="https://doi.org/10.1056/NEJMoa0907797" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">A randomized trial of treatment for acute anterior cruciate ligament tears</a>. <em>New England Journal of Medicine, 363</em>(4), 331-342. https://doi.org/10.1056/NEJMoa0907797</li>
+        <li>Kise, N. J., et al. (2016). <a href="https://doi.org/10.1136/bmj.i3740" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise therapy versus arthroscopic partial meniscectomy for degenerative meniscal tear in middle aged patients</a>. <em>BMJ, 354</em>, i3740. https://doi.org/10.1136/bmj.i3740</li>
+        <li>Smith, B. E., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-097383" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis</a>. <em>British Journal of Sports Medicine, 51</em>(23), 1679-1687. https://doi.org/10.1136/bjsports-2016-097383</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '105',
+    slug: 'ankle-fracture-exercises',
+    title: 'תרגילי פיזיותרפיה אחרי שבר בקרסול: טווח תנועה, חיזוק ושיווי משקל',
+    seoTitle: 'תרגילים אחרי שבר בקרסול: מדריך שיקום',
+    seoDescription: '5 תרגילי פיזיותרפיה אחרי שבר בקרסול: טווח תנועה, עלייה על בהונות, חיזוק עם גומייה ושיווי משקל. רק אחרי אישור אורתופד.',
+    summaryEn: 'Five rehabilitation exercises after an ankle fracture, for range of motion, strength and balance, to start only after orthopedic clearance.',
+    excerpt:
+      'אחרי הורדת הגבס או המגף, הקרסול נוקשה וחלש. חמישה תרגילים לשחזור טווח תנועה, כוח ושיווי משקל, ומתי חשוב לקבל אישור אורתופד לפני שמתחילים.',
+    date: '3 בדצמבר 2026',
+    category: 'שיקום לאחר ניתוח',
+    categoryId: 'post-surgery',
+    image: '/images/blog/ankle-sprain-guide.png',
+    keywords: [
+      'תרגילים אחרי שבר בקרסול',
+      'תרגילי פיזיותרפיה אחרי שבר בקרסול',
+      'שיקום שבר בקרסול',
+      'נוקשות קרסול',
+      'שיווי משקל',
+      'פיזיותרפיה אחרי גבס',
+      'פיזיותרפיה פרטית באשדוד',
+    ],
+    relatedPosts: [
+      'ankle-sprain-complete-guide',
+      'post-surgery-physiotherapy-necessity',
+      'physiotherapy-exercises-home-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> אחרי שבר בקרסול, תוכנית תרגילים מובנית היא הבסיס לשיקום (Lin et al., 2012). תוכנית ביתית מודרכת השיגה תוצאות דומות לפיזיותרפיה מפוקחת אצל חלק גדול מהמטופלים (Moseley et al., 2015). מתחילים רק אחרי אישור האורתופד לגבי דריכה ותנועה.</p>
+      </div>
+
+      <p>שבר בקרסול הוא אחד השברים הנפוצים במבוגרים. אחרי כמה שבועות בגבס או במגף, הקרסול נוקשה, השרירים בשוק נחלשו, ושיווי המשקל ירד. השיקום מתמקד בשלושה דברים: להחזיר תנועה, לבנות כוח ולשחזר את היציבות בעמידה ובהליכה.</p>
+
+      <h2>לפני שמתחילים: אישור אורתופד</h2>
+
+      <p>זמני הריפוי של שבר תלויים בסוג השבר, אם היה ניתוח, ובאיכות העצם. לכן <strong>מתחילים לתרגל רק אחרי שהאורתופד אישר</strong> את השלב: מתי מותר להזיז את הקרסול, ומתי מותר לדרוך ובאיזה משקל. התרגילים כאן מתאימים לשלב שאחרי הורדת הגבס או המגף, כשהאורתופד אישר תנועה ודריכה.</p>
+
+      <h2>עוד בתקופת הקיבוע: מה כן אפשר לעשות</h2>
+
+      <p>גם כשהקרסול בגבס, לא חייבים להיות בחוסר תנועה מוחלט. בתיאום עם האורתופד אפשר בדרך כלל:</p>
+
+      <ul>
+        <li><strong>להניע את הבהונות</strong> כמה פעמים ביום, כדי לשמור על זרימת דם ותנועה.</li>
+        <li><strong>לחזק את הירך והישבן:</strong> הרמת רגל ישרה בשכיבה, גשר אגן והרחקת רגל בשכיבה על הצד.</li>
+        <li><strong>להגביה את הרגל</strong> בזמן מנוחה כדי להפחית נפיחות.</li>
+        <li><strong>לשמור על כושר כללי:</strong> תרגילי ידיים וגו, או אופני ידיים אם יש גישה.</li>
+      </ul>
+
+      <p>שמירה על כוח הירך בתקופה הזו מקלה על החזרה להליכה אחרי הורדת הקיבוע.</p>
+
+      <h2>תרגילי טווח תנועה</h2>
+
+      <h3>1. אותיות באוויר</h3>
+      <p>יושבים כשהרגל באוויר או על כרית, ו"כותבים" עם הבוהן הגדולה את אותיות האלף-בית. התנועה מגיעה מהקרסול, לא מהברך.</p>
+      <p><strong>מינון:</strong> אלף-בית אחד או שניים, <span dir="ltr">2–3</span> פעמים ביום.</p>
+
+      <h3>2. כפיפת קרסול כלפי מעלה (Dorsiflexion)</h3>
+      <p><strong>בישיבה:</strong> מגבת סביב כף הרגל, מושכים בעדינות את כף הרגל כלפי מעלה ומחזיקים <span dir="ltr">20–30</span> שניות. <strong>בעמידה (כשמותר לדרוך):</strong> כף הרגל קרוב לקיר, מקרבים את הברך לקיר בלי להרים את העקב.</p>
+      <p>הטווח הזה חשוב במיוחד לירידה במדרגות ולהליכה רגילה.</p>
+
+      <h2>תרגילי חיזוק</h2>
+
+      <h3>3. עלייה על בהונות</h3>
+      <p>עומדים על שתי הרגליים ליד שולחן, עולים על קצות האצבעות ויורדים לאט. כשקל, עוברים להעביר יותר משקל לרגל הפגועה, ובהמשך לרגל אחת.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3</span> סטים של <span dir="ltr">10–15</span>.</p>
+
+      <h3>4. סיבוב הקרסול פנימה והחוצה עם גומייה</h3>
+      <p>עוטפים את כף הרגל בגומייה וקושרים אותה לרגל שולחן. מסובבים את כף הרגל פנימה כנגד הגומייה, ואז מחליפים צד וקשירה ומסובבים החוצה. התנועה קטנה ואיטית.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">2–3</span> סטים של <span dir="ltr">12–15</span> לכל כיוון.</p>
+
+      <h2>שיווי משקל ותחושת מנח</h2>
+
+      <h3>5. עמידה על רגל אחת</h3>
+      <p>תחושת המנח (פרופריוספציה) של הקרסול נפגעת אחרי פציעה וקיבוע. עומדים על הרגל הפגועה ליד משטח יציב. מתקדמים לעיניים עצומות, לעמידה על כרית, ולזריקת כדור תוך כדי עמידה.</p>
+      <p><strong>מינון:</strong> <span dir="ltr">3–5</span> החזקות של <span dir="ltr">20–30</span> שניות.</p>
+
+      <h2>מה קורה לקרסול בתקופת הקיבוע?</h2>
+
+      <p>שבועות ללא תנועה משפיעים על כמה מערכות במקביל. המפרק והרקמות סביבו מתקשים, שריר התאום והסולי בשוק מאבדים מסה וכוח, והקולטנים שמעבירים למוח מידע על מנח הקרסול פועלים פחות טוב. בנוסף, רבים מפתחים דפוס הליכה של "הגנה": צעדים קצרים, פחות דחיפה מהבהונות והעברת משקל לרגל הבריאה.</p>
+
+      <p>כל אחד מהשינויים האלה הפיך ברוב המקרים, אבל הם לא חולפים מעצמם במהירות. לכן השיקום כולל את שלושת המרכיבים: תנועה, כוח ושיווי משקל, ולא רק "לחכות שיעבור".</p>
+
+      <h2>חזרה להליכה רגילה</h2>
+
+      <p>אחרי שהאורתופד אישר דריכה מלאה, כדאי לשים לב לאיכות ההליכה ולא רק למרחק:</p>
+
+      <ul>
+        <li><strong>צעדים שווים:</strong> אורך הצעד של שתי הרגליים צריך להיות דומה.</li>
+        <li><strong>מעקב לבהונות:</strong> דחיפה מהבהונות בסוף הצעד, ולא הרמת הרגל כולה בבת אחת.</li>
+        <li><strong>הדרגתיות:</strong> מוסיפים זמן הליכה בהדרגה, ושמים לב לנפיחות בסוף היום.</li>
+        <li><strong>קביים:</strong> מפסיקים להשתמש בהם לפי הנחיית הצוות, בדרך כלל כשההליכה בלעדיהם כבר אינה צולעת.</li>
+      </ul>
+
+      <h2>איך מתקדמים?</h2>
+
+      <p>בשבועות הראשונים אחרי הורדת הקיבוע, נפיחות בסוף היום שכיחה. אם הנפיחות יורדת עד הבוקר, התוכנית כנראה מתאימה. בהמשך מוסיפים הליכה ארוכה יותר, מדרגות, ובהתאם למטרות גם קפיצות קלות וחזרה לריצה. חזרה לספורט נעשית בהדרגה ובתיאום עם הצוות המטפל. עקרונות כלליים במדריך <a href="/blog/physiotherapy-exercises-home-guide" style="color: #1a6ea5; text-decoration: underline;">תרגילי פיזיותרפיה בבית</a>.</p>
+
+      <h2>מתי לפנות לבדיקה?</h2>
+
+      <ul>
+        <li>כאב שמתגבר משמעותית עם הזמן במקום לרדת.</li>
+        <li>נפיחות, חום ואדמומיות בשוק או רגישות בשריר התאום. יש לפנות לבדיקה דחופה לשלילת קריש דם.</li>
+        <li>הפרשה, אדמומיות או חום באזור הצלקת אחרי ניתוח.</li>
+        <li>חוסר יכולת לדרוך אחרי שהאורתופד אישר דריכה.</li>
+      </ul>
+
+      <p>שבר בקרסול שונה מנקע, אבל יש ביניהם דמיון בשלבי השיקום המאוחרים. ראו גם את <a href="/blog/ankle-sprain-complete-guide" style="color: #1a6ea5; text-decoration: underline;">המדריך לנקע בקרסול</a>. ליווי מקצועי אחרי שבר זמין ב<a href="/" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיה פרטית באשדוד</a>, ומידע על שיקום אחרי ניתוח יש בעמוד <a href="/services/post-surgery-ashdod" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיה לאחר ניתוח באשדוד</a>.</p>
+
+      <p>העיקרון הביולוגי מאחורי התרגול: רקמות מגיבות לעומס מכני מבוקר ומסתגלות אליו, ולכן העלאה הדרגתית של עומס היא חלק מתהליך ההחלמה (Khan &amp; Scott, 2009). כדי לדעת אם העומס מתאים, אפשר להיעזר במודל ניטור כאב: כאב של עד <span dir="ltr">5/10</span> בזמן התרגול, שנרגע עד הבוקר שלמחרת, נחשב מקובל (Silbernagel et al., 2007). כאב קל בזמן התרגול כשלעצמו אינו סימן לנזק (Smith et al., 2017).</p>
+
+      <h2>שאלות נפוצות על שיקום אחרי שבר בקרסול</h2>
+
+      <h3>מתי מתחילים פיזיותרפיה אחרי שבר בקרסול?</h3>
+      <p>בדרך כלל אחרי הורדת הגבס או המגף, ובחלק מהמקרים מוקדם יותר, לפי הנחיית האורתופד. גם בתקופת הקיבוע אפשר לשמור על כוח הירך ועל תנועת הבהונות.</p>
+
+      <h3>האם תוכנית ביתית מספיקה?</h3>
+      <p>אצל רבים תוכנית ביתית מודרכת היא בסיס טוב (Moseley et al., 2015). מי שמתקשה בהליכה, בשיווי משקל או חוזר לספורט ירוויח ממעקב צמוד יותר.</p>
+
+      <h3>כמה זמן הקרסול יישאר נוקשה?</h3>
+      <p>נוקשות ונפיחות קלה יכולות להימשך כמה חודשים אחרי שבר. ההתקדמות הדרגתית ושונה מאדם לאדם.</p>
+
+      <h3>מתי אפשר לחזור לריצה?</h3>
+      <p>רק אחרי אישור האורתופד, טווח תנועה טוב, כוח סביר בעלייה על בהונות ברגל אחת, ושיווי משקל יציב. אצל רבים זה לוקח כמה חודשים.</p>
+
+      <h3>האם הפלטות והברגים מגבילים את התרגול?</h3>
+      <p>ברוב המקרים לא, אחרי שהעצם התאחתה והאורתופד אישר. אם יש רגישות מקומית מעל הפלטה, מתאימים את התרגילים ומתייעצים עם האורתופד.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Khan, K. M., &amp; Scott, A. (2009). <a href="https://doi.org/10.1136/bjsm.2008.054239" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Mechanotherapy: how physical therapists' prescription of exercise promotes tissue repair</a>. <em>British Journal of Sports Medicine, 43</em>(4), 247-252. https://doi.org/10.1136/bjsm.2008.054239</li>
+        <li>Lin, C. W. C., et al. (2012). <a href="https://doi.org/10.1002/14651858.CD005595.pub3" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Rehabilitation for ankle fractures in adults</a>. <em>Cochrane Database of Systematic Reviews</em>, CD005595. https://doi.org/10.1002/14651858.CD005595.pub3</li>
+        <li>Moseley, A. M., et al. (2015). <a href="https://doi.org/10.1001/jama.2015.12180" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Rehabilitation after immobilization for ankle fracture: the EXACT randomized clinical trial</a>. <em>JAMA, 314</em>(13), 1376-1385. https://doi.org/10.1001/jama.2015.12180</li>
+        <li>Silbernagel, K. G., et al. (2007). <a href="https://doi.org/10.1177/0363546506298279" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy</a>. <em>The American Journal of Sports Medicine, 35</em>(6), 897-906. https://doi.org/10.1177/0363546506298279</li>
+        <li>Smith, B. E., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-097383" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis</a>. <em>British Journal of Sports Medicine, 51</em>(23), 1679-1687. https://doi.org/10.1136/bjsports-2016-097383</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '106',
+    slug: 'pre-surgery-physiotherapy-consultation',
+    title: 'ייעוץ עם פיזיותרפיסט לפני ניתוח: איך מתכוננים נכון ומה כדאי לברר מראש',
+    seoTitle: 'ייעוץ עם פיזיותרפיסט לפני ניתוח',
+    seoDescription: 'מה נותן ייעוץ עם פיזיותרפיסט לפני ניתוח אורטופדי: הכנה גופנית, לימוד שימוש בקביים, תוכנית החלמה ומידע על חלופות שמרניות.',
+    summaryEn: 'A pre-operative physiotherapy consultation prepares strength, mobility and practical skills for recovery, and gives objective information on conservative options to discuss with the surgeon.',
+    excerpt:
+      'ניתוח אורטופדי מתוכנן? שיחת ייעוץ עם פיזיותרפיסט לפני הניתוח עוזרת להגיע אליו בכושר טוב יותר, ללמוד מראש איך לקום, ללכת ולתרגל, ולהבין אילו שאלות כדאי לשאול את המנתח.',
+    date: '3 בדצמבר 2026',
+    category: 'שיקום לאחר ניתוח',
+    categoryId: 'post-surgery',
+    image: '/images/blog/post-surgery-physiotherapy.png',
+    keywords: [
+      'ייעוץ עם פיזיותרפיסט לפני ניתוח',
+      'פיזיותרפיה לפני ניתוח',
+      'פריהביליטציה',
+      'Prehabilitation',
+      'הכנה לניתוח ברך',
+      'הכנה להחלפת מפרק',
+      'שיקום לאחר ניתוח',
+      'פיזיותרפיסט פרטי באשדוד',
+    ],
+    relatedPosts: [
+      'post-surgery-physiotherapy-necessity',
+      'knee-rehabilitation-after-surgery-complete-guide',
+      'hip-knee-replacement-rehabilitation-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> ייעוץ עם פיזיותרפיסט לפני ניתוח אורטופדי משמש להכנה גופנית (פריהביליטציה), ללימוד מוקדם של מיומנויות להחלמה ולבניית תוכנית שיקום. תוכניות הכנה לפני ניתוחי מפרקים קשורות לשיפור בתפקוד ובכאב לפני הניתוח (Punnoose et al., 2023). במצבים מסוימים, כמו קרע ניווני במיניסקוס, תרגול מובנה הוא חלופה שנבדקה במחקרים (Kise et al., 2016). ההחלטה על הניתוח נשארת בידי המטופל והמנתח.</p>
+      </div>
+
+      <p>רוב האנשים פוגשים פיזיותרפיסט רק אחרי הניתוח, כשהברך נפוחה, הכתף מקובעת בתחבושת והכאב משפיע על כל תנועה. אבל יש זמן טוב יותר להתחיל: השבועות שלפני הניתוח. בתקופה הזו הגוף עוד לא פגוע מהניתוח, הראש פנוי יותר ללמוד, ואפשר לבנות בסיס שיקל על ההחלמה.</p>
+
+      <p>שיחת ייעוץ עם פיזיותרפיסט לפני ניתוח איננה תחליף לייעוץ של המנתח. היא משלימה אותו: המנתח מחליט אם ואיך לנתח, והפיזיותרפיסט עוזר להכין את הגוף ואת המטופל לתקופה שאחרי.</p>
+
+      <h2>למה חשוב ללכת לשיחת ייעוץ עם פיזיותרפיסט לפני ניתוח?</h2>
+
+      <p>מצב הגוף לפני הניתוח הוא אחד הגורמים שמשפיעים על מהלך ההחלמה. אדם שמגיע לניתוח עם שרירים חלשים, טווח תנועה מוגבל וחוסר ידע על מה מחכה לו, פוגש תקופה ראשונה קשה יותר. סקירה שיטתית של תוכניות פריהביליטציה בניתוחים אורטופדיים מצאה שיפור בכאב ובתפקוד בתקופה שלפני הניתוח, ובחלק מהמחקרים גם יתרון בשלבי ההחלמה המוקדמים (Punnoose et al., 2023).</p>
+
+      <p>מעבר למספרים, יש גם יתרון מעשי: מי שכבר תרגל את התרגילים, ניסה ללכת עם קביים ויודע איך לקום מהמיטה, מתמודד טוב יותר עם הימים הראשונים בבית.</p>
+
+      <h2>שיפור הכושר הגופני לקראת הניתוח (פריהביליטציה)</h2>
+
+      <p>פריהביליטציה (Prehabilitation) היא תוכנית תרגול מותאמת שמתבצעת בשבועות שלפני הניתוח. בשיחת הייעוץ אפשר:</p>
+
+      <ul>
+        <li><strong>לקבל תוכנית תרגילים מותאמת אישית</strong> לחיזוק השרירים הרלוונטיים, למשל שריר הארבע-ראשי לפני ניתוח ברך, או שרירי השכמה לפני ניתוח כתף.</li>
+        <li><strong>לשפר ולשמר טווחי תנועה</strong> כדי להקטין את הנוקשות אחרי הניתוח. טווח תנועה טוב לפני הניתוח הוא נקודת פתיחה טובה יותר אחריו.</li>
+        <li><strong>ללמוד תרגילים שמצמצמים דלדול שרירים (אטרופיה)</strong> בתקופת ההגבלה שאחרי הניתוח, כולל כיווצים איזומטריים שאפשר לבצע גם במיטה.</li>
+        <li><strong>לתרגל שיווי משקל ויציבות</strong> ברגל הבריאה, שתישא את רוב העומס בשבועות הראשונים.</li>
+      </ul>
+
+      <p>משך ההכנה תלוי בסוג הניתוח ובזמן שיש עד מועדו. גם <span dir="ltr">2–4</span> שבועות של תרגול מסודר מאפשרים ללמוד את התרגילים ולבנות שגרה.</p>
+
+      <h2>הפחתת סיכון לסיבוכים לאחר הניתוח</h2>
+
+      <p>חלק מהסיבוכים אחרי ניתוח אורטופדי קשורים לחוסר תנועה. בשיחת הייעוץ מסבירים מה אפשר לעשות כדי להקטין את הסיכון ל:</p>
+
+      <ul>
+        <li><strong>קרישי דם</strong> כתוצאה מחוסר תנועה ממושך. תרגילי משאבת קרסול ותנועה מוקדמת לפי הנחיות הצוות הרפואי הם חלק מההנחיות הבסיסיות.</li>
+        <li><strong>ירידה בטווח התנועה</strong> בעקבות נוקשות של שרירים, צלקות ומפרקים.</li>
+        <li><strong>כאבים ועומסים במקומות אחרים</strong> שמתפתחים עקב יציבה לא נכונה ופיצוי על האזור המנותח, למשל כאבי גב תחתון מהליכה צולעת.</li>
+      </ul>
+
+      <p>חשוב לציין: מניעת קרישי דם וטיפול תרופתי הם באחריות הצוות הרפואי. הפיזיותרפיסט מסביר את חלק התנועה ואת התרגילים, ולא משנה הנחיות שקיבלתם מבית החולים.</p>
+
+      <h2>למידה מוקדמת של טכניקות שיקום</h2>
+
+      <p>הימים הראשונים אחרי הניתוח הם לא הזמן הטוב ביותר ללמוד דברים חדשים: יש כאב, עייפות ולפעמים השפעה של תרופות. לכן כדאי ללמוד מראש:</p>
+
+      <ul>
+        <li>כיצד לקום ולשבת בצורה בטוחה, להיכנס ולצאת מהמיטה ומהרכב.</li>
+        <li>איך להשתמש נכון בקביים או בהליכון, כולל עלייה וירידה במדרגות.</li>
+        <li>טכניקות להתמודדות עם כאב ונפיחות: מנח הגפה, קירור לפי הנחיה, חלוקת פעילות לאורך היום.</li>
+        <li>איך להתאים את הבית: פינוי מכשולים, תאורה בלילה, כיסא יציב במקלחת.</li>
+      </ul>
+
+      <h2>בניית תוכנית התאוששות אישית</h2>
+
+      <p>כל ניתוח וכל מטופל שונים. בשיחת הייעוץ בונים יחד מפת דרכים כללית, שתותאם אחר כך להנחיות המנתח ולמהלך ההחלמה בפועל:</p>
+
+      <ul>
+        <li>אילו תרגילים מומלץ לבצע בשבועות הראשונים לאחר הניתוח.</li>
+        <li>כיצד להקטין את הסיכון לנפילות ולפציעות נוספות.</li>
+        <li>תכנון הדרגתי של חזרה לפעילות שגרתית, כולל חזרה לעבודה, לנהיגה ולספורט, לפי אישור הצוות הרפואי.</li>
+        <li>מתי לקבוע את פגישת הפיזיותרפיה הראשונה אחרי השחרור.</li>
+      </ul>
+
+      <p>מידע נוסף על התקופה שאחרי תמצאו במאמר <a href="/blog/post-surgery-physiotherapy-necessity" style="color: #1a6ea5; text-decoration: underline;">למה שיקום אחרי ניתוח הוא חובה</a>, ובמדריכים על <a href="/blog/knee-rehabilitation-after-surgery-complete-guide" style="color: #1a6ea5; text-decoration: underline;">שיקום ברך לאחר ניתוח</a> ועל <a href="/blog/hip-knee-replacement-rehabilitation-guide" style="color: #1a6ea5; text-decoration: underline;">ניתוח החלפת ירך או ברך</a>.</p>
+
+      <h2>ייעוץ אובייקטיבי: מתי כדאי לשאול על חלופות לניתוח</h2>
+
+      <p>חלק מהניתוחים האורטופדיים הם הכרחיים, למשל לאחר שברים מסוימים או קרעים טראומטיים מלאים. אבל יש מצבים שבהם המחקר בדק תרגול מובנה כחלופה או כשלב ראשון:</p>
+
+      <ul>
+        <li><strong>קרע ניווני במיניסקוס:</strong> במחקר מבוקר בגילאי <span dir="ltr">35–60</span>, תוכנית תרגול של <span dir="ltr">12</span> שבועות הייתה דומה בתוצאות לניתוח ארתרוסקופי לאחר שנתיים (Kise et al., 2016).</li>
+        <li><strong>קרע לא טראומטי בשרוול המסובב בכתף:</strong> מחקר מבוקר לא מצא הבדל משמעותי בתוצאות לאחר שנה בין תרגול לבין ניתוח (Kukkonen et al., 2014).</li>
+        <li><strong>שחיקת ברך (אוסטיאוארתריטיס):</strong> החלפת מפרק הייתה יעילה יותר מטיפול שמרני במחקר מבוקר, אבל חלק ניכר מהמטופלים בקבוצת התרגול לא נזקקו לניתוח במהלך המעקב (Skou et al., 2015).</li>
+      </ul>
+
+      <p>המשמעות איננה ש"אין צורך בניתוח". המשמעות היא שכדאי לקבל את ההחלטה עם מידע מלא. פיזיותרפיסט יכול להסביר מה אומרים המחקרים על המצב שלכם, לבדוק את התפקוד הנוכחי ולעזור לנסח שאלות למנתח. ההחלטה עצמה מתקבלת ביניכם לבין המנתח. אם אתם מתלבטים בין אורטופד לפיזיותרפיסט, אפשר לקרוא גם את המאמר <a href="/blog/why-waste-time-at-orthopedist" style="color: #1a6ea5; text-decoration: underline;">למה אתם מבזבזים זמן אצל אורטופד</a>.</p>
+
+      <h2>שאלות שכדאי לשאול את המנתח לפני הניתוח</h2>
+
+      <p>חלק מהערך של ייעוץ לפני ניתוח הוא להגיע לפגישה עם המנתח מוכנים. שאלות שכדאי להכין:</p>
+
+      <ul>
+        <li>מה המטרה של הניתוח, ומה הסיכוי להשיג אותה במצב שלי?</li>
+        <li>האם יש אפשרות לנסות קודם טיפול שמרני, ולכמה זמן?</li>
+        <li>כמה זמן אצטרך קביים או מתלה, ומתי מותר לדרוך או להזיז את האיבר?</li>
+        <li>אילו תנועות אסורות בשבועות הראשונים?</li>
+        <li>מתי אפשר להתחיל פיזיותרפיה, ומתי אפשר לחזור לנהיגה, לעבודה ולספורט?</li>
+        <li>מהם סימני האזהרה שבגללם צריך לחזור לבית החולים?</li>
+      </ul>
+
+      <p>את התשובות כדאי לרשום ולהביא לפיזיותרפיסט, כדי שתוכנית השיקום תתאים בדיוק להנחיות של המנתח.</p>
+
+      <h2>מה קורה בפגישת הייעוץ?</h2>
+
+      <p>פגישת ייעוץ לפני ניתוח כוללת בדרך כלל:</p>
+
+      <ul>
+        <li>שיחה על הניתוח המתוכנן, על העבודה, התחביבים והמטרות שלכם.</li>
+        <li>בדיקה של כוח, טווחי תנועה, שיווי משקל והליכה.</li>
+        <li>הדרכה על תרגילי ההכנה, עם דף תרגילים לביצוע בבית.</li>
+        <li>תרגול מעשי של שימוש בקביים או בהליכון.</li>
+        <li>תכנון ראשוני של שלבי השיקום אחרי הניתוח.</li>
+      </ul>
+
+      <p>בקליניקה שלנו, <a href="/" style="color: #1a6ea5; text-decoration: underline;">קליניקת פיזיותרפיה פרטית באשדוד</a>, הייעוץ והשיקום נעשים אצל אותו פיזיותרפיסט, כך שמי שמכיר אתכם לפני הניתוח ממשיך איתכם גם אחריו. פרטים על <a href="/services/post-surgery-ashdod" style="color: #1a6ea5; text-decoration: underline;">שיקום לאחר ניתוח באשדוד</a> תמצאו בעמוד השירות.</p>
+
+      <p>בשחיקת ברך (אוסטאוארתריטיס), ההנחיות הבינלאומיות ממליצות על תרגול ועל חינוך המטופל כטיפול ליבה לפני שקולים התערבויות אחרות (Bannuru et al., 2019). שיחת ייעוץ לפני ניתוח היא הזדמנות לבדוק אם הצעדים האלה כבר נוסו.</p>
+
+      <h2>שאלות נפוצות</h2>
+
+      <h3>כמה זמן לפני הניתוח כדאי להגיע לייעוץ?</h3>
+
+      <p>מומלץ להגיע כמה שבועות לפני מועד הניתוח, כדי שיהיה זמן לתרגל. גם אם הניתוח קרוב, פגישה אחת מספיקה כדי ללמוד שימוש בקביים, תרגילים בסיסיים והנחיות לימים הראשונים.</p>
+
+      <h3>האם תרגול לפני ניתוח יכול להזיק?</h3>
+
+      <p>תרגול מותאם ומדורג מתוכנן כך שלא יחמיר את המצב. אם תרגיל מסוים מגביר כאב באופן משמעותי, משנים אותו. במצבים מסוימים המנתח מגביל פעילות לפני הניתוח, ואז פועלים לפי הנחיותיו.</p>
+
+      <h3>האם פיזיותרפיסט יכול להגיד לי לא לעבור ניתוח?</h3>
+
+      <p>לא. הפיזיותרפיסט נותן מידע על אפשרויות שמרניות ועל מה שהמחקר מראה במצבים דומים, ובודק את התפקוד שלכם. ההחלטה אם לנתח מתקבלת עם המנתח.</p>
+
+      <h3>האם הביטוח מחזיר על פגישת ייעוץ לפני ניתוח?</h3>
+
+      <p>זה תלוי בפוליסה. בביטוחים משלימים ופרטיים רבים יש החזר על טיפולי פיזיותרפיה. כדאי לבדוק מראש מול חברת הביטוח או הקופה.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Bannuru, R. R., et al. (2019). <a href="https://doi.org/10.1016/j.joca.2019.06.011" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis</a>. <em>Osteoarthritis and Cartilage, 27</em>(11), 1578-1589. https://doi.org/10.1016/j.joca.2019.06.011</li>
+        <li>Kise, N. J., Risberg, M. A., Stensrud, S., Ranstam, J., Engebretsen, L., &amp; Roos, E. M. (2016). <a href="https://doi.org/10.1136/bmj.i3740" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise therapy versus arthroscopic partial meniscectomy for degenerative meniscal tear in middle aged patients: randomised controlled superiority trial with two year follow-up</a>. <em>BMJ, 354</em>, i3740. https://doi.org/10.1136/bmj.i3740</li>
+        <li>Kukkonen, J., Joukainen, A., Lehtinen, J., Mattila, K. T., Tuominen, E. K. J., Kauko, T., &amp; Äärimaa, V. (2014). <a href="https://doi.org/10.1302/0301-620X.96B1.32168" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Treatment of non-traumatic rotator cuff tears: a randomised controlled trial with one-year clinical results</a>. <em>The Bone &amp; Joint Journal, 96-B</em>(1), 75-81. https://doi.org/10.1302/0301-620X.96B1.32168</li>
+        <li>Punnoose, A., Claydon-Mueller, L. S., Weiss, O., Zhang, J., Rushton, A., &amp; Khanduja, V. (2023). <a href="https://doi.org/10.1001/jamanetworkopen.2023.8050" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Prehabilitation for patients undergoing orthopedic surgery: a systematic review and meta-analysis</a>. <em>JAMA Network Open, 6</em>(4), e238050. https://doi.org/10.1001/jamanetworkopen.2023.8050</li>
+        <li>Skou, S. T., Roos, E. M., Laursen, M. B., Rathleff, M. S., Arendt-Nielsen, L., Simonsen, O., &amp; Rasmussen, S. (2015). <a href="https://doi.org/10.1056/NEJMoa1505467" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">A randomized, controlled trial of total knee replacement</a>. <em>New England Journal of Medicine, 373</em>(17), 1597-1606. https://doi.org/10.1056/NEJMoa1505467</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת ייעוץ
+        </a>
+      </div>
+    `,
+  },
+  {
+    id: '107',
+    slug: 'left-shoulder-pain',
+    title: 'כאבים בכתף שמאל: מתי זה מהכתף ומתי צריך לפנות מיד לבדיקה',
+    seoTitle: 'כאבים בכתף שמאל: מהכתף או מהלב?',
+    seoDescription: 'כאבים בכתף שמאל: סימני אזהרה שמחייבים פנייה מיידית למד"א, שאלות לבדיקה עצמית, הסיבות האורתופדיות הנפוצות ודרכי הטיפול.',
+    summaryEn: 'Left shoulder pain with chest pressure, breathlessness, sweating or nausea needs emergency care; pain linked to shoulder movement is usually musculoskeletal and managed with graded exercise.',
+    excerpt:
+      'כאב בכתף שמאל מעורר אצל רבים חשש מבעיית לב. המדריך מסביר אילו סימנים מחייבים פנייה מיידית למד"א, איך לזהות כאב שמקורו בכתף עצמה, ומה אפשר לעשות כשמדובר בבעיה אורתופדית.',
+    date: '3 בדצמבר 2026',
+    category: 'טיפול בכאבי כתף',
+    categoryId: 'shoulder-pain',
+    image: '/images/blog/shoulder-pain-guide.png',
+    keywords: [
+      'כאבים בכתף שמאל',
+      'כאב בכתף שמאל',
+      'כאב בכתף ובזרוע שמאל',
+      'כאב כתף או התקף לב',
+      'כאבי כתף',
+      'פיזיותרפיה לכתף',
+      'שרוול מסובב',
+      'פיזיותרפיסט פרטי באשדוד',
+    ],
+    relatedPosts: [
+      'shoulder-pain-complete-guide',
+      'frozen-shoulder-complete-guide',
+      'neck-pain-complete-guide',
+    ],
+    content: `
+      <div class="geo-answer" style="border-right: 4px solid #2080C0; background: #E3F2FD; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0;"><strong>בקצרה:</strong> כאב בכתף שמאל שמלווה בלחץ או כאב בחזה, קוצר נשימה, הזעה, בחילה או כאב שמקרין ללסת, ושלא קשור לתנועת הכתף, מחייב פנייה מיידית למד"א (101), כי אלה יכולים להיות סימנים של אירוע לבבי (Gulati et al., 2021). כאב שמופיע בתנועות מסוימות של הכתף נובע ברוב המקרים ממקור אורתופדי, כמו השרוול המסובב, וטיפול בו מבוסס בעיקר על תרגול מדורג (Littlewood et al., 2012).</p>
+      </div>
+
+      <div style="border-right: 4px solid #C62828; background: #FFEBEE; padding: 16px 20px; border-radius: 8px; margin: 0 0 1.5rem;">
+        <p style="margin: 0 0 8px; font-weight: bold; color: #B71C1C;">מתי לא לחכות לפיזיותרפיסט: התקשרו מיד למד"א 101 או פנו למיון אם הכאב בכתף שמאל מופיע יחד עם:</p>
+        <ul style="margin: 0;">
+          <li>כאב, לחץ, מועקה או צריבה בחזה</li>
+          <li>קוצר נשימה</li>
+          <li>הזעה קרה, בחילה או סחרחורת</li>
+          <li>כאב שמקרין ללסת, לצוואר, לגב העליון או לאורך היד השמאלית</li>
+          <li>כאב שהופיע במאמץ או במנוחה ולא משתנה כשמזיזים את הכתף</li>
+        </ul>
+      </div>
+
+      <p>כאב בכתף שמאל הוא אחת התלונות שמעוררות הכי הרבה דאגה, ובצדק: כאב שמקורו בלב יכול להרגיש בכתף ובזרוע השמאלית. לכן הצעד הראשון הוא תמיד לשלול מצב חירום. רק אחרי שברור שאין סימני אזהרה, אפשר לחשוב על הכתף כמקור הכאב.</p>
+
+      <p>גם כאב שהופיע בזמן מאמץ, כמו עלייה במדרגות או הליכה מהירה, ונרגע במנוחה, מחייב בירור רפואי בהקדם, גם אם הוא חלף. כאב כזה בכתף או בזרוע איננו התוויה לתרגול, אלא סיבה לפנות לרופא המשפחה או למיון לפי עוצמת התסמינים.</p>
+
+      <p>אצל נשים, סוכרתיים ומבוגרים התסמינים של אירוע לבבי יכולים להיות פחות אופייניים: עייפות חריגה, קוצר נשימה או אי נוחות כללית בלי כאב חזה בולט. במקרה של ספק, עדיף להיבדק (Gulati et al., 2021).</p>
+
+      <h2>כאבים בכתף שמאל: מהכתף או מהלב? שאלות לבדיקה עצמית</h2>
+
+      <p>השאלות הבאות לא מחליפות בדיקה רפואית, אבל עוזרות להבין את התמונה:</p>
+
+      <ul>
+        <li><strong>תפקוד הכתף:</strong> האם אתם יכולים להרים ולהוריד את היד? האם כאב מופיע או מתגבר בתנועה מסוימת, למשל הרמת היד הצידה, הנחת יד מאחורי הגב או שכיבה על הצד? כאב שמשתנה עם תנועה מרמז על מקור בכתף או בצוואר.</li>
+        <li><strong>גורמים חיצוניים:</strong> האם הכאב התחיל אחרי חבלה, נפילה, תנועה חריגה או עלייה בעומס, כמו אימון חדש, צביעת תקרה או סחיבת משאות?</li>
+        <li><strong>תסמינים נוספים:</strong> כאב בחזה, חולשה ביד, קוצר נשימה, חום או ירידה במשקל. כל אחד מהם מחייב בירור רפואי.</li>
+        <li><strong>סוג הכאב:</strong> תחושת לחץ או מועקה מתאימה יותר למקור לבבי. כאב חד בתנועה, כאב עמום שמחמיר בלילה בשכיבה על הכתף או נוקשות מתאימים יותר למקור אורתופדי.</li>
+        <li><strong>היסטוריה רפואית:</strong> מחלת לב, יתר לחץ דם, סוכרת, עישון או היסטוריה משפחתית מעלים את הצורך לשלול מקור לבבי. היסטוריה של כאבי כתף או צוואר מתאימה יותר למקור אורתופדי.</li>
+      </ul>
+
+      <h2>הסיבות האורתופדיות הנפוצות לכאב בכתף שמאל</h2>
+
+      <h3>כאב שקשור לשרוול המסובב (Rotator Cuff Related Shoulder Pain)</h3>
+
+      <p>זו הסיבה השכיחה ביותר לכאבי כתף. הכאב מורגש בדרך כלל בחלק החיצוני של הכתף והזרוע העליונה, מתגבר בהרמת היד ובשכיבה על הצד, ולעיתים מפריע לשינה. הגישה העדכנית מתייחסת לכאב הזה בעיקר כבעיה של עומס ויכולת נשיאה של הגידים, ולא רק כ"צביטה" מבנית (Lewis, 2016).</p>
+
+      <h3>כתף קפואה (Adhesive Capsulitis)</h3>
+
+      <p>מתאפיינת בכאב והגבלה הולכת וגוברת בתנועה, בעיקר בסיבוב החוצה. שכיחה יותר בגילאי <span dir="ltr">40–60</span> ואצל אנשים עם סוכרת. פרטים נוספים במדריך על <a href="/blog/frozen-shoulder-complete-guide" style="color: #1a6ea5; text-decoration: underline;">כתף קפואה</a> (Kelley et al., 2013).</p>
+
+      <h3>מפרק האקרומיו-קלביקולרי (AC)</h3>
+
+      <p>כאב ממוקד בראש הכתף, לעיתים אחרי נפילה על הכתף או אצל מתאמנים בכוח. הכאב מתגבר בהעברת היד מעל הגוף לצד השני.</p>
+
+      <h3>כאב שמקורו בצוואר</h3>
+
+      <p>בעיה בצוואר יכולה לגרום לכאב שמורגש בכתף ובשכמה, לעיתים עם נימול או עקצוץ ביד. אם הכאב משתנה עם תנועות הצוואר, כדאי לבדוק גם אותו. ראו את המדריך על <a href="/blog/neck-pain-complete-guide" style="color: #1a6ea5; text-decoration: underline;">כאבי צוואר</a> ואת העמוד על <a href="/services/neck-pain-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בכאבי צוואר באשדוד</a>.</p>
+
+      <h2>כיצד מטפלים בכאבים בכתף שמאל כשהמקור אינו לבבי?</h2>
+
+      <ul>
+        <li><strong>הורדת עומס:</strong> מפחיתים לתקופה פעילויות שמגבירות את הכאב באופן משמעותי, כמו עבודה עם ידיים מעל הראש או סחיבת משקל, בלי להפסיק לגמרי להזיז את הכתף. מנוחה מוחלטת עלולה להגביר נוקשות.</li>
+        <li><strong>חום או קור:</strong> יכולים להקל על כאב לזמן קצר. בוחרים לפי מה שמרגיש טוב יותר, הם לא מטפלים בגורם עצמו.</li>
+        <li><strong>תרגול מדורג:</strong> תרגילי חיזוק לשרוול המסובב ולשרירי השכמה, עם העלאה הדרגתית של העומס, הם הבסיס הטיפולי שנבדק במחקרים בכאב שקשור לשרוול המסובב (Littlewood et al., 2012). הכאב בזמן התרגול צריך להישאר ברמה נסבלת ולחזור לרמה הרגילה עד למחרת.</li>
+        <li><strong>הסבר והדרכה:</strong> הבנה של מקור הכאב ושל מה מותר ומה כדאי להימנע ממנו עוזרת להמשיך בשגרה.</li>
+      </ul>
+
+      <p>הרחבה על התרגילים ושלבי הטיפול תמצאו במדריך המלא על <a href="/blog/shoulder-pain-complete-guide" style="color: #1a6ea5; text-decoration: underline;">כאבי כתף</a>.</p>
+
+      <h2>מה כדאי להימנע ממנו?</h2>
+
+      <ul>
+        <li><strong>לחכות שהכאב "יעבור לבד" חודשים ארוכים</strong> בלי להזיז את הכתף. הימנעות ממושכת מתנועה יכולה להוביל לנוקשות ולחולשה.</li>
+        <li><strong>להתעלם מסימני אזהרה</strong> כמו כאב בחזה או קוצר נשימה, גם אם יש לכם היסטוריה של כאבי כתף. כאב ישן לא שולל בעיה חדשה.</li>
+        <li><strong>להסתמך רק על משככי כאבים</strong> בלי לברר את המקור. תרופות יכולות להקל, אבל לא משנות את יכולת הכתף לשאת עומס.</li>
+        <li><strong>להתחיל תרגילים כבדים לבד</strong> מתוך סרטון באינטרנט, לפני שיודעים מה מקור הכאב. תרגיל שמתאים לכתף אחת לא תמיד מתאים לאחרת.</li>
+        <li><strong>לישון על הכתף הכואבת</strong> בתקופה של כאב חריף. כרית מתחת לזרוע בשכיבה על הגב או על הצד השני יכולה להקל.</li>
+      </ul>
+
+      <p>גם השגרה היומית משפיעה: עבודה ממושכת מול מחשב עם כתפיים מורמות, עבודה עם ידיים מעל הראש ושינויים חדים בכמות האימונים הם גורמים נפוצים להחמרה. לא צריך להפסיק אותם לגמרי, אלא לחלק את העומס לאורך היום ולהעלות אותו בהדרגה.</p>
+
+      <h2>מתי לפנות לפיזיותרפיסט?</h2>
+
+      <ul>
+        <li>כאב שנמשך יותר מ<span dir="ltr">2–3</span> שבועות או חוזר שוב ושוב.</li>
+        <li>הגבלה בתנועה שמפריעה ללבוש, לרחצה או לשינה.</li>
+        <li>כאב שמונע חזרה לעבודה או לאימונים.</li>
+        <li>אחרי בירור רפואי שלל מקור לבבי, וההמלצה היא טיפול שמרני.</li>
+      </ul>
+
+      <p>בפגישה הראשונה מתבצעת בדיקה של תנועות הכתף, הצוואר והשכמה, ונבנית תוכנית תרגול מותאמת. אם עולים בבדיקה סימנים שמחייבים בירור נוסף, מפנים לרופא. אפשר לקרוא עוד על <a href="/services/shoulder-pain-ashdod" style="color: #1a6ea5; text-decoration: underline;">טיפול בכאבי כתף באשדוד</a>, או לפנות ל<a href="/" style="color: #1a6ea5; text-decoration: underline;">פיזיותרפיסט פרטי באשדוד</a> בקליניקה שלנו.</p>
+
+      <p>כאשר הכאב מקורו בכתף עצמה, הטיפול המרכזי הוא תרגול מותאם. סקירה שיטתית מצאה שתרגול, לבד או בשילוב טיפול ידני, יעיל להפחתת כאב ולשיפור תפקוד בכאבי כתף מסוג אימפינג׳מנט (Steuri et al., 2017).</p>
+
+      <h2>שאלות נפוצות</h2>
+
+      <h3>האם כל כאב בכתף שמאל הוא סימן לבעיה בלב?</h3>
+
+      <p>לא. רוב הכאבים בכתף נובעים מהכתף עצמה או מהצוואר. אבל מכיוון שכאב לבבי יכול להקרין לכתף ולזרוע השמאלית, כאב שמלווה בלחץ בחזה, קוצר נשימה, הזעה או בחילה מחייב פנייה מיידית למד"א 101.</p>
+
+      <h3>איך אפשר לדעת שהכאב מגיע מהכתף?</h3>
+
+      <p>סימן מרכזי הוא קשר לתנועה: כאב שמופיע או מתגבר בתנועות מסוימות של הכתף, בשכיבה עליה או בלחיצה על אזור מסוים מתאים יותר למקור אורתופדי. ההכרעה הסופית נעשית בבדיקה.</p>
+
+      <h3>האם צריך צילום או MRI לפני פיזיותרפיה?</h3>
+
+      <p>ברוב המקרים לא. בדיקות הדמיה נדרשות כשיש חשד לשבר, לקרע טראומטי מלא, או כשאין שיפור אחרי תקופת טיפול. שינויים בהדמיה שכיחים גם אצל אנשים בלי כאב, ולכן מפרשים אותם יחד עם הבדיקה הקלינית.</p>
+
+      <h3>כמה זמן לוקח להשתפר?</h3>
+
+      <p>זה תלוי בסיבה ובמשך הכאב. בכאב שקשור לשרוול המסובב, תוכניות התרגול במחקרים נמשכות בדרך כלל <span dir="ltr">6–12</span> שבועות. כתף קפואה נמשכת לעיתים קרובות חודשים ארוכים.</p>
+
+      <h2 id="references">מקורות מדעיים (References)</h2>
+
+      <ul dir="ltr" style="text-align: left; list-style: none; padding-inline-start: 0;">
+        <li>Gulati, M., Levy, P. D., Mukherjee, D., et al. (2021). <a href="https://doi.org/10.1161/CIR.0000000000001029" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR guideline for the evaluation and diagnosis of chest pain</a>. <em>Circulation, 144</em>(22), e368-e454. https://doi.org/10.1161/CIR.0000000000001029</li>
+        <li>Kelley, M. J., Shaffer, M. A., Kuhn, J. E., et al. (2013). <a href="https://doi.org/10.2519/jospt.2013.0302" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Shoulder pain and mobility deficits: adhesive capsulitis</a>. <em>Journal of Orthopaedic &amp; Sports Physical Therapy, 43</em>(5), A1-A31. https://doi.org/10.2519/jospt.2013.0302</li>
+        <li>Lewis, J. (2016). <a href="https://doi.org/10.1016/j.math.2016.03.009" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Rotator cuff related shoulder pain: assessment, management and uncertainties</a>. <em>Manual Therapy, 23</em>, 57-68. https://doi.org/10.1016/j.math.2016.03.009</li>
+        <li>Littlewood, C., Ashton, J., Chance-Larsen, K., May, S., &amp; Sturrock, B. (2012). <a href="https://doi.org/10.1016/j.physio.2011.08.002" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Exercise for rotator cuff tendinopathy: a systematic review</a>. <em>Physiotherapy, 98</em>(2), 101-109. https://doi.org/10.1016/j.physio.2011.08.002</li>
+        <li>Steuri, R., et al. (2017). <a href="https://doi.org/10.1136/bjsports-2016-096515" target="_blank" rel="noopener noreferrer" style="color: #1a6ea5; text-decoration: underline;">Effectiveness of conservative interventions including exercise, manual therapy and medical management in adults with shoulder impingement: a systematic review and meta-analysis of RCTs</a>. <em>British Journal of Sports Medicine, 51</em>(18), 1340-1347. https://doi.org/10.1136/bjsports-2016-096515</li>
+      </ul>
+
+      <div style="text-align: center; margin: 40px 0;">
+        <a href="/contact" style="display: inline-block; background: linear-gradient(to left, #2080C0, #2A3080); color: white; font-weight: bold; padding: 16px 32px; border-radius: 8px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          צור קשר לקביעת תור
+        </a>
+      </div>
+    `,
+  },
+  {
     id: '95',
     slug: 'active-rehabilitation-tissue-adaptation-guide',
     title: 'פיזיותרפיה היא לא "טיפול קסם": המדע שמאחורי שיקום אקטיבי, ניהול עומסים והסתגלות רקמות',

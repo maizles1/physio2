@@ -1,5 +1,53 @@
 import type { NextConfig } from "next";
 
+/**
+ * Old WordPress site (physiotherapy.plus) paths -> pages on this site.
+ * Each Hebrew path is registered as written and percent-encoded
+ * (upper- and lower-case hex), so the redirect matches however the
+ * visitor's browser or Google sends it.
+ */
+const legacySitePaths: Array<[string, string]> = [
+  ['/פיזיותרפיסט-פרטי-באשדוד', '/'],
+  ['/פיזיותרפיסט', '/'],
+  ['/פיזיותרפיסט-מומלץ-ירוק', '/'],
+  ['/פיזיותרפיסט-מומלץ-בהרצליה', '/'],
+  ['/פיזיוטרפיסט-מומחה', '/about'],
+  ['/פיזיותרפיסט/uncategorized', '/blog'],
+  ['/צור-קשר-עם-פיזיותרפיסט', '/contact'],
+  ['/צור-קשר-עם-פיזיותרפיסט/פיזיותרפיסט-באשדוד', '/contact'],
+  ['/צור-קשר-עם-פיזיותרפיסט/פיזיותרפיסט-בהרצליה', '/contact'],
+  ['/צור-קשר-עם-פיזיותרפיסט/מכון-פיזיותרפיסט-באשדוד', '/'],
+  ['/טיפולי-פיזיותרפיה', '/services'],
+  ['/טיפולי-פיזיותרפיה/פיזיותרפיה-לכתף', '/services/shoulder-pain-ashdod'],
+  ['/טיפולי-פיזיותרפיה/פיזיותרפיה-לברך', '/services/knee-pain-ashdod'],
+  ['/פיזיותרפיה-וסטיבולרית', '/vertigo-ashdod'],
+  ['/טיפול-בורטיגו-להפסקת-הסחרחורות', '/vertigo-ashdod'],
+  ['/כאבים-בכתף-שמאל', '/blog/left-shoulder-pain'],
+  ['/ייעוץ-עם-פיזיותרפיסט-לפני-ניתוח', '/blog/pre-surgery-physiotherapy-consultation'],
+  ['/תרגילי-פיזיותרפיה', '/blog/physiotherapy-exercises-home-guide'],
+  ['/תרגילי-פיזיותרפיה/תרגילי-פיזיותרפיה-לגב-2', '/blog/back-exercises-physiotherapy'],
+  ['/תרגילי-פיזיותרפיה/תרגילי-פיזיותרפיה-לכתף', '/blog/shoulder-exercises-physiotherapy'],
+  ['/תרגילי-פיזיותרפיה/פיזיותרפיה-לברך-תרגילים', '/blog/knee-exercises-physiotherapy'],
+  ['/תרגילי-פיזיותרפיה/תרגילי-פיזיותרפיה-אחרי-שבר-בקרסול', '/blog/ankle-fracture-exercises'],
+  ['/הצהרת-נגישות', '/accessibility'],
+  ['/ru/физиотерапевт', '/ru'],
+  ['/physiotherapist', '/en'],
+]
+
+function legacySiteRedirects() {
+  const seen = new Set<string>()
+  const out: Array<{ source: string; destination: string; permanent: true }> = []
+  for (const [path, destination] of legacySitePaths) {
+    const encoded = encodeURI(path)
+    for (const source of [path, encoded, encoded.toLowerCase()]) {
+      if (seen.has(source) || source === destination) continue
+      seen.add(source)
+      out.push({ source, destination, permanent: true })
+    }
+  }
+  return out
+}
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
@@ -21,6 +69,7 @@ const nextConfig: NextConfig = {
         destination: '/llms.txt',
         permanent: false,
       },
+      ...legacySiteRedirects(),
     ];
   },
   images: {
