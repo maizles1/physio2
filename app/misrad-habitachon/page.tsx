@@ -11,8 +11,8 @@ import MeuhedetStickyCTA from '@/components/MeuhedetStickyCTA'
 import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
 import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
-import { getUniversitySchema, getClinicPostalAddress, getOpeningHoursSpecification, getAshdodAreaServed, clinicSchemaIds, clinicEntity, clinicGeo } from '@/config/geo.config'
-import { seoConfig, getContactPhoneTel } from '@/config/seo.config'
+import { getAshdodAreaServed, clinicSchemaIds } from '@/config/geo.config'
+import { getContactPhoneTel } from '@/config/seo.config'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
 
 export const metadata: Metadata = {
@@ -181,49 +181,29 @@ const treatmentIcons = [Activity, Bone, HeartPulse, Dumbbell, Waves, House]
 const stepIcons = [FileCheck, PhoneCall, CalendarCheck, LifeBuoy]
 
 export default function MisradHabitachonPage() {
-  const medicalBusinessSchema = {
+  const serviceSchema = {
     '@context': 'https://schema.org',
-    '@type': ['MedicalBusiness', 'LocalBusiness'],
-    '@id': clinicSchemaIds.medicalBusiness,
-    name: clinicEntity.brandHe,
+    '@type': 'Service',
+    '@id': 'https://physio-plus.co.il/misrad-habitachon#service',
+    name: 'פיזיותרפיה למוכרי משרד הביטחון באשדוד',
+    serviceType: 'Physiotherapy',
     description:
-      'קליניקת פיזיותרפיה באשדוד, ספק מוכר של משרד הביטחון לטיפולי פיזיותרפיה ושיקום.',
-    url: seoConfig.siteUrl,
-    telephone: clinicEntity.phoneE164,
-    email: seoConfig.contact.email,
-    image: `${seoConfig.siteUrl}/images/andrey-meizels.JPG`,
-    address: getClinicPostalAddress(),
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: clinicGeo.latitude,
-      longitude: clinicGeo.longitude,
-    },
-    openingHoursSpecification: getOpeningHoursSpecification(),
+      'טיפולי פיזיותרפיה ושיקום באשדוד למוכרי משרד הביטחון, בקליניקה שהיא ספק מוכר של משרד הביטחון.',
+    url: 'https://physio-plus.co.il/misrad-habitachon',
+    provider: { '@id': clinicSchemaIds.medicalBusiness },
     areaServed: getAshdodAreaServed(),
-    medicalSpecialty: ['Physiotherapy', 'PhysicalTherapy'],
-    availableService: treatments.map((i) => ({
-      '@type': 'MedicalProcedure',
-      name: i.title,
-      description: i.description,
-    })),
-    paymentAccepted: ['משרד הביטחון', 'מזומן', 'כרטיס אשראי'],
-    isAcceptingNewPatients: true,
-  }
-
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'אנדריי מייזלס',
-    jobTitle: 'פיזיותרפיסט (M.Sc)',
-    image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
-    description: 'פיזיותרפיסט בעל תואר שני (M.Sc) מאוניברסיטת אריאל, לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו, ספק משרד הביטחון לפיזיותרפיה באשדוד.',
-    alumniOf: getUniversitySchema(),
-    worksFor: {
-      '@type': 'MedicalBusiness',
-      '@id': clinicSchemaIds.medicalBusiness,
-      name: clinicEntity.brandHe,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'טיפולים למוכרי משרד הביטחון',
+      itemListElement: treatments.map((i) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'MedicalProcedure',
+          name: i.title,
+          description: i.description,
+        },
+      })),
     },
-    url: 'https://physio-plus.co.il/about',
   }
 
   const faqSchema = {
@@ -260,7 +240,7 @@ export default function MisradHabitachonPage() {
 
   return (
     <div>
-      {[medicalBusinessSchema, personSchema, faqSchema].map((schema, i) => (
+      {[serviceSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 

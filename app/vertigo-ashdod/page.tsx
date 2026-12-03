@@ -11,16 +11,7 @@ import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
 import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
 import { manualReviews } from '@/config/manual-reviews.config'
 import { videosConfig } from '@/config/videos.config'
-import {
-  getUniversitySchema,
-  getClinicPostalAddress,
-  getOpeningHoursSpecification,
-  getAshdodAreaServed,
-  clinicSchemaIds,
-  clinicEntity,
-  clinicGeo,
-} from '@/config/geo.config'
-import { seoConfig } from '@/config/seo.config'
+import { ANDREY_PERSON_ID, clinicSchemaIds } from '@/config/geo.config'
 
 const PAGE = 'vertigo'
 const PAGE_URL = 'https://physio-plus.co.il/vertigo-ashdod'
@@ -204,23 +195,6 @@ export default function VertigoPage() {
   const review = manualReviews.find((r) => r.id === 'review-3')
   const video = videosConfig.find((v) => v.title === 'טיפול בסחרחורות')
 
-  const medicalBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': ['MedicalBusiness', 'LocalBusiness'],
-    '@id': clinicSchemaIds.medicalBusiness,
-    name: clinicEntity.brandHe,
-    url: seoConfig.siteUrl,
-    telephone: clinicEntity.phoneE164,
-    email: seoConfig.contact.email,
-    image: `${seoConfig.siteUrl}/images/andrey-meizels.JPG`,
-    address: getClinicPostalAddress(),
-    geo: { '@type': 'GeoCoordinates', latitude: clinicGeo.latitude, longitude: clinicGeo.longitude },
-    openingHoursSpecification: getOpeningHoursSpecification(),
-    areaServed: getAshdodAreaServed(),
-    medicalSpecialty: ['Physiotherapy', 'PhysicalTherapy'],
-    isAcceptingNewPatients: true,
-  }
-
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
@@ -237,25 +211,13 @@ export default function VertigoPage() {
         name: 'תמרוני החזרת גבישים (Epley ואחרים) ושיקום וסטיבולרי',
       },
     },
-    author: { '@type': 'Person', name: 'אנדריי מייזלס', jobTitle: 'פיזיותרפיסט (M.Sc)' },
+    author: { '@id': ANDREY_PERSON_ID },
     publisher: { '@id': clinicSchemaIds.medicalBusiness },
     citation: [
       'https://doi.org/10.1177/0194599816689667',
       'https://doi.org/10.1002/14651858.CD003162.pub3',
       'https://doi.org/10.1136/jnnp.2006.100420',
     ],
-  }
-
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'אנדריי מייזלס',
-    jobTitle: 'פיזיותרפיסט (M.Sc)',
-    image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
-    alumniOf: getUniversitySchema(),
-    worksFor: { '@type': 'MedicalBusiness', '@id': clinicSchemaIds.medicalBusiness, name: clinicEntity.brandHe },
-    knowsAbout: ['Vestibular rehabilitation', 'BPPV', 'Vertigo'],
-    url: 'https://physio-plus.co.il/about',
   }
 
   const faqSchema = {
@@ -280,7 +242,7 @@ export default function VertigoPage() {
 
   return (
     <div>
-      {[medicalBusinessSchema, webPageSchema, personSchema, faqSchema].map((schema, i) => (
+      {[webPageSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 

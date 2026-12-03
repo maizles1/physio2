@@ -12,8 +12,8 @@ import MeuhedetContactLink from '@/components/MeuhedetContactLink'
 import TeamPhysioCard, { therapistNames } from '@/components/TeamPhysioCard'
 import { BoldContact, BoldReviews } from '@/components/home/BoldSections'
 import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK, PAPER, SURFACES, YELLOW, display } from '@/components/home/boldTheme'
-import { getUniversitySchema, getClinicPostalAddress, getOpeningHoursSpecification, getAshdodAreaServed, clinicSchemaIds, clinicEntity, clinicGeo } from '@/config/geo.config'
-import { seoConfig, getContactPhoneTel } from '@/config/seo.config'
+import { getAshdodAreaServed, clinicSchemaIds } from '@/config/geo.config'
+import { getContactPhoneTel } from '@/config/seo.config'
 
 export const metadata: Metadata = {
   title: 'פיזיותרפיה לפציעות ספורט – מאוחדת | אשדוד',
@@ -178,49 +178,24 @@ const injuryIcons = [Activity, Bone, Dumbbell, Footprints, Zap, HeartPulse]
 const stepIcons = [Stethoscope, FileCheck, CalendarCheck, LifeBuoy]
 
 export default function MeuhedetPage() {
-  const medicalBusinessSchema = {
+  const serviceSchema = {
     '@context': 'https://schema.org',
-    '@type': ['MedicalBusiness', 'LocalBusiness'],
-    '@id': clinicSchemaIds.medicalBusiness,
-    name: clinicEntity.brandHe,
-    description:
-      'קליניקת פיזיותרפיה באשדוד, ספק מוכר של מאוחדת לטיפול בפציעות ספורט ושיקום אורתופדי.',
-    url: seoConfig.siteUrl,
-    telephone: clinicEntity.phoneE164,
-    email: seoConfig.contact.email,
-    image: `${seoConfig.siteUrl}/images/andrey-meizels.JPG`,
-    address: getClinicPostalAddress(),
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: clinicGeo.latitude,
-      longitude: clinicGeo.longitude,
-    },
-    openingHoursSpecification: getOpeningHoursSpecification(),
+    '@type': 'Service',
+    '@id': 'https://physio-plus.co.il/meuhedet#service',
+    name: 'פיזיותרפיה לפציעות ספורט למבוטחי מאוחדת באשדוד',
+    description: 'קליניקת פיזיותרפיה באשדוד, ספק מוכר של מאוחדת לטיפול בפציעות ספורט ושיקום אורתופדי.',
+    serviceType: 'Sports injury physiotherapy',
+    url: 'https://physio-plus.co.il/meuhedet',
+    provider: { '@id': clinicSchemaIds.medicalBusiness },
     areaServed: getAshdodAreaServed(),
-    medicalSpecialty: ['Physiotherapy', 'SportsMedicine', 'PhysicalTherapy'],
-    availableService: injuries.map((i) => ({
-      '@type': 'MedicalProcedure',
-      name: i.title,
-      description: i.description,
-    })),
-    paymentAccepted: ['קופת חולים מאוחדת', 'מזומן', 'כרטיס אשראי'],
-    isAcceptingNewPatients: true,
-  }
-
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'אנדריי מייזלס',
-    jobTitle: 'פיזיותרפיסט (M.Sc)',
-    image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
-    description: 'פיזיותרפיסט בעל תואר שני (M.Sc) מאוניברסיטת אריאל, לשעבר פיזיותרפיסט נבחרת ישראל בג\'ודו, ספק מאוחדת לפציעות ספורט באשדוד.',
-    alumniOf: getUniversitySchema(),
-    worksFor: {
-      '@type': 'MedicalBusiness',
-      '@id': clinicSchemaIds.medicalBusiness,
-      name: clinicEntity.brandHe,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'פציעות ספורט שמטופלות במסלול מאוחדת',
+      itemListElement: injuries.map((i) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'MedicalProcedure', name: i.title, description: i.description },
+      })),
     },
-    url: 'https://physio-plus.co.il/about',
   }
 
   const faqSchema = {
@@ -258,7 +233,7 @@ export default function MeuhedetPage() {
 
   return (
     <div>
-      {[medicalBusinessSchema, personSchema, faqSchema].map((schema, i) => (
+      {[serviceSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
