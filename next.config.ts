@@ -69,6 +69,16 @@ const nextConfig: NextConfig = {
         destination: '/llms.txt',
         permanent: false,
       },
+      {
+        source: '/services/lower-back-pain-ashdod',
+        destination: '/services/back-pain-ashdod',
+        permanent: true,
+      },
+      // Leftover WordPress paths from the old physiotherapy.plus site
+      ...['/wp-content/:path*', '/wp-includes/:path*', '/wp-admin/:path*', '/wp-login.php', '/xmlrpc.php',
+        '/category/:path*', '/tag/:path*', '/author/:path*', '/feed', '/comments/feed', '/:slug/feed'].map(
+        (source) => ({ source, destination: '/', permanent: true as const })
+      ),
       ...legacySiteRedirects(),
     ];
   },

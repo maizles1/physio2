@@ -59,7 +59,6 @@ export default function Footer() {
   ]
   const serviceLinks = [
     { href: '/services/back-pain-ashdod', label: 'טיפול בכאבי גב' },
-    { href: '/services/lower-back-pain-ashdod', label: 'טיפול בכאבי גב תחתון' },
     { href: '/services/shoulder-pain-ashdod', label: 'טיפול בכאבי כתף' },
     { href: '/services/neck-pain-ashdod', label: 'טיפול בכאבי צוואר' },
     { href: '/services/knee-pain-ashdod', label: 'טיפול בכאבי ברך' },
