@@ -39,6 +39,11 @@ const videoSchemas = videos.filter((v) => !!v.uploadDate).map((v) => ({
 
 export default function BoldVideos() {
   const [open, setOpen] = useState<{ url: string; title: string } | null>(null)
+  // Snap only after the visitor touches the list. With snapping on from the
+  // start, the browser nudges the list on load, which Chrome counts as a scroll
+  // and then stops measuring LCP for the page.
+  const [snap, setSnap] = useState(false)
+  const enableSnap = () => setSnap(true)
   if (videos.length === 0) return null
   return (
     <>
@@ -47,7 +52,12 @@ export default function BoldVideos() {
       ))}
       <BoldSection surface="ink">
         <BoldHeading surface="ink" index="07" label="סרטונים" title="תראו בעצמכם" />
-        <ul className="-mx-5 px-5 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 list-none my-0! lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
+        <ul
+          onPointerDown={enableSnap}
+          onTouchStart={enableSnap}
+          onFocus={enableSnap}
+          className={`-mx-5 px-5 scroll-px-5 flex gap-4 overflow-x-auto ${snap ? 'snap-x snap-mandatory' : ''} pb-4 list-none my-0! lg:mx-0 lg:px-0 lg:scroll-px-0 lg:grid lg:grid-cols-4 lg:overflow-visible`}
+        >
           {videos.map((v, i) => (
             <li key={v.id} className="m-0! w-[70%] sm:w-[42%] lg:w-auto flex-shrink-0 snap-start">
               <button
