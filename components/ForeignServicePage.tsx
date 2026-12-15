@@ -13,7 +13,7 @@ const SITE = 'https://physio-plus.co.il'
 const T = {
   ctaWhatsapp: 'Написать в WhatsApp',
   home: 'Главная (RU)',
-  eyebrow: 'Physiotherapy.Plus · центр Каланийот, Ашдод',
+  eyebrow: 'Physiotherapy.Plus · Ашдод · приём на русском языке',
   hebrewLink: 'Эта страница на иврите',
   symptomsLabel: 'Симптомы',
   aboutLabel: 'Коротко',
@@ -31,7 +31,7 @@ const T = {
   address: 'Якинтон 3, центр Каланийот, Ашдод',
   hours: 'Вс–Чт 08:00–20:00 · Пт 08:00–14:00 · Суббота — выходной',
   mapLabel: 'Открыть в Google Maps',
-  note: 'Напишите нам в WhatsApp или позвоните, и мы подберём удобное время. Приём ведётся на иврите; если вам удобнее другой язык, напишите нам до визита.',
+  note: 'Напишите нам в WhatsApp или позвоните, и мы подберём удобное время. Андрей ведёт приём на русском и на иврите.',
 }
 
 function Paragraphs({ items, color }: { items: string[]; color: string }) {

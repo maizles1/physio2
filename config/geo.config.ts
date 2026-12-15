@@ -256,7 +256,7 @@ export function getAndreyPersonSchema() {
     url: 'https://physio-plus.co.il/about',
     image: 'https://physio-plus.co.il/images/andrey-meizels.JPG',
     telephone: clinicEntity.phoneE164,
-    knowsLanguage: ['he'],
+    knowsLanguage: ['he', 'ru'],
     worksFor: getClinicEntityRef(),
     knowsAbout: [
       'Physical Therapy',
