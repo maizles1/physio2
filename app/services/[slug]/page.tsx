@@ -7,7 +7,7 @@ import {
   serviceLandingPages,
 } from '@/config/service-pages.config'
 import { getGeoMeta } from '@/config/geo.config'
-import { ruAlternateFor } from '@/config/ru-pages.config'
+import { languageAlternates } from '@/config/page-languages'
 
 export const dynamicParams = false
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   }
 
   const url = absUrl(`/services/${page.slug}`)
-  const ruUrl = ruAlternateFor(`/services/${page.slug}`)
+  const languages = languageAlternates(`/services/${page.slug}`)
   const image = absUrl(page.imagePath)
 
   return {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     },
     alternates: {
       canonical: url,
-      ...(ruUrl ? { languages: { he: url, ru: ruUrl, 'x-default': url } } : {}),
+      ...(languages ? { languages } : {}),
     },
     other: getGeoMeta(),
   }

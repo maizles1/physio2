@@ -12,6 +12,7 @@ import { BoldBreadcrumbs, BoldCtaRow, BoldFaqList, BoldHeading, BoldSection, INK
 import { manualReviews } from '@/config/manual-reviews.config'
 import { videosConfig } from '@/config/videos.config'
 import { ANDREY_PERSON_ID, clinicSchemaIds } from '@/config/geo.config'
+import { languageAlternates } from '@/config/page-languages'
 
 const PAGE = 'vertigo'
 const PAGE_URL = 'https://physio-plus.co.il/vertigo-ashdod'
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
-    languages: { he: PAGE_URL, ru: 'https://physio-plus.co.il/ru/vertigo', 'x-default': PAGE_URL },
+    languages: languageAlternates('/vertigo-ashdod'),
   },
   other: { 'geo.region': 'IL', 'geo.placename': 'אשדוד' },
 }

@@ -6,8 +6,8 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000
 const STATIC_PAGE_LASTMOD = '2025-01-01'
 /** Last real content change to the core pages (NAP/address update). Bump when core copy changes. */
 const CORE_PAGES_LASTMOD = '2026-12-03'
-/** Last content change to the Russian service pages. */
-const RU_PAGES_LASTMOD = '2026-12-15'
+/** Last content change to the Russian and English service pages. */
+const FOREIGN_PAGES_LASTMOD = '2026-12-15'
 const SAFE_PATH = /^\/[A-Za-z0-9/_-]*$/
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i
 
@@ -30,6 +30,16 @@ export const RU_SERVICE_PATHS = [
   '/ru/shoulder-pain',
   '/ru/post-surgery',
   '/ru/home-visits',
+] as const
+
+/** English service pages; keep in sync with config/en-pages.config.ts. */
+export const EN_SERVICE_PATHS = [
+  '/en/vertigo',
+  '/en/back-pain',
+  '/en/knee-pain',
+  '/en/shoulder-pain',
+  '/en/post-surgery',
+  '/en/home-visits',
 ] as const
 
 export type SitemapChangeFreq =
@@ -212,6 +222,7 @@ export function fallbackSitemapUrls(now: Date = new Date()): SitemapUrl[] {
     '/ru',
     ...RU_SERVICE_PATHS,
     '/en',
+    ...EN_SERVICE_PATHS,
     '/blog',
     '/contact',
     '/testimonials',
@@ -236,7 +247,7 @@ export function collectSitemapUrls(input: SitemapInput = {}): SitemapUrl[] {
     const { urls: postUrls, latestPostDate } = blogEntries(input.posts, now)
 
     const coreLastmod = new Date(CORE_PAGES_LASTMOD)
-    const ruPagesLastmod = new Date(RU_PAGES_LASTMOD)
+    const foreignPagesLastmod = new Date(FOREIGN_PAGES_LASTMOD)
     // Home changes whenever a post is published (latest posts strip) or core copy changes.
     const homeLastmod =
       latestPostDate && latestPostDate.getTime() > coreLastmod.getTime() ? latestPostDate : coreLastmod
@@ -253,9 +264,12 @@ export function collectSitemapUrls(input: SitemapInput = {}): SitemapUrl[] {
       sitemapUrl('/about', { lastmod: coreLastmod, changefreq: 'monthly', priority: 0.8 }),
       sitemapUrl('/ru', { lastmod: coreLastmod, changefreq: 'monthly', priority: 0.6 }),
       ...RU_SERVICE_PATHS.map((path) =>
-        sitemapUrl(path, { lastmod: ruPagesLastmod, changefreq: 'monthly', priority: 0.6 })
+        sitemapUrl(path, { lastmod: foreignPagesLastmod, changefreq: 'monthly', priority: 0.6 })
       ),
       sitemapUrl('/en', { lastmod: coreLastmod, changefreq: 'monthly', priority: 0.6 }),
+      ...EN_SERVICE_PATHS.map((path) =>
+        sitemapUrl(path, { lastmod: foreignPagesLastmod, changefreq: 'monthly', priority: 0.5 })
+      ),
       sitemapUrl('/blog', {
         lastmod: latestPostDate ?? coreLastmod,
         changefreq: 'weekly',
