@@ -54,7 +54,10 @@ export const metadata: Metadata = {
     description: 'אבחון וטיפול בורטיגו (BPPV) באשדוד. תור מהיר בהתקף.',
     images: ['https://physio-plus.co.il/images/andrey-meizels.JPG'],
   },
-  alternates: { canonical: PAGE_URL },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: { he: PAGE_URL, ru: 'https://physio-plus.co.il/ru/vertigo', 'x-default': PAGE_URL },
+  },
   other: { 'geo.region': 'IL', 'geo.placename': 'אשדוד' },
 }
 

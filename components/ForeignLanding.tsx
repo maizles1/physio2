@@ -20,7 +20,7 @@ export type ForeignLandingContent = {
   ctaWhatsapp: string
   imageAlt: string
   about: { label: string; title: string; paragraphs: string[]; facts: string[] }
-  services: { label: string; title: string; items: { title: string; text: string }[] }
+  services: { label: string; title: string; items: { title: string; text: string; href?: string }[] }
   payment: { label: string; title: string; items: { title: string; text: string }[] }
   approach: { label: string; title: string; paragraphs: string[] }
   faq: { label: string; title: string; items: { question: string; answer: string }[] }
@@ -28,9 +28,9 @@ export type ForeignLandingContent = {
   hebrewLink: string
 }
 
-const MAPS_URL = 'https://maps.app.goo.gl/Yoq3HMBmmg8bpMbL7'
+export const MAPS_URL = 'https://maps.app.goo.gl/Yoq3HMBmmg8bpMbL7'
 
-function Eyebrow({ surface, index, label }: { surface: Surface; index: string; label: string }) {
+export function Eyebrow({ surface, index, label }: { surface: Surface; index: string; label: string }) {
   const s = SURFACES[surface]
   return (
     <div className="flex items-center gap-3 mb-2">
@@ -45,7 +45,7 @@ function Eyebrow({ surface, index, label }: { surface: Surface; index: string; l
   )
 }
 
-function SectionTitle({ surface, children }: { surface: Surface; children: React.ReactNode }) {
+export function SectionTitle({ surface, children }: { surface: Surface; children: React.ReactNode }) {
   return (
     <h2
       className="m-0! mb-8!"
@@ -62,7 +62,9 @@ function SectionTitle({ surface, children }: { surface: Surface; children: React
   )
 }
 
-function CtaRow({ c, section, surface }: { c: ForeignLandingContent; section: string; surface: Surface }) {
+export type CtaContent = { lang: 'ru' | 'en'; whatsappText: string; ctaWhatsapp: string; page?: string }
+
+export function CtaRow({ c, section, surface }: { c: CtaContent; section: string; surface: Surface }) {
   const s = SURFACES[surface]
   const phoneTel = getContactPhoneTel()
   const waNumber = clinicEntity.phoneE164.replace(/\D/g, '')
@@ -71,7 +73,7 @@ function CtaRow({ c, section, surface }: { c: ForeignLandingContent; section: st
   return (
     <div className="flex flex-col sm:flex-row gap-3">
       <MeuhedetContactLink
-        page={c.lang}
+        page={c.page ?? c.lang}
         type="whatsapp"
         href={`https://wa.me/${waNumber}?text=${encodeURIComponent(c.whatsappText)}`}
         section={section}
@@ -86,7 +88,7 @@ function CtaRow({ c, section, surface }: { c: ForeignLandingContent; section: st
         <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
       </MeuhedetContactLink>
       <MeuhedetContactLink
-        page={c.lang}
+        page={c.page ?? c.lang}
         type="phone"
         href={`tel:${phoneTel}`}
         section={section}
@@ -99,7 +101,13 @@ function CtaRow({ c, section, surface }: { c: ForeignLandingContent; section: st
   )
 }
 
-function CardGrid({ items, surface }: { items: { title: string; text: string }[]; surface: Surface }) {
+export function CardGrid({
+  items,
+  surface,
+}: {
+  items: { title: string; text: string; href?: string }[]
+  surface: Surface
+}) {
   const s = SURFACES[surface]
   const cardBg = surface === 'ink' ? 'rgba(243,238,229,0.06)' : '#fff'
   return (
@@ -111,7 +119,13 @@ function CardGrid({ items, surface }: { items: { title: string; text: string }[]
           style={{ borderColor: s.fg, background: cardBg, boxShadow: `4px 4px 0 ${surface === 'ink' ? YELLOW : INK}` }}
         >
           <h3 className="m-0! mb-2!" style={{ color: s.fg, fontSize: '1.2rem', lineHeight: 1.3, fontWeight: 800 }}>
-            {item.title}
+            {item.href ? (
+              <Link href={item.href} className="underline underline-offset-4" style={{ color: surface === 'ink' ? YELLOW : INK }}>
+                {item.title} →
+              </Link>
+            ) : (
+              item.title
+            )}
           </h3>
           <p className="m-0!" style={{ color: s.sub, fontSize: '1rem', lineHeight: 1.65 }}>
             {item.text}
