@@ -4,7 +4,7 @@
  * cure, no new claims. Hebrew pages link back through hreflang (see ruAlternateFor).
  */
 
-export type RuServicePage = {
+export type ForeignServicePageData = {
   slug: string
   /** Hebrew counterpart, used for hreflang and the "на иврите" link. */
   hePath: string
@@ -33,7 +33,10 @@ export type RuServicePage = {
 const CLINIC_PRICE =
   'Сеанс в клинике стоит от 350 ₪. Многие частные страховки возвращают часть стоимости, размер возврата зависит от полиса. Мы выдаём квитанции для подачи запроса.'
 
-export const ruServicePages: RuServicePage[] = [
+/** @deprecated alias kept for readability in Russian-only code. */
+export type RuServicePage = ForeignServicePageData
+
+export const ruServicePages: ForeignServicePageData[] = [
   {
     slug: 'vertigo',
     hePath: '/vertigo-ashdod',

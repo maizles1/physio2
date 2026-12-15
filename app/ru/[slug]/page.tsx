@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ForeignServicePage from '@/components/ForeignServicePage'
+import { languageAlternates } from '@/config/page-languages'
 import { getRuServicePage, ruServicePages } from '@/config/ru-pages.config'
 
 export const dynamicParams = false
@@ -19,7 +20,6 @@ export async function generateMetadata({ params }: RuServicePageProps): Promise<
   if (!page) return {}
 
   const url = `https://physio-plus.co.il/ru/${page.slug}`
-  const heUrl = `https://physio-plus.co.il${page.hePath}`
   const image = `https://physio-plus.co.il${page.image.src}`
 
   return {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: RuServicePageProps): Promise<
     description: page.pageDescription,
     alternates: {
       canonical: url,
-      languages: { he: heUrl, ru: url, 'x-default': heUrl },
+      languages: languageAlternates(page.hePath),
     },
     openGraph: {
       title: page.pageTitle,
@@ -52,5 +52,5 @@ export default async function RuServiceSlugPage({ params }: RuServicePageProps) 
   const { slug } = await params
   const page = getRuServicePage(slug)
   if (!page) notFound()
-  return <ForeignServicePage page={page} />
+  return <ForeignServicePage page={page} lang="ru" />
 }

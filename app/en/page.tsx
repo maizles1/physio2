@@ -33,14 +33,14 @@ const content: ForeignLandingContent = {
     label: 'What we treat',
     title: 'Conditions we treat',
     items: [
-      { title: 'Back and neck pain', text: 'Assessment and graded exercise for low back pain, neck pain and sciatica-type symptoms.' },
-      { title: 'Shoulder pain', text: 'Rotator cuff problems, frozen shoulder and pain when lifting the arm.' },
-      { title: 'Knee pain', text: 'Knee osteoarthritis, patellofemoral pain, ligament and meniscus injuries.' },
+      { title: 'Back and neck pain', text: 'Assessment and graded exercise for low back pain, neck pain and sciatica-type symptoms.', href: '/en/back-pain' },
+      { title: 'Shoulder pain', text: 'Rotator cuff problems, frozen shoulder and pain when lifting the arm.', href: '/en/shoulder-pain' },
+      { title: 'Knee pain', text: 'Knee osteoarthritis, patellofemoral pain, ligament and meniscus injuries.', href: '/en/knee-pain' },
       { title: 'Sports injuries', text: 'Muscle strains, ankle sprains and a planned return to training and competition.' },
-      { title: 'Rehabilitation after surgery', text: 'Structured rehab after knee, shoulder, hip and spine operations, including joint replacement.' },
-      { title: 'Vertigo and dizziness', text: 'Vestibular assessment and treatment, including repositioning manoeuvres for BPPV.' },
+      { title: 'Rehabilitation after surgery', text: 'Structured rehab after knee, shoulder, hip and spine operations, including joint replacement.', href: '/en/post-surgery' },
+      { title: 'Vertigo and dizziness', text: 'Vestibular assessment and treatment, including repositioning manoeuvres for BPPV.', href: '/en/vertigo' },
       { title: 'Jaw pain (TMJ)', text: 'Treatment for jaw pain, clicking and limited mouth opening.' },
-      { title: 'Home visits', text: 'Physiotherapy at home in Ashdod for people who cannot easily reach the clinic.' },
+      { title: 'Home visits', text: 'Physiotherapy at home in Ashdod for people who cannot easily reach the clinic.', href: '/en/home-visits' },
     ],
   },
   payment: {
@@ -75,7 +75,7 @@ const content: ForeignLandingContent = {
       },
       {
         question: 'Is the treatment in English?',
-        answer: 'Andrey treats in Hebrew. If you need English, write to us on WhatsApp before your visit and we will discuss how to make the session work for you.',
+        answer: 'Andrey treats in Hebrew and Russian. If you need English, write to us on WhatsApp before your visit and we will discuss how to make the session work for you.',
       },
       {
         question: 'Where is the clinic?',

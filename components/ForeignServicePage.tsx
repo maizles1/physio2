@@ -1,38 +1,66 @@
-// Russian service page in the bold design (LTR body inside the Hebrew header and footer),
-// built from config/ru-pages.config.ts. Shares its building blocks with ForeignLanding.
+// Russian / English service page in the bold design (LTR body inside the Hebrew header and footer),
+// built from config/ru-pages.config.ts and config/en-pages.config.ts. Shares its building blocks with ForeignLanding.
 import Image from 'next/image'
 import Link from 'next/link'
 import { CircleCheck, MapPin, TriangleAlert } from 'lucide-react'
 import { CardGrid, CtaRow, Eyebrow, MAPS_URL, SectionTitle } from '@/components/ForeignLanding'
 import { BoldFaqList, BoldSection, INK, PAPER, SURFACES, YELLOW } from '@/components/home/boldTheme'
 import { ANDREY_PERSON_ID, clinicSchemaIds } from '@/config/geo.config'
-import { ruServicePages, type RuServicePage } from '@/config/ru-pages.config'
+import { ruServicePages, type ForeignServicePageData } from '@/config/ru-pages.config'
+import { enServicePages } from '@/config/en-pages.config'
 
 const SITE = 'https://physio-plus.co.il'
 
-const T = {
-  ctaWhatsapp: 'Написать в WhatsApp',
-  home: 'Главная (RU)',
-  eyebrow: 'Physiotherapy.Plus · Ашдод · приём на русском языке',
-  hebrewLink: 'Эта страница на иврите',
-  symptomsLabel: 'Симптомы',
-  aboutLabel: 'Коротко',
-  includesLabel: 'Лечение',
-  includesTitle: 'Что входит в лечение',
-  approachLabel: 'Сроки',
-  approachTitle: 'Чего ожидать',
-  priceTitle: 'Стоимость',
-  faqLabel: 'Вопросы',
-  faqTitle: 'Частые вопросы',
-  moreLabel: 'Направления',
-  moreTitle: 'Другие направления',
-  visitLabel: 'Адрес',
-  visitTitle: 'Записаться на приём',
-  address: 'Якинтон 3, центр Каланийот, Ашдод',
-  hours: 'Вс–Чт 08:00–20:00 · Пт 08:00–14:00 · Суббота — выходной',
-  mapLabel: 'Открыть в Google Maps',
-  note: 'Напишите нам в WhatsApp или позвоните, и мы подберём удобное время. Андрей ведёт приём на русском и на иврите.',
-}
+const LABELS = {
+  ru: {
+    ctaWhatsapp: 'Написать в WhatsApp',
+    home: 'Главная (RU)',
+    eyebrow: 'Physiotherapy.Plus · Ашдод · приём на русском языке',
+    hebrewLink: 'Эта страница на иврите',
+    symptomsLabel: 'Симптомы',
+    aboutLabel: 'Коротко',
+    includesLabel: 'Лечение',
+    includesTitle: 'Что входит в лечение',
+    approachLabel: 'Сроки',
+    approachTitle: 'Чего ожидать',
+    priceTitle: 'Стоимость',
+    faqLabel: 'Вопросы',
+    faqTitle: 'Частые вопросы',
+    moreLabel: 'Направления',
+    moreTitle: 'Другие направления',
+    visitLabel: 'Адрес',
+    visitTitle: 'Записаться на приём',
+    address: 'Якинтон 3, центр Каланийот, Ашдод',
+    hours: 'Вс–Чт 08:00–20:00 · Пт 08:00–14:00 · Суббота — выходной',
+    mapLabel: 'Открыть в Google Maps',
+    note: 'Напишите нам в WhatsApp или позвоните, и мы подберём удобное время. Андрей ведёт приём на русском и на иврите.',
+    },
+  en: {
+    ctaWhatsapp: 'Message us on WhatsApp',
+    home: 'Home (EN)',
+    eyebrow: 'Physiotherapy.Plus · Kalaniyot Center, Ashdod',
+    hebrewLink: 'This page in Hebrew',
+    symptomsLabel: 'Symptoms',
+    aboutLabel: 'In short',
+    includesLabel: 'Treatment',
+    includesTitle: 'What treatment includes',
+    approachLabel: 'Timeline',
+    approachTitle: 'What to expect',
+    priceTitle: 'Cost',
+    faqLabel: 'Questions',
+    faqTitle: 'Frequently asked questions',
+    moreLabel: 'Services',
+    moreTitle: 'Other services',
+    visitLabel: 'Visit us',
+    visitTitle: 'Book an appointment',
+    address: 'Yakinton 3, Kalaniyot Center, Ashdod',
+    hours: 'Sun–Thu 08:00–20:00 · Fri 08:00–14:00 · Saturday closed',
+    mapLabel: 'Open in Google Maps',
+    note: 'Send us a WhatsApp message or call, and we will find a time that suits you. Andrey treats in Hebrew and Russian; if you would like the session in English, let us know before your visit.',
+  },
+} as const
+
+const PAGES = { ru: ruServicePages, en: enServicePages }
 
 function Paragraphs({ items, color }: { items: string[]; color: string }) {
   return (
@@ -46,10 +74,11 @@ function Paragraphs({ items, color }: { items: string[]; color: string }) {
   )
 }
 
-export default function ForeignServicePage({ page }: { page: RuServicePage }) {
-  const url = `${SITE}/ru/${page.slug}`
-  const cta = { lang: 'ru' as const, whatsappText: page.whatsappText, ctaWhatsapp: T.ctaWhatsapp, page: `ru-${page.slug}` }
-  const others = ruServicePages.filter((p) => p.slug !== page.slug)
+export default function ForeignServicePage({ page, lang }: { page: ForeignServicePageData; lang: 'ru' | 'en' }) {
+  const T = LABELS[lang]
+  const url = `${SITE}/${lang}/${page.slug}`
+  const cta = { lang, whatsappText: page.whatsappText, ctaWhatsapp: T.ctaWhatsapp, page: `${lang}-${page.slug}` }
+  const others = PAGES[lang].filter((p) => p.slug !== page.slug)
 
   const schemas = [
     {
@@ -59,7 +88,7 @@ export default function ForeignServicePage({ page }: { page: RuServicePage }) {
       url,
       name: page.pageTitle,
       description: page.pageDescription,
-      inLanguage: 'ru',
+      inLanguage: lang,
       isPartOf: { '@id': `${SITE}/#website` },
       about: { '@id': clinicSchemaIds.medicalBusiness },
       provider: { '@id': clinicSchemaIds.medicalBusiness },
@@ -72,14 +101,14 @@ export default function ForeignServicePage({ page }: { page: RuServicePage }) {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Physiotherapy.Plus', item: `${SITE}/ru` },
+        { '@type': 'ListItem', position: 1, name: 'Physiotherapy.Plus', item: `${SITE}/${lang}` },
         { '@type': 'ListItem', position: 2, name: page.navTitle, item: url },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      inLanguage: 'ru',
+      inLanguage: lang,
       mainEntity: page.faq.map((f) => ({
         '@type': 'Question',
         name: f.question,
@@ -89,15 +118,15 @@ export default function ForeignServicePage({ page }: { page: RuServicePage }) {
   ]
 
   return (
-    <div lang="ru" dir="ltr" className="text-left">
+    <div lang={lang} dir="ltr" className="text-left">
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
       {/* Hero */}
       <BoldSection surface="ink" className="pt-8! sm:pt-12!">
-        <nav aria-label="Навигация" className="mb-6 text-sm font-bold" style={{ color: SURFACES.ink.sub }}>
-          <Link href="/ru" className="inline-block py-1.5 underline underline-offset-4" style={{ color: PAPER }}>
+        <nav aria-label={lang === 'ru' ? 'Навигация' : 'Breadcrumb'} className="mb-6 text-sm font-bold" style={{ color: SURFACES.ink.sub }}>
+          <Link href={`/${lang}`} className="inline-block py-1.5 underline underline-offset-4" style={{ color: PAPER }}>
             {T.home}
           </Link>
           <span className="mx-2" aria-hidden="true">/</span>
@@ -235,7 +264,7 @@ export default function ForeignServicePage({ page }: { page: RuServicePage }) {
         <SectionTitle surface="ink">{T.moreTitle}</SectionTitle>
         <CardGrid
           surface="ink"
-          items={others.map((p) => ({ title: p.navTitle, text: p.cardText, href: `/ru/${p.slug}` }))}
+          items={others.map((p) => ({ title: p.navTitle, text: p.cardText, href: `/${lang}/${p.slug}` }))}
         />
       </BoldSection>
 
