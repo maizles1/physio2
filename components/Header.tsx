@@ -1,10 +1,73 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import ClinicLogo from './ClinicLogo'
 import { gtag } from './GoogleAnalytics'
 import { seoConfig, getContactEmailTo, getContactPhoneTel } from '@/config/seo.config'
+import { languageLinks, type SiteLang } from '@/lib/foreignPaths'
+
+const LANGS: { lang: SiteLang; short: string; full: string }[] = [
+  { lang: 'he', short: 'עב', full: 'עברית' },
+  { lang: 'ru', short: 'RU', full: 'Русский' },
+  { lang: 'en', short: 'EN', full: 'English' },
+]
+
+/** Links to the other language versions of the current page (or their home pages). */
+function LanguageSwitcher({ variant, onNavigate }: { variant: 'bar' | 'compact' | 'menu'; onNavigate?: () => void }) {
+  const links = languageLinks(usePathname() || '/')
+  const others = LANGS.filter((l) => l.lang !== links.current)
+
+  if (variant === 'menu') {
+    return (
+      <div className="flex items-center gap-2 px-4 pt-3">
+        <span className="text-sm text-gray-500">שפות:</span>
+        {others.map((l) => (
+          <Link
+            key={l.lang}
+            href={links[l.lang]}
+            lang={l.lang}
+            hrefLang={l.lang}
+            onClick={onNavigate}
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-[#1a6ea5] hover:bg-blue-50"
+          >
+            {l.full}
+          </Link>
+        ))}
+      </div>
+    )
+  }
+
+  const compact = variant === 'compact'
+  return (
+    <div
+      className={compact ? 'flex h-12 items-center rounded-lg border border-gray-200 md:hidden' : 'flex items-center gap-1'}
+      aria-label="שפות האתר"
+      role="group"
+    >
+      {others.map((l, i) => (
+        <span key={l.lang} className="flex items-center">
+          {!compact && i > 0 && <span className="text-blue-200" aria-hidden="true">|</span>}
+          {compact && i > 0 && <span className="h-6 w-px bg-gray-200" aria-hidden="true" />}
+          <Link
+            href={links[l.lang]}
+            lang={l.lang}
+            hrefLang={l.lang}
+            aria-label={l.full}
+            className={
+              compact
+                ? 'flex h-12 min-w-10 items-center justify-center px-2 text-sm font-bold text-[#1a6ea5] hover:bg-blue-50'
+                : 'flex min-h-[32px] items-center px-1.5 font-semibold text-white hover:underline underline-offset-4'
+            }
+          >
+            {l.short}
+          </Link>
+        </span>
+      ))}
+    </div>
+  )
+}
 
 type NavSubItem = { name: string; href: string }
 type NavItem = { name: string; href: string; dropdown?: NavSubItem[] }
@@ -182,7 +245,8 @@ export default function Header() {
                 )}
               </div>
             )}
-            <div className="flex min-w-0 items-center justify-self-end">
+            <div className="flex min-w-0 items-center gap-4 justify-self-end">
+              <LanguageSwitcher variant="bar" />
               <div className="flex items-center gap-2 text-white">
                 <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -313,6 +377,7 @@ export default function Header() {
 
           {/* טאבלט ומסכים בינוניים: תפריט המבורגר במקום שורת ניווט דחוסה */}
           <div className="ms-auto flex items-center gap-2 xl:hidden">
+            <LanguageSwitcher variant="compact" />
             <a
               href={`tel:${phoneTel}`}
               onClick={() => {
@@ -357,7 +422,7 @@ export default function Header() {
             // The menu is taller than a phone screen and the header is sticky, so
             // it scrolls on its own; overscroll-contain keeps the page still.
             className="xl:hidden pb-4 border-t border-gray-200 animate-in slide-in-from-top max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
-            role="menu"
+            role="region"
             aria-label="תפריט ניווט ראשי"
             aria-live="polite"
           >
@@ -371,7 +436,6 @@ export default function Header() {
                       setActiveDropdown(null)
                     }}
                     className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-[#1a6ea5] rounded-lg transition-colors"
-                    role="menuitem"
                     aria-label={item.name}
                   >
                     {item.name}
@@ -387,8 +451,7 @@ export default function Header() {
                             setActiveDropdown(null)
                           }}
                           className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-[#1a6ea5] rounded-lg transition-colors"
-                          role="menuitem"
-                          aria-label={`${subItem.name} - ${item.name}`}
+                                aria-label={`${subItem.name} - ${item.name}`}
                         >
                           {subItem.name}
                         </Link>
@@ -458,6 +521,13 @@ export default function Header() {
                     </a>
                   )}
                 </div>
+                <LanguageSwitcher
+                  variant="menu"
+                  onNavigate={() => {
+                    setMobileMenuOpen(false)
+                    setActiveDropdown(null)
+                  }}
+                />
               </div>
             </div>
           </div>
